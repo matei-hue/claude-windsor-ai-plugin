@@ -1,13 +1,13 @@
 ---
 name: instagram
-description: "Instagram (organic) through Windsor.ai: account and post insights (reach, views, likes, comments, saves, shares, follower growth), comments, and publishing image, carousel, Reel and story posts, plus commenting on posts and replying to, hiding, unhiding or deleting comments, always after the user confirms the exact change. Use for questions about the user's own Instagram Business or Creator account. Do not use for Instagram Ads (Meta Ads) or for other people's public accounts."
+description: "Instagram (organic) through Windsor.ai: account and post insights (reach, views, likes, comments, saves, shares, follower growth), comments, and publishing image, carousel, Reel and story posts, plus commenting on posts, replying to, hiding, unhiding or deleting comments, and deleting a published post, always after the user confirms the exact change. Use for questions about the user's own Instagram Business or Creator account. Do not use for Instagram Ads (Meta Ads) or for other people's public accounts."
 ---
 
 # Instagram (organic) via Windsor.ai
 
 The connector id is `instagram`. It covers the user's own Instagram Professional account (Business or Creator): profile and post insights, comments, publishing and comment moderation. It has no ad or cost data; Instagram Ads are reported in the Meta Ads connector (`facebook`), which is a separate connector.
 
-Write actions today are `create_image_post`, `create_carousel_post`, `create_video_post`, `create_story`, `create_comment`, `reply_to_comment`, `hide_comment`, `unhide_comment` and `delete_comment`. The live set and each action's parameters are whatever `list_actions` returns. Publishing follows the social-media-publish skill and comment work follows the social-media-engage skill.
+Write actions today are `create_image_post`, `create_carousel_post`, `create_video_post`, `create_story`, `create_comment`, `reply_to_comment`, `hide_comment`, `unhide_comment`, `delete_comment` and `delete_media`. The live set and each action's parameters are whatever `list_actions` returns. Publishing follows the social-media-publish skill and comment work follows the social-media-engage skill.
 
 ## Reading insights
 1. Call `get_connectors` to pick the account; ask if several are connected.
@@ -37,6 +37,7 @@ Useful post fields: `timestamp`, `media_id`, `media_type`, `media_permalink`, `m
 - Media must be publicly reachable URLs. Feed images are JPEG, at most 8 MB, aspect ratio between 4:5 and 1.91:1; a carousel takes 2 to 10 such images and no videos; a video post (MP4 or MOV, 3 seconds to 15 minutes, at most 1 GB, 9:16 recommended) is published as a Reel, with `share_to_feed` deciding whether it also shows in the main feed; a story takes exactly one image (JPEG, at most 8 MB) or one video (3 to 60 seconds, at most 100 MB) and no caption.
 - Comment actions need a `media_id` or `comment_id` from a `get_data` read, never a guessed id.
 - `delete_comment` is permanent; prefer `hide_comment` unless the user asks to delete.
+- `delete_media` permanently deletes a published post, Reel, story or carousel, and cannot be undone. A carousel can only be deleted as a whole, and ads cannot be deleted. Name the post (caption, date, type) and confirm before deleting.
 - A permission error on a comment action means the account was connected before comment access was added: reconnect it with `get_connector_connect_info`.
 - If write actions are not enabled for the account, send the user to https://onboard.windsor.ai/app/settings/account.
 
