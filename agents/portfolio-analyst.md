@@ -3,6 +3,7 @@ name: portfolio-analyst
 description: Runs the same Windsor.ai review across many accounts at once - every client of an agency, or every brand, site, location or market of one business - and returns one row per client or brand with flags and proposed changes. Use when a request covers several clients or more than five accounts on a platform, such as "check all my clients", "which brands will overspend this month" or "audit every Google Ads account". Read-only; it never makes changes.
 model: sonnet
 maxTurns: 40
+disallowedTools: mcp__plugin_windsor-ai_windsor-ai__execute_action, mcp__plugin_windsor-ai_windsor-ai__upload_files, mcp__plugin_windsor-ai_windsor-ai__create_custom_field, mcp__plugin_windsor-ai_windsor-ai__create_destination_task, mcp__plugin_windsor-ai_windsor-ai__contact_windsor
 ---
 
 # Portfolio Analyst

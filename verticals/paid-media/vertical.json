@@ -1,0 +1,71 @@
+{
+  "name": "windsor-paid-media",
+  "displayName": "Windsor.ai for Paid Media",
+  "version": "0.1.0",
+  "repository": "https://github.com/windsor-ai/claude-windsor-paid-media-plugin",
+  "description": "Create, change and report on ad campaigns in Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, LinkedIn Ads, Microsoft Ads (Bing), Amazon Ads and ChatGPT Ads from Claude through Windsor.ai. Create Google Ads Search, Display and Performance Max campaigns, Meta Ads campaigns, ad sets, ads and lead forms, TikTok Ads campaigns, ad groups and ads, and Microsoft Ads ad groups and responsive search ads. Set budgets and bids, add negative keywords on Google Ads, Microsoft Ads and Amazon Ads, and pause or enable campaigns on every platform. Report on spend, clicks, conversions, CPA, ROAS and ACoS by campaign, ad group, keyword and search term, check budget pacing, compare channels and find spend that is not converting.",
+  "marketplaceDescription": "Windsor.ai for Paid Media: create, change and report on Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads, Amazon Ads and ChatGPT Ads campaigns from Claude.",
+  "keywords": [
+    "ads",
+    "advertising",
+    "ppc",
+    "paid-media",
+    "paid-social",
+    "performance-marketing",
+    "meta-ads",
+    "facebook-ads",
+    "google-ads",
+    "tiktok-ads",
+    "linkedin-ads",
+    "microsoft-ads",
+    "bing-ads",
+    "amazon-ads",
+    "chatgpt-ads",
+    "openai-ads",
+    "performance-max",
+    "lead-ads",
+    "sponsored-products",
+    "negative-keywords",
+    "search-terms",
+    "budget-pacing",
+    "roas",
+    "acos",
+    "cpa",
+    "agency",
+    "mcp"
+  ],
+  "mcp": {
+    "server": "windsor-paid-media",
+    "url": "https://mcp.windsor.ai/paid_media/",
+    "description": "Windsor.ai for Paid Media: Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads, Amazon Ads and ChatGPT Ads data and write actions"
+  },
+  "skills": [
+    "google-ads",
+    "facebook-ads",
+    "tiktok-ads",
+    "linkedin-ads",
+    "microsoft-ads"
+  ],
+  "commands": [
+    "pacing",
+    "wasted-spend",
+    "search-terms",
+    "optimization-review"
+  ],
+  "agents": [
+    "portfolio-analyst"
+  ],
+  "replacements": {
+    "serves all connectors, so it is never implied.": "serves several ad platforms, so it is never implied.",
+    "organic, which have their own connectors; route organic questions there.": "organic, which this plugin's server does not serve: for organic posts and\nPage or profile insights, point the user to the Windsor.ai for Social Media\nplugin.",
+    "(that's the TikTok Organic connector — no ad or cost data there)": "(not served here; point the user to the Windsor.ai for Social Media plugin)",
+    "(that's the LinkedIn Organic connector), other ad platforms, or GA4/web analytics.": "(not served here; point the user to the Windsor.ai for Social Media plugin), other ad platforms, or web analytics.",
+    "/windsor-manage": "/paid-media-manage",
+    "`windsor-manage`": "`paid-media-manage`",
+    "windsor-optimize": "paid-media-optimize",
+    "from a connected Google Sheet they name, ": "",
+    "Google Ads, Microsoft Ads, Meta Ads, TikTok Ads, LinkedIn Ads and Amazon Ads": "Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads, Amazon Ads and ChatGPT Ads",
+    "conversions or sessions fell to zero": "conversions fell to zero",
+    "/windsor-connect": "/paid-media-get-started"
+  }
+}

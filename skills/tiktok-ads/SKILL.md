@@ -1,11 +1,11 @@
 ---
 name: tiktok-ads
-description: Analyze and manage TikTok Ads through Windsor.ai. Use when the user asks about their TikTok Ads performance — pulling live campaign, ad group, or ad metrics (spend, impressions, clicks, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns — or when they want to pause or enable a campaign, ad group, or ad, or change a campaign or ad group budget. Do not use for TikTok organic (that's the TikTok Organic connector — no ad or cost data there), or other ad platforms (Meta/Facebook, Google, LinkedIn, Microsoft Ads).
+description: Analyze and manage TikTok Ads through Windsor.ai. Use when the user asks about their TikTok Ads performance — pulling live campaign, ad group, or ad metrics (spend, impressions, clicks, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns — or when they want to pause or enable a campaign, ad group, or ad, change a campaign or ad group budget, create a campaign, ad group or ad from an existing video or TikTok post, rename a campaign, or change an ad group's targeting or bid or an ad's text, call to action, landing page or creative. Do not use for TikTok organic (that's the TikTok Organic connector — no ad or cost data there), or other ad platforms (Meta/Facebook, Google, LinkedIn, Microsoft Ads, Amazon Ads, ChatGPT Ads).
 ---
 
 # TikTok Ads via Windsor.ai
 
-Windsor.ai exposes live TikTok Ads data (read) and a small set of campaign
+Windsor.ai exposes live TikTok Ads data (read) and campaign, ad group and ad
 management actions (write) through MCP tools. The connector id is `tiktok`.
 Pass `tiktok` as the connector on every tool call; the Windsor.ai server
 serves all connectors, so it is never implied.
@@ -32,9 +32,9 @@ connected and the request is ambiguous, ask which account.
 
 ## 2. Reading performance data
 
-1. Call `get_fields` for `tiktok` to get valid field ids (e.g. campaign,
-   ad_group, ad, date, spend, impressions, clicks, conversions, ROAS, CPA — use
-   the exact ids returned, not these examples).
+1. Call `get_fields` for `tiktok` to get valid field ids (e.g. campaign_name,
+   ad_group_name, ad_name, date, spend, impressions, clicks, conversions, ROAS,
+   CPA — use the exact ids returned, not these examples).
 2. If the analysis needs attribution or segmentation controls, call
    `get_options` to see the connector's options and valid values.
 3. Call `get_data` with:
@@ -64,7 +64,7 @@ substituting a different metric.
 
 ## 3. Managing campaigns (write actions)
 
-TikTok Ads exposes a small set of write actions via `list_actions` /
+TikTok Ads exposes its write actions via `list_actions` /
 `execute_action`. Always call `list_actions` first for the exact ids and JSON
 schemas — treat the summary below as guidance, not gospel. They cover:
 
@@ -74,11 +74,45 @@ schemas — treat the summary below as guidance, not gospel. They cover:
 - **Budget:** `set_campaign_budget` (needs `campaign_id` and `amount`) and
   `set_ad_group_budget` (needs `ad_group_id` and `amount`). There is no
   ad-level budget action.
+- **Create:** `create_campaign` (name, `objective_type` such as TRAFFIC,
+  WEB_CONVERSIONS, LEAD_GENERATION, REACH, VIDEO_VIEWS or PRODUCT_SALES, and an
+  optional `budget_mode` + `budget`), `create_ad_group` (campaign, name,
+  `optimization_goal` + `billing_event`, `promotion_type` (required for most
+  objectives; WEBSITE for a landing page), `location_ids`, placements, optional
+  budget, schedule, age, gender, language and bid) and `create_ad` (a
+  single-video ad from an existing `video_id` with a cover `image_id`, or from
+  an existing TikTok post via `tiktok_item_id`, plus identity, `ad_text` up to
+  100 characters, `call_to_action`, `landing_page_url`). All three are created
+  **paused**; nothing spends until the matching enable action runs.
+- **Edit:** `update_campaign` renames a campaign; `update_ad_group` changes the
+  name, `location_ids`, `age_groups`, `languages`, gender or bid
+  (`bid_price` for CPC/CPM, `conversion_bid_price` for OCPM); `update_ad`
+  changes the name, text, call to action, landing page or creative.
+
+Create and edit rules:
+
+- These cannot change after creation: a campaign's objective, and an ad
+  group's optimization goal, billing event and placements. To change them,
+  create a new one.
+- `optimization_goal` and `billing_event` must fit: CLICK with CPC, CONVERT with
+  OCPM (needs `pixel_id` and `optimization_event`), SHOW or REACH with CPM.
+  `BID_TYPE_CUSTOM` needs `bid_price` or `conversion_bid_price`.
+- Leave the ad group budget out when the campaign has a campaign budget
+  (Campaign Budget Optimization). `BUDGET_MODE_TOTAL` needs an end time.
+  Schedule times are UTC, `"YYYY-MM-DD HH:MM:SS"`.
+- `location_ids`, `age_groups` and `languages` in `update_ad_group` **replace**
+  the current lists; read them first and send the full new list.
+- There is no video upload. Ads use videos and images already in the account
+  (their ids are in the `video_id` and `image_id` fields) or an existing
+  TikTok post. Ads on TikTok placements need a TikTok account identity
+  (`TT_USER` or `BC_AUTH_TT`); `CUSTOMIZED_USER` works only outside them.
 
 Budget mechanics:
 
 - Amounts are in the **account currency major unit**, not a subunit — `100`
-  means one hundred, not cents or micros.
+  means one hundred, not cents or micros. `set_campaign_budget` and
+  `set_ad_group_budget` take whole numbers only, so round to a whole amount
+  and say so; create and bid fields accept decimals (`57.5`).
 - The budget type (daily, lifetime, or dynamic daily) is fixed when the
   campaign or ad group was created and is detected automatically; you only
   supply the new amount, not the type.
@@ -92,7 +126,13 @@ Budget mechanics:
   reports this rather than silently doing nothing.
 - Lifetime budget changes take effect immediately. Daily and dynamic daily
   budget changes take effect from 00:00 the following day in the ad account's
-  time zone — say so if the user expects an instant change.
+  time zone; say so if the user expects an instant change.
+- Ad groups in Upgraded Smart+ campaigns are not supported by
+  `set_ad_group_budget`; their budget is changed in TikTok Ads Manager.
+- Budget, bid and targeting changes, and changes that turn spend on (enabling
+  a campaign, ad group or ad), can come back first as a preview with a
+  `confirmation_token`. Show the preview, and only after the user approves it
+  call `execute_action` again with that token.
 
 Write workflow — every time:
 

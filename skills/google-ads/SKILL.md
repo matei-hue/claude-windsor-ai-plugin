@@ -1,6 +1,6 @@
 ---
 name: google-ads
-description: "Analyze and manage Google Ads through Windsor.ai. Use when the user asks about their Google Ads performance, such as pulling campaign, ad group, or keyword metrics (cost, impressions, clicks, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns, or when they want to pause or enable campaigns, ad groups or ads, change budgets, bids, bidding strategies or portfolio bidding strategies, edit responsive search ads or Performance Max asset groups, upload image assets, set tracking templates or final URL suffixes (UTM parameters), change network and location settings, add keywords or negative keywords, set targeting, or create campaigns (Search, Display or Performance Max), ad groups, asset groups and responsive search ads. Do not use for other ad platforms (Meta/Facebook, TikTok, LinkedIn, Microsoft Ads), organic social, or GA4/website analytics."
+description: "Analyze and manage Google Ads through Windsor.ai. Use when the user asks about their Google Ads performance, such as pulling campaign, ad group, or keyword metrics (cost, impressions, clicks, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns, or when they want to pause or enable campaigns, ad groups or ads, change budgets, bids, bidding strategies or portfolio bidding strategies, edit responsive search ads or Performance Max asset groups, upload image assets, set tracking templates or final URL suffixes (UTM parameters), change network and location settings, add keywords or negative keywords, set targeting, or create campaigns (Search, Display or Performance Max), ad groups, asset groups and responsive search ads. Do not use for other ad platforms (Meta/Facebook, TikTok, LinkedIn, Microsoft Ads, Amazon Ads, ChatGPT Ads), organic social, or GA4/website analytics."
 ---
 
 # Google Ads via Windsor.ai
@@ -117,10 +117,13 @@ schemas, and treat the summary below as a guide. They cover:
   image uploaded again returns the existing `asset_id`.
 - **Status:** `pause_campaign` / `enable_campaign`, `pause_ad_group` /
   `enable_ad_group`, `pause_ad` / `enable_ad`.
-- **Keywords:** `push_keywords` (add positive keywords to an ad group; they are created
-  paused by default),
-  `update_keywords`, `remove_keywords`, `push_negative_keywords` and
-  `remove_negative_keywords` (campaign- or ad-group-level).
+- **Keywords:** `push_keywords` (add positive keywords to an ad group; they are
+  created paused by default), `update_keywords`, `remove_keywords`,
+  `push_negative_keywords` and `remove_negative_keywords` (campaign- or
+  ad-group-level). `push_negative_keywords` can also add terms to a shared
+  negative keyword list (`level` `shared_set` with `shared_set_id`), which
+  blocks them in every campaign the list is attached to; name those campaigns in
+  the confirmation.
 - **Targeting and schedule:** `set_campaign_geo_targeting`,
   `set_campaign_language_targeting`, `set_ad_schedule`.
 - **Network and location settings:** `update_campaign_settings` turns Google
@@ -170,6 +173,16 @@ schemas, and treat the summary below as a guide. They cover:
   the returned `request_id` after 30 minutes, then at most every 15 minutes.
   Set `order_id` so repeat uploads do not double-count, and confirm the
   conversion action id and values before uploading.
+- **Conversion actions:** `create_conversion_action` and
+  `update_conversion_action` add or change a conversion action, and
+  `set_conversion_goal_biddable` sets whether a conversion goal counts for
+  bidding. Read each one's description and schema in `list_actions` before
+  building params. A new conversion action is created enabled and counts for
+  bidding unless `primary_for_goal` is false, and a WEBPAGE action records
+  nothing until the site's event tag is installed; say both in the
+  confirmation. Changing which goals count for bidding changes what Smart
+  Bidding campaigns optimize for, so name the goal and the campaigns that
+  use it in the confirmation.
 
 Budget mechanics:
 

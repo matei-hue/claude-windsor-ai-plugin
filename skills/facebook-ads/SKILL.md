@@ -1,6 +1,6 @@
 ---
 name: facebook-ads
-description: Analyze and manage Meta Ads (Facebook & Instagram ad placements) through Windsor.ai. Use when the user asks about their Facebook Ads / Meta Ads performance (campaign, ad set, or ad metrics such as spend, impressions, clicks, conversions, CPA, ROAS; comparing date ranges; finding top or underperforming campaigns), or when they want to create, pause, or enable a campaign, ad set, or ad, change a budget, boost an existing post, edit ad creative or targeting, duplicate an ad set, look up targeting interests or locations, list audiences or create a website or lookalike audience, create a lead form (Instant Form), or archive or delete a campaign, ad set, or ad. Do not use for other ad platforms (Google Ads, TikTok, LinkedIn, Microsoft Ads), organic Facebook Page posts or Instagram organic content, or designing/generating ad creative images.
+description: Analyze and manage Meta Ads (Facebook & Instagram ad placements) through Windsor.ai. Use when the user asks about their Facebook Ads / Meta Ads performance (campaign, ad set, or ad metrics such as spend, impressions, clicks, conversions, CPA, ROAS; comparing date ranges; finding top or underperforming campaigns), or when they want to create, pause, or enable a campaign, ad set, or ad, change a budget, boost an existing post, edit ad creative or targeting, duplicate an ad set, look up targeting interests or locations, list audiences or create a website or lookalike audience, create a lead form (Instant Form), or archive or delete a campaign, ad set, or ad. Do not use for other ad platforms (Google Ads, TikTok, LinkedIn, Microsoft Ads, Amazon Ads, ChatGPT Ads), organic Facebook Page posts or Instagram organic content, or designing/generating ad creative images.
 ---
 
 # Facebook Ads via Windsor.ai
@@ -97,11 +97,11 @@ the summary below as guidance, not gospel. They cover:
 - **Update existing objects:** `update_campaign` (name, bid_strategy,
   special_ad_categories, spend_cap), `update_adset` (name, targeting,
   optimization_goal, bid_amount/bid_strategy, destination_type, end_time),
-  `update_ad` (name, creative reference, conversion_domain,
-  display_sequence), `update_ad_creative` (edits an ad's copy, headline,
-  description, link, image, call-to-action, URL tags, or one carousel card;
-  Meta treats creatives as immutable, so this creates a new creative and
-  re-points the ad at it).
+  `update_ad` (name, creative reference, conversion_domain, display_sequence,
+  tracking_specs), `update_ad_creative` (edits an ad's copy, headline,
+  description, link, image, call-to-action, URL tags, or one carousel card; Meta
+  treats creatives as immutable, so this creates a new creative and re-points
+  the ad at it).
 - **Organic post promotion:** `boost_post` (turn an existing organic Facebook
   or Instagram post into a paid ad in an existing engagement ad set, reusing
   the post as the creative; created paused).

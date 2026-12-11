@@ -1,6 +1,6 @@
 ---
 name: linkedin-ads
-description: Analyze and manage LinkedIn Ads through Windsor.ai. Use when the user asks about their LinkedIn Ads performance — spend, impressions, clicks, CTR, CPC, conversions, or leads at campaign, campaign-group, or creative level, with member demographic breakdowns — or wants to pause/enable a campaign, campaign group, or creative, or change a campaign or campaign-group budget. Do not use for LinkedIn organic company-page data (that's the LinkedIn Organic connector), other ad platforms, or GA4/web analytics.
+description: Analyze and manage LinkedIn Ads through Windsor.ai. Use when the user asks about their LinkedIn Ads performance — spend, impressions, clicks, CTR, CPC, conversions, or leads at campaign, campaign-group, or creative level, with member demographic breakdowns — or wants to pause/enable a campaign, campaign group, or creative, or change a campaign or campaign-group budget. Also use it to rename a campaign, change its schedule or targeting, or create an ad from an existing post. Do not use for LinkedIn organic company-page data (that's the LinkedIn Organic connector), other ad platforms, or GA4/web analytics.
 ---
 
 # LinkedIn Ads via Windsor.ai
@@ -27,14 +27,14 @@ are connected and the request is ambiguous, ask which one.
 
 ## 2. Reading performance data
 
-1. Call `get_fields` for `linkedin` to get valid field ids — metrics (spend/cost,
+1. Call `get_fields` for `linkedin` to get valid field ids — metrics (spend,
    impressions, clicks, CTR, CPC, CPM, conversions, leads/form completions) and
    dimensions (campaign, campaign group, creative, date, plus `member_*`
    demographics like industry, job title, seniority, company size). Use the
    exact ids returned.
-2. Call `get_data` with `fields`, the target `account`(s), and a date range
-   (`date_from`/`date_to` or a `date_preset`; add `date` to the fields for a
-   daily breakdown, omit it for aggregated totals).
+2. Call `get_data` with `fields`, the target account ids in `accounts`, and a
+   date range (`date_from`/`date_to` or a `date_preset`; add `date` to the
+   fields for a daily breakdown, omit it for aggregated totals).
 
 LinkedIn report specifics:
 
@@ -63,8 +63,13 @@ below as guidance:
 - **`set_campaign_group_budget`** — params: `campaign_group_id`, `amount`
   (total budget only; the campaign group must have a schedule end date).
 - Newer actions such as `rename_campaign`, `set_campaign_schedule`,
-  `set_campaign_targeting`, and `create_creative` are also listed today; build
-  their params only from the schema `list_actions` returns, and confirm first.
+  `set_campaign_targeting`, and `create_creative` are also listed today.
+  `set_campaign_targeting` replaces the campaign's entire audience, requires
+  `interfaceLocales`, and the result must reach at least 300 members; say so
+  in the confirmation. `create_creative` builds an ad from an existing post
+  and creates it as a draft by default; `intended_status` ACTIVE starts
+  spend at once, so keep the default unless the user asks. Build their
+  params only from the schema `list_actions` returns, and confirm first.
 
 Budget mechanics:
 

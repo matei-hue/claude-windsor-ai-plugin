@@ -1,12 +1,12 @@
 ---
 name: microsoft-ads
-description: Analyze and manage Microsoft Advertising (Bing Ads) through Windsor.ai. Use when the user asks about their Microsoft Ads performance — pulling live campaign, ad group, keyword, or ad metrics (spend, impressions, clicks, CTR, CPC, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns or ad groups — or when they want to pause or enable a campaign or ad group, or change a campaign's daily budget. Do not use for other ad platforms (Google Ads, Meta/Facebook Ads, TikTok Ads, LinkedIn Ads), organic Bing or web search rankings, or website analytics.
+description: Analyze and manage Microsoft Advertising (Bing Ads) through Windsor.ai. Use when the user asks about their Microsoft Ads performance — pulling live campaign, ad group, keyword, or ad metrics (spend, impressions, clicks, CTR, CPC, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns or ad groups — or when they want to pause or enable a campaign, ad group or ad, change a campaign's daily budget, add or remove negative keywords, or create an ad group or responsive search ad. Do not use for other ad platforms (Google Ads, Meta/Facebook Ads, TikTok Ads, LinkedIn Ads, Amazon Ads, ChatGPT Ads), organic Bing or web search rankings, or website analytics.
 ---
 
 # Microsoft Ads (Bing) via Windsor.ai
 
-Windsor.ai exposes live Microsoft Advertising (Bing Ads) data (read) and a
-small set of campaign and ad group management actions (write) through MCP
+Windsor.ai exposes live Microsoft Advertising (Bing Ads) data (read) and
+campaign, ad group, ad and negative keyword actions (write) through MCP
 tools. The connector id is `bing`. Pass `bing` as the connector on every tool call; the Windsor.ai server
 serves all connectors, so it is never implied.
 
@@ -15,7 +15,7 @@ Golden rules:
 - **Never guess field, account, action, or option names.** They come from
   `get_fields`, `get_connectors`, `list_actions`, and `get_options`. Call those
   first; do not invent identifiers.
-- **Reads are safe; writes change live campaign/ad group status or budget.**
+- **Reads are safe; writes change live campaigns, ad groups, ads and budgets.**
   Only call `execute_action` after the user has confirmed the specific change.
 - Report numbers the user asked for, concisely. Don't dump raw rows unless asked.
 
@@ -56,7 +56,7 @@ Common requests → recipe:
 - **Best / worst campaign or ad group:** pull the entity + the metric, then
   rank; return only what was asked (e.g. just the name) if the user
   constrained the output format.
-- **Efficiency:** CPA = cost ÷ conversions; ROAS = conversion value ÷ cost.
+- **Efficiency:** CPA = spend ÷ conversions; ROAS = conversion value ÷ spend.
   Compute from returned fields; note if conversions are zero.
 
 Watch out: Microsoft Ads money fields are in the account currency (state it if
@@ -65,7 +65,7 @@ substituting a different metric.
 
 ## 3. Managing campaigns and ad groups (write actions)
 
-Microsoft Ads exposes a small set of write actions via `list_actions` /
+Microsoft Ads exposes its write actions via `list_actions` /
 `execute_action`. Always call `list_actions` first for the exact ids and JSON
 schemas — treat the summary below as guidance, not gospel. They cover:
 
@@ -83,15 +83,33 @@ schemas — treat the summary below as guidance, not gospel. They cover:
   `apply_to_shared_budget` is set to `true`, because the change would also
   apply to every other campaign sharing that budget.
 
-There are no campaign or ad group **creation** actions, and no keyword or
-ad-level write actions — keyword and ad metrics are readable via `get_data`,
-but writes here cover only campaign/ad group status and campaign budgets.
+- **Ads:** `pause_ad` / `enable_ad` (need `ad_group_id` and `ad_id`). An ad
+  serves only when its ad group and campaign are active too.
+- **Negative keywords:** `push_negative_keywords` /
+  `remove_negative_keywords` at `level` `campaign` (with `campaign_id`) or
+  `ad_group` (with `ad_group_id` and its `campaign_id`). Match type is EXACT or
+  PHRASE (default PHRASE); Microsoft Ads has no broad match negatives.
+  Rejected keywords, such as duplicates, are skipped and listed. Removal does
+  not touch shared negative keyword lists.
+- **Create:** `create_ad_group` in an existing Search campaign (by
+  `campaign_id` or `campaign_name`), with an optional default `cpc_bid` in the
+  major unit; and `create_responsive_search_ad` in an ad group: 3 to 15
+  headlines (30 characters each), 2 to 4 descriptions (90 characters each),
+  optional pins (`Headline1`-`3`, `Description1`-`2`), `final_url`, optional
+  `path1`/`path2` (15 characters, no slash) and `final_url_suffix` for UTM
+  tags. Both are created **paused** unless `status` is `enabled`; keep the
+  default and enable them only when the user asks.
 
-Action names accept an id or a name directly (the action resolves
-`campaign_name` / `ad_group_name` at execution time), so a separate lookup
-call usually isn't needed — but if the target is ambiguous (e.g. "the
-underperforming ad group"), read and rank first, then confirm the specific
-one.
+There are no campaign creation, keyword (positive), bid editing or ad editing
+actions on Microsoft Ads. A new ad group therefore has no keywords from here:
+say so, and tell the user to add keywords in Microsoft Advertising before
+enabling it.
+
+Campaign and ad group status, budget and `create_ad_group` accept an id or a
+name (the action resolves `campaign_name` / `ad_group_name` at execution time);
+ad, negative keyword and ad creation actions need numeric ids, so a separate
+lookup call usually isn't needed — but if the target is ambiguous (e.g. "the
+underperforming ad group"), read and rank first, then confirm the specific one.
 
 Budget mechanics:
 
@@ -106,13 +124,20 @@ Budget mechanics:
 
 Write workflow — every time:
 
-1. Identify the target campaign (and ad group, if applicable) by id or name.
+1. Identify the target campaign (and ad group or ad, if applicable) by id or
+   name. For negatives, check the search terms report first and leave out
+   terms that match the account's own keywords or brand.
 2. Build the exact params from the `list_actions` schema.
 3. **Show the user the concrete change and ask them to confirm** — e.g.
    "Pause ad group 'Brand Terms' in campaign 'Q3 Sale'?" or "Set campaign
    'Q3 Sale' daily budget to $75.00?".
 4. Only after an explicit yes, call `execute_action` and report the result,
-   including any shared-budget side effects it reports.
+   including any shared-budget side effects or skipped keywords it reports.
+
+Budget changes and changes that turn spend on (enabling a campaign, ad group or
+ad, or creating an ad group or ad as enabled) can come back first as a preview
+with a `confirmation_token`. Show the preview, and only after the user approves
+it call `execute_action` again with that token.
 
 If the user says "pause the worst-performing ad group", first do the read +
 ranking, then name the specific ad group and confirm before pausing — don't

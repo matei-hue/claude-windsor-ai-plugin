@@ -1,0 +1,35 @@
+---
+name: paid-media-optimize
+description: Find and fix wasted ad spend across Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads, Amazon Ads and ChatGPT Ads through Windsor.ai: spend with no conversions, campaigns, ad sets and ad groups far above the account's cost per conversion, non-converting search terms, and budgets on items worth pausing. Use when the user asks where money is wasted, how to cut spend, or to optimize campaigns. Proposes changes and applies them only after explicit approval.
+---
+
+# Optimize ad spend
+
+Find spend that is not paying off, show the evidence, and apply the fixes the user approves.
+
+## 1. Scope
+- Call `get_connectors` and list the connected ad accounts. Ask which accounts to include if there are several; default to all. If there are more than five accounts or several clients, delegate the read to the portfolio-analyst agent instead of reading them all here.
+- Use the last 30 days unless the user gives a range. State the currency per account and never sum across currencies.
+
+## 2. Find waste, per platform
+For each ad connector, read field ids from `get_fields` first, then call `get_data` with campaign (and ad set or ad group) name and id, spend, clicks, impressions and conversions. For Meta Ads pick the action field for the result that matters (for example `actions_purchase`) and name it.
+- **Zero-conversion spend:** items with spend above zero and no conversions, sorted by spend.
+- **Expensive conversions:** items whose cost per conversion (spend / conversions) is more than twice the account average; show both numbers.
+- **Search terms (Google Ads):** hand off to `/search-terms` for the negative keyword flow.
+- **Amazon Ads:** use the Sponsored Products search term report to list terms with cost and no purchases in the chosen attribution window, and propose them as negative keywords (`add_negative_keywords`, campaign or ad group level). Keywords and targets with spend and no purchases can be paused (`set_keyword_state`) or get a lower bid (`set_keyword_bid`, `set_target_bid`).
+- **Microsoft Ads:** read search terms from the `search_query` field (confirm it with `get_fields`) and propose negatives through `push_negative_keywords` (EXACT or PHRASE only).
+- Ignore items with too little data to judge (for example under 1,000 impressions) and say so.
+
+## 3. Propose
+Present one table per account: item, spend, conversions, cost per conversion, suggested action (pause, lower budget or bid by an absolute amount, or add negatives), and the expected saving. Never propose touching brand campaigns or items the user marked as intentional.
+
+## 4. Apply only what is approved
+- Wait for an explicit yes to the exact list. Partial approval is fine.
+- Call `list_actions` for each connector and build params from the returned schema (`pause_campaign`, `pause_adset`, `set_campaign_budget` and similar; the live set is what `list_actions` returns). Units differ: Google Ads uses micros, Meta Ads the currency's minor unit (whole units for currencies without cents), and TikTok, LinkedIn, Microsoft, Amazon and ChatGPT Ads the major unit (TikTok budget changes take whole numbers only); show the user's amount and the value sent. Check the schema for required params such as `budget_type`.
+- Call `execute_action` once per approved change and report what changed, before and after, and anything the platform rejected.
+- If write actions are not enabled for the account, send the user to https://onboard.windsor.ai/app/settings/account and retry after they confirm.
+
+## Hand-offs
+- Reporting only -> /paid-media-insights
+- Other changes (new campaigns, bids, targeting) -> /paid-media-manage
+- More than five accounts or several clients at once -> portfolio-analyst agent
