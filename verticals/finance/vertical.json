@@ -1,0 +1,42 @@
+{
+  "name": "windsor-finance",
+  "displayName": "Windsor.ai for Finance",
+  "version": "0.1.0",
+  "repository": "https://github.com/windsor-ai/windsor-ai-finance-cursor-plugin",
+  "description": "Report on payments, subscriptions and accounting from Claude through Windsor.ai: Stripe, QuickBooks, PayPal, Xero, Chargebee and Braintree. Ask about revenue, refunds, fees, payouts, MRR and churn, unpaid and overdue invoices, and expenses by category. Create Stripe customers and subscriptions, and create, import, update, recategorize, void and delete QuickBooks transactions.",
+  "marketplaceDescription": "Windsor.ai for Finance: report on Stripe, QuickBooks, PayPal, Xero, Chargebee and Braintree, and update Stripe and QuickBooks, from Claude.",
+  "keywords": [
+    "finance",
+    "accounting",
+    "payments",
+    "subscriptions",
+    "mrr",
+    "revenue",
+    "invoices",
+    "bookkeeping",
+    "stripe",
+    "quickbooks",
+    "paypal",
+    "xero",
+    "chargebee",
+    "braintree",
+    "agency",
+    "mcp"
+  ],
+  "mcp": {
+    "server": "windsor-finance",
+    "url": "https://mcp.windsor.ai/finance/",
+    "description": "Windsor.ai for Finance: Stripe, QuickBooks, PayPal, Xero, Chargebee and Braintree data and write actions"
+  },
+  "skills": [
+    "finance-manage",
+    "stripe",
+    "quickbooks"
+  ],
+  "commands": [],
+  "agents": [],
+  "replacements": {
+    "/windsor-connect": "/finance-get-started",
+    "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector."
+  }
+}

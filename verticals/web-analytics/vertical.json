@@ -1,0 +1,49 @@
+{
+  "name": "windsor-web-analytics",
+  "displayName": "Windsor.ai for Web Analytics",
+  "version": "0.1.0",
+  "repository": "https://github.com/windsor-ai/windsor-ai-web-analytics-cursor-plugin",
+  "description": "Ask about your website and organic search traffic from Claude through Windsor.ai. Report on Google Analytics 4 sessions, users, engagement, key events and revenue by channel and landing page, Google Search Console clicks, impressions, CTR and position by query and page, AI assistant referral traffic, traffic drops, Core Web Vitals, and keyword rankings and backlinks. Works with GA4, Search Console, Google Business Profile, Bing Webmaster Tools, PageSpeed Insights, Microsoft Clarity, Matomo, Plausible, Piwik PRO, Yandex Metrica, Adobe Analytics, Amplitude, Mixpanel, Semrush, Ahrefs, SE Ranking and Serpstat. Publish Google Business Profile posts, reply to reviews and update listing details.",
+  "marketplaceDescription": "Windsor.ai for Web Analytics: GA4, Search Console, Google Business Profile, SEO tools and product analytics from Claude.",
+  "keywords": [
+    "web-analytics",
+    "seo",
+    "ga4",
+    "google-analytics",
+    "google-search-console",
+    "organic-search",
+    "google-business-profile",
+    "local-seo",
+    "bing-webmaster-tools",
+    "pagespeed",
+    "core-web-vitals",
+    "semrush",
+    "ahrefs",
+    "matomo",
+    "plausible",
+    "amplitude",
+    "mixpanel",
+    "microsoft-clarity",
+    "ai-referral-traffic",
+    "agency",
+    "mcp"
+  ],
+  "mcp": {
+    "server": "windsor-web-analytics",
+    "url": "https://mcp.windsor.ai/web_analytics/",
+    "description": "Windsor.ai for Web Analytics: GA4, Search Console, Google Business Profile, SEO tool and product analytics data"
+  },
+  "skills": [
+    "google-analytics-4",
+    "google-search-console",
+    "google-business-profile",
+    "seo-tools",
+    "product-analytics"
+  ],
+  "commands": [],
+  "agents": [],
+  "replacements": {
+    "/windsor-connect": "/web-analytics-get-started",
+    "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector."
+  }
+}

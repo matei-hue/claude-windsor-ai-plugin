@@ -1,0 +1,34 @@
+---
+name: finance-manage
+description: Make confirmed changes in Stripe and QuickBooks Online through Windsor.ai - create Stripe customers and subscriptions; create, import, update, recategorize, void and delete QuickBooks transactions and accounts. PayPal, Xero, Chargebee and Braintree are read-only. Use when the user wants to create, record, import, recategorize, void or delete something in a finance tool. Always read first, confirm the exact change, then execute. Do not use for reporting only.
+---
+
+# Manage finance records
+
+Make confirmed changes through Windsor.ai. Write actions exist on Stripe (`stripe`) and QuickBooks Online (`quickbooks`). PayPal (`paypal_transaction`), Xero (`xero`), Chargebee (`chargebee`) and Braintree (`braintree`) are read-only. The exact set is whatever `list_actions` returns; never assume an action exists. The stripe and quickbooks skills list each tool's actions.
+
+## Non-negotiable contract
+- Every write follows read, propose, confirm, execute. Never call `execute_action` without an explicit yes to the specific change.
+- Do not improvise a write with a different tool. If `list_actions` has no matching action, say so and offer the dashboard link from `get_windsor_login_url`.
+- One change per confirmation. For a batch, list every item and get one explicit approval for the exact list.
+
+## Workflow
+1. Call `get_connectors` to find the account; ask if several match.
+2. Resolve the target with a `get_data` read so the change points at an id, not a name.
+3. Call `list_actions` for the connector and build the params from the returned JSON schema.
+4. Show the record, its id, the amounts with currency, and the old and new values, and ask for confirmation.
+5. After an explicit yes, call `execute_action` once and report the result.
+
+## Rules that prevent wrong writes
+- Show money in the user's terms and in the unit sent: Stripe takes the minor unit (5000 = 50.00).
+- A Stripe subscription charges the customer on every interval. A QuickBooks void or delete cannot be undone. Say so in the confirmation.
+- Never create a transaction or subscription with placeholder amounts, accounts or customers.
+- If `execute_action` reports that write actions are not enabled for the account, send the user to https://onboard.windsor.ai/app/settings/account to turn them on, then retry after they confirm.
+- If it reports a missing permission, hand off to /windsor-connect to reconnect the account.
+
+## Hand-offs
+- Reporting, rankings, comparisons, trends -> /finance-insights
+- Connecting or reconnecting an account -> /windsor-connect
+
+## Answer with evidence
+State what changed, in which tool and record, and the values before and after. Never claim a change succeeded without the `execute_action` result.

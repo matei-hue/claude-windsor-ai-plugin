@@ -1,0 +1,13 @@
+---
+name: revenue-report
+description: Weekly gross revenue, refunds and net revenue from Stripe, PayPal, Braintree, Chargebee, QuickBooks or Xero, against the previous period
+---
+
+# /revenue-report
+
+1. Call `get_connectors` and list the connected payment (`stripe`, `paypal_transaction`, `braintree`, `chargebee`) and accounting (`quickbooks`, `xero`) sources. If both a payment and an accounting source are connected, ask which to use, since they record the same sales twice.
+2. Read field ids with `get_fields` and call `get_data` by week for the last 90 days (or the user's range): charges or invoices, gross revenue, refunds, fees and net revenue where available.
+3. Show the weekly trend, the period total against the previous period, the top customers by revenue, and refunds as a share of revenue.
+4. State the currency and whether amounts are gross or net of fees. Never add across currencies.
+
+This command is read-only.

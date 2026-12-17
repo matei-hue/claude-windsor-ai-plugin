@@ -1,39 +1,41 @@
 ---
 name: web-analytics-insights
-description: Report, rank, compare, and trend web analytics performance across Google Analytics 4 and Google Search Console through Windsor.ai. Use when the user asks about sessions, users, engagement rate, conversions, and revenue from GA4; clicks, impressions, CTR, and average position from Search Console. Do not use to change anything, to connect an account, or to schedule exports - route those to the sibling skills.
+description: Report, rank, compare, and trend website and search performance through Windsor.ai across Google Analytics 4, Google Search Console, Google Business Profile, Bing Webmaster Tools, PageSpeed Insights, Microsoft Clarity, Matomo, Plausible, Piwik PRO, Yandex Metrica, Adobe Analytics, Amplitude, Mixpanel, Semrush, Ahrefs, SE Ranking and Serpstat. Use for sessions, users, engagement, key events and revenue by channel, source or landing page; organic clicks, impressions, CTR and position by query or page; AI assistant referral traffic; traffic drops; page speed; and when the user asks what this plugin can do. Do not use to change anything.
 ---
 
-# Web Analytics insights
+# Web analytics insights
 
-Read live web analytics data from Google Analytics 4 and Google Search Console through Windsor.ai and turn it
-into a clear report, ranking, comparison, or trend. The main connector ids for this area are googleanalytics4 (GA4), searchconsole (Google Search Console). Other sources in the same category work the same way; find their ids with get_connectors.
-
-## Stay in scope
-- Use this skill for metrics, rankings, comparisons, trends, and breakdowns of sessions, users, engagement rate, conversions, and revenue from GA4; clicks, impressions, CTR, and average position from Search Console across property or site, page, channel, and query.
-- If the user asks to connect, reconnect, or add an account, use /windsor-connect instead.
-- If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.
+Read live website, search and product analytics data through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. This plugin connects Google Analytics 4 (`googleanalytics4`), Google Search Console (`searchconsole`), Google Business Profile (`google_my_business`), Bing Webmaster Tools (`bing_webmaster`), PageSpeed Insights (`google_pagespeed`), Microsoft Clarity (`microsoft_clarity`), Matomo (`matomo`), Plausible (`plausible`), Piwik PRO (`piwik_pro`), Yandex Metrica (`yandex_metrica`), Adobe Analytics (`adobe2`), Amplitude (`amplitude`), Mixpanel (`mixpanel`), Semrush (`semrush`), Ahrefs (`ahrefs`), SE Ranking (`seranking`) and Serpstat (`serpstat`).
 
 ## Resolve scope and time
-- Call get_connectors first to see which of the six sources have connected accounts. If several accounts match the request, ask which one.
-- Read field ids from get_fields for the chosen connector, and get_options for date-filter columns and connector options. Never guess ids or field names.
-- Use the date range the user gave. If none, use a sensible preset (last_30d, this_month, last_7d), and state which one you used. Append T to a preset to include today.
+- Call `get_connectors` first. If the source the question needs is not connected, hand off to /windsor-connect. If several properties or sites match, ask which one.
+- Read field ids from `get_fields` for the chosen connector, and `get_options` for date-filter columns and connector options. Never guess ids or field names.
+- Use the date range the user gave. If none, use a sensible preset (last_30d, this_month, last_7d) and state which one you used. Append T to a preset to include today.
 
 ## Choose the smallest useful read
-- Traffic comparison -> GA4 fields [date, sessions, users, conversions] for both periods; compare in the answer.
-- Top queries -> Search Console fields [query, clicks, impressions, ctr, position], rank by clicks unless told otherwise.
-- Landing pages -> GA4 fields [landing page, sessions, engagement rate, conversions].
-- Page movers -> Search Console fields [page, clicks] for two periods; report gains and losses.
+- Traffic by channel -> GA4 date or channel group with sessions, users, engaged sessions and key events, for both periods; compare in the answer.
+- Top queries -> Search Console query with clicks, impressions, CTR and position, ranked by clicks unless told otherwise.
+- Landing pages -> GA4 landing page with sessions, engagement rate and key events; add Search Console clicks for the same pages when the user asks about organic traffic.
+- Traffic drop -> the last 7 days against the 7 before, by channel, then source, then landing page; name the step that explains most of the drop.
+- AI assistant traffic -> GA4 sessions by session source for chatgpt.com, copilot, perplexity and gemini; say these are referrals GA4 recorded, not all visits from those assistants.
+- Page speed -> the pagespeed or seo-tools skill; Core Web Vitals per URL and strategy (mobile or desktop).
+- Product events -> the product-analytics skill.
 - Keep field sets small and request only the accounts you need. Check for truncated or paginated results before claiming complete coverage.
 
 ## Accuracy guardrails
-- GA4 and Search Console count different things (sessions vs clicks); never add them together.
-- Search Console data lags about two days and average position is an average of averages; say so when precision matters.
-- These sources expose no write actions; never imply a site or property setting can be changed from here.
-- If a field the user wants is not in get_fields, say so rather than substituting a different metric.
-- If "best", "top", or "worst" lacks a metric, ask which metric should define the ranking.
+- GA4 counts sessions, Search Console counts clicks, Plausible and Matomo count visits; never add them together.
+- Search Console data lags about two days, and average position is an average of averages; say so when precision matters.
+- Compute rates (CTR, engagement rate, conversion rate) from summed totals, never by averaging rates across rows.
+- Only Google Business Profile has write actions here (see the google-business-profile skill). Never imply an analytics or search setting can be changed from here.
+- If a field the user wants is not in `get_fields`, say so rather than substituting a different metric.
+
+## Answering "what can you do"
+Call `get_connectors` with include_not_yet_connected=True and answer from it: which sources are connected and which can be connected. For ads, social media, CRM and e-commerce, use /windsor-insights.
 
 ## Answer with evidence
-Lead with the requested result, then state the account or source, the time window, and the numbers behind the conclusion. Keep internal ids and raw JSON out of the answer unless the user asks for them.
+Lead with the requested result, then state the source and property, the time window, and the numbers behind the conclusion. Keep internal ids and raw JSON out of the answer unless the user asks for them.
 
 ## Hand-offs
-After a report the user is likely to want regularly, offer once to set it up as a recurring export with /windsor-export. Never offer plans, upgrades, or pricing. Never repeat an offer the user declined.
+- Connecting a source -> /windsor-connect
+- Google Business Profile posts, reviews and listing edits -> /google-business-profile
+- Recurring, scheduled or automated exports -> /windsor-export

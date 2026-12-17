@@ -1,0 +1,46 @@
+{
+  "name": "windsor-ecommerce",
+  "displayName": "Windsor.ai for E-commerce",
+  "version": "0.1.0",
+  "repository": "https://github.com/windsor-ai/windsor-ai-ecommerce-cursor-plugin",
+  "description": "Report on and update your stores, marketplaces and shopping feeds from Claude through Windsor.ai: Shopify, Amazon Seller Central, WooCommerce, BigCommerce, Klaviyo and Google Merchant Center. Ask about sales, orders, average order value, top products, stock, Amazon sales by ASIN, Merchant Center product issues and Klaviyo revenue. Update Shopify products and inventory and fulfill orders, update Amazon listings, update WooCommerce products and orders and create coupons, create Klaviyo flows and change their status, and add, update and delete Google Merchant Center products.",
+  "marketplaceDescription": "Windsor.ai for E-commerce: report on and update Shopify, Amazon Seller Central, WooCommerce, BigCommerce, Klaviyo and Google Merchant Center from Claude.",
+  "keywords": [
+    "ecommerce",
+    "online-store",
+    "sales",
+    "orders",
+    "inventory",
+    "product-feed",
+    "shopify",
+    "amazon-seller-central",
+    "woocommerce",
+    "bigcommerce",
+    "klaviyo",
+    "google-merchant-center",
+    "shopping",
+    "email-marketing",
+    "agency",
+    "mcp"
+  ],
+  "mcp": {
+    "server": "windsor-ecommerce",
+    "url": "https://mcp.windsor.ai/ecommerce/",
+    "description": "Windsor.ai for E-commerce: Shopify, Amazon Seller Central, WooCommerce, BigCommerce, Klaviyo and Google Merchant Center data and write actions"
+  },
+  "skills": [
+    "ecommerce-insights",
+    "ecommerce-manage",
+    "shopify",
+    "amazon-seller-central",
+    "woocommerce",
+    "klaviyo",
+    "google-merchant-center"
+  ],
+  "commands": [],
+  "agents": [],
+  "replacements": {
+    "/windsor-connect": "/ecommerce-get-started",
+    "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector."
+  }
+}

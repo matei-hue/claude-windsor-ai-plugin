@@ -28,7 +28,7 @@ into a clear report, ranking, comparison, or trend. The main connector ids for t
 ## Accuracy guardrails
 - State the currency and whether amounts are gross or net of fees and refunds.
 - Accounting periods (Xero, QuickBooks) and payment timestamps (Stripe, PayPal, Braintree) do not line up exactly; say so when reconciling.
-- This skill is read-only. Where a source exposes write actions (list_actions tells you; Stripe does), route the change to a confirmed write flow instead of implying it can be done from a report.
+- This skill is read-only. Stripe and QuickBooks have write actions; route any change to /finance-manage.
 - If a field the user wants is not in get_fields, say so rather than substituting a different metric.
 - If "best", "top", or "worst" lacks a metric, ask which metric should define the ranking.
 

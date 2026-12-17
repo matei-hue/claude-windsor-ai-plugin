@@ -1,6 +1,6 @@
 ---
 name: gohighlevel
-description: Analyze GoHighLevel CRM data through Windsor.ai. Use when the user asks about their GoHighLevel account — contacts, opportunities and pipeline stages, deal value, appointments, campaigns, lead sources, or conversion rates. It can also create or update a contact and create an invoice, always after the user confirms the exact change. It does not send emails or SMS, book or change appointments, or modify pipeline or campaign settings. Do not use for other CRMs (HubSpot, Salesforce), outbound messaging, or ad-platform performance data.
+description: Analyze GoHighLevel CRM data through Windsor.ai. Use when the user asks about their GoHighLevel account — contacts, opportunities and pipeline stages, deal value, appointments, campaigns, lead sources, or conversion rates. It can also create or update a contact, add or remove tags, add a contact to a workflow or remove it, add or delete contact notes, and create a draft invoice, always after the user confirms the exact change. It does not send emails or SMS, book or change appointments, or modify pipeline or campaign settings. Do not use for other CRMs (HubSpot, Salesforce, Pipedrive), outbound messaging, or ad-platform performance data.
 ---
 
 # GoHighLevel via Windsor.ai
@@ -11,8 +11,10 @@ rates. The connector id is `gohighlevel`. Pass `gohighlevel` as the connector on
 serves all connectors, so it is never implied.
 
 Reads are the main job. The connector also exposes write actions, currently
-`create_contact`, `update_contact`, and `create_invoice` (the live set is
-whatever `list_actions` returns). It does **not** send emails or SMS, book or
+`create_contact`, `update_contact`, `add_tag`, `remove_tag`,
+`add_to_workflow`, `remove_from_workflow`, `add_contact_note`,
+`delete_contact_note` and `create_invoice` (the live set is whatever
+`list_actions` returns). It does **not** send emails or SMS, book or
 modify appointments, or change pipeline or campaign settings; say those are
 out of scope here.
 

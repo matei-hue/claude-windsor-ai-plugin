@@ -1,36 +1,34 @@
 ---
 name: ecommerce-manage
-description: Make confirmed changes on Shopify, Amazon Seller Central, WooCommerce, BigCommerce, Klaviyo, and Google Merchant Center through Windsor.ai - update Amazon product listings; create Klaviyo flows and set a flow's status; other sources expose write actions only if list_actions returns them. Use when the user wants to pause, enable, set, or update something. Always read first, confirm the exact change, then execute. Do not use for reporting only.
+description: Make confirmed changes on Shopify, Amazon Seller Central, WooCommerce, Klaviyo and Google Merchant Center through Windsor.ai - update Shopify products and inventory and fulfill orders; update Amazon listings; update WooCommerce products and order status, add order notes and create coupons; create Klaviyo flows and change a flow's status; add, update and delete Google Merchant Center products and create API data sources. BigCommerce is read-only. Use when the user wants to update, create, fulfill, publish or delete something in a store or feed. Always read first, confirm the exact change, then execute. Do not use for reporting only.
 ---
 
 # Manage e-commerce
 
-Make confirmed changes on connected e-commerce accounts through Windsor.ai:
-update Amazon product listings; create Klaviyo flows and set a flow's status; other sources expose write actions only if list_actions returns them. The main connector ids for this area are shopify, amazon_sp (Amazon Seller Central), woocommerce, bigcommerce, klaviyo, google_merchant. Other sources in the same category work the same way; find their ids with get_connectors.
+Make confirmed changes on connected stores and feeds through Windsor.ai. Write actions exist on Shopify (`shopify`), Amazon Seller Central (`amazon_sp`), WooCommerce (`woocommerce`), Klaviyo (`klaviyo`) and Google Merchant Center (`google_merchant`). BigCommerce (`bigcommerce`) is read-only. The exact set is whatever `list_actions` returns for the connector; never assume an action exists. The shopify, amazon-seller-central, woocommerce, klaviyo and google-merchant-center skills list each platform's actions.
 
 ## Non-negotiable contract
-- Interpret pause, enable, stop, resume, set, raise, lower, update, and change as a write request for this skill.
-- Every write follows read, propose, confirm, execute. Never call execute_action without an explicit yes to the specific change.
-- The set of actions is whatever list_actions returns for the connector. Do not assume an action exists, and do not improvise a write with a different tool.
+- Every write follows read, propose, confirm, execute. Never call `execute_action` without an explicit yes to the specific change.
+- Do not improvise a write with a different tool. If `list_actions` has no matching action, say so and offer the dashboard link from `get_windsor_login_url`.
 - One change per confirmation. For a batch, list every item and get one explicit approval for the exact list.
 
 ## Workflow
-1. Resolve the target with a get_data read (name plus id fields) so the change points at an id, not a name. If several items match, ask which one.
-2. Call list_actions for the connector and build the params from the returned JSON schema.
-3. Show the concrete change and ask for confirmation, for example "Pause campaign 'Summer Sale' (id ...) on account ...?" or "Set daily budget for campaign X to 50.00 (50000000 micros)?".
-4. After an explicit yes, call execute_action once and report the result, including anything the platform returned.
+1. Call `get_connectors` to find the store or feed; ask if several match.
+2. Resolve the target with a `get_data` read (name plus id fields) so the change points at an id, not a name.
+3. Call `list_actions` for the connector and build the params from the returned JSON schema.
+4. Show the item, its id, the old and new values, and ask for confirmation.
+5. After an explicit yes, call `execute_action` once and report the result.
 
 ## Rules that prevent wrong writes
-- Resolve the exact listing or flow with a get_data read before proposing a change.
-- Show the current value, the proposed value, and the target account in the confirmation; write only after an explicit yes.
-- Listing edits can affect live storefront content; say so in the confirmation.
-- If the user says "pause the worst one", first run the read and ranking (or hand the ranking to /ecommerce-insights), then name the specific item and confirm before writing.
-- If execute_action reports that write actions are not enabled for the account, send the user to https://onboard.windsor.ai/app/settings/account to turn them on, then retry after they confirm.
+- Prices and stock are absolute values. To raise a price by 10 percent, read the current price, compute the new amount and set that.
+- Say when a change reaches customers: a fulfilled Shopify order can send a shipping email, a WooCommerce status change or customer note can email the customer, and a Klaviyo flow set to live starts sending.
+- Deleting a Google Merchant Center product removes it from Shopping ads and free listings; name the product and its id in the confirmation.
+- If `execute_action` reports that write actions are not enabled for the account, send the user to https://onboard.windsor.ai/app/settings/account to turn them on, then retry after they confirm.
+- If it reports a missing permission, hand off to /windsor-connect to reconnect the account.
 
-## Stay in scope
-- Reporting without a change -> /ecommerce-insights.
-- Creating a Klaviyo flow follows the same read, propose, confirm, execute steps in this skill; keep it in draft unless the user asks for live.
-- Connecting or reconnecting an account -> /windsor-connect.
+## Hand-offs
+- Reporting, rankings, comparisons, trends -> /ecommerce-insights
+- Connecting or reconnecting an account -> /windsor-connect
 
 ## Answer with evidence
-State what changed, on which account and item, and the value before and after. Never claim a change succeeded without the execute_action result.
+State what changed, in which store and item, and the value before and after. Never claim a change succeeded without the `execute_action` result.
