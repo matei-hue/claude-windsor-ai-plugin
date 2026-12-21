@@ -1,6 +1,6 @@
 ---
 name: campaign-report
-description: Campaign performance report across every connected ad account: Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads, Amazon Ads and ChatGPT Ads
+description: "Campaign performance report across every connected ad account: Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads, Amazon Ads and ChatGPT Ads"
 ---
 
 # /campaign-report

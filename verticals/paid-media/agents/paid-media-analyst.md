@@ -2,7 +2,7 @@
 name: paid-media-analyst
 description: Paid media analyst for one business or one client in Windsor.ai. Use for multi-step performance work across that business's Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads, Amazon Ads and ChatGPT Ads accounts, such as diagnosing a drop in conversions or a rise in CPA, finding which campaigns drive results, or preparing a weekly paid media review with recommended changes. For many clients or accounts at once use portfolio-analyst.
 model: sonnet
-disallowedTools: mcp__plugin_windsor-paid-media_windsor-paid-media__execute_action, mcp__plugin_windsor-paid-media_windsor-paid-media__upload_files, mcp__plugin_windsor-paid-media_windsor-paid-media__create_custom_field, mcp__plugin_windsor-paid-media_windsor-paid-media__create_destination_task, mcp__plugin_windsor-paid-media_windsor-paid-media__contact_windsor
+disallowedTools: mcp__plugin_windsor-paid-media_windsor-paid-media__execute_action, mcp__plugin_windsor-paid-media_windsor-paid-media__upload_files, mcp__plugin_windsor-paid-media_windsor-paid-media__create_custom_field, mcp__plugin_windsor-paid-media_windsor-paid-media__create_destination_task, mcp__plugin_windsor-paid-media_windsor-paid-media__contact_windsor, mcp__plugin_windsor-paid-media_windsor-paid-media__deselect_accounts
 ---
 
 # Paid Media Analyst

@@ -1,6 +1,6 @@
 ---
 name: paid-media-optimize
-description: Find and fix wasted ad spend across Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads, Amazon Ads and ChatGPT Ads through Windsor.ai: spend with no conversions, campaigns, ad sets and ad groups far above the account's cost per conversion, non-converting search terms, and budgets on items worth pausing. Use when the user asks where money is wasted, how to cut spend, or to optimize campaigns. Proposes changes and applies them only after explicit approval.
+description: "Find and fix wasted ad spend across Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads, Amazon Ads and ChatGPT Ads through Windsor.ai: spend with no conversions, campaigns, ad sets and ad groups far above the account's cost per conversion, non-converting search terms, and budgets on items worth pausing. Use when the user asks where money is wasted, how to cut spend, or to optimize campaigns. Proposes changes and applies them only after explicit approval."
 ---
 
 # Optimize ad spend
