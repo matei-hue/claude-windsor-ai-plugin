@@ -1,12 +1,13 @@
 ---
 name: microsoft-ads
-description: Analyze and manage Microsoft Advertising (Bing Ads) through Windsor.ai. Use when the user asks about their Microsoft Ads performance — pulling live campaign, ad group, keyword, or ad metrics (spend, impressions, clicks, CTR, CPC, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns or ad groups — or when they want to pause or enable a campaign, ad group or ad, change a campaign's daily budget, add or remove negative keywords, or create an ad group or responsive search ad. Do not use for other ad platforms (Google Ads, Meta/Facebook Ads, TikTok Ads, LinkedIn Ads, Amazon Ads, ChatGPT Ads), organic Bing or web search rankings, or website analytics.
+description: Analyze and manage Microsoft Advertising (Bing Ads) through Windsor.ai. Use when the user asks about their Microsoft Ads performance — pulling live campaign, ad group, keyword, or ad metrics (spend, impressions, clicks, CTR, CPC, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns or ad groups — or when they want to pause or enable a campaign, ad group or ad, change a campaign's daily budget, add, pause, rebid or remove keywords, set an ad group's max CPC bid, add or remove negative keywords, create an ad group or responsive search ad, or build, target or exclude a customer list audience. Do not use for other ad platforms (Google Ads, Meta/Facebook Ads, TikTok Ads, LinkedIn Ads, Amazon Ads, ChatGPT Ads), organic Bing or web search rankings, or website analytics.
 ---
 
 # Microsoft Ads (Bing) via Windsor.ai
 
 Windsor.ai exposes live Microsoft Advertising (Bing Ads) data (read) and
-campaign, ad group, ad and negative keyword actions (write) through MCP
+campaign, ad group, ad, keyword, negative keyword, bid and audience actions
+(write) through MCP
 tools. The connector id is `bing`. Pass `bing` as the connector on every tool call; the Windsor.ai server
 serves all connectors, so it is never implied.
 
@@ -100,14 +101,47 @@ schemas — treat the summary below as guidance, not gospel. They cover:
   tags. Both are created **paused** unless `status` is `enabled`; keep the
   default and enable them only when the user asks.
 
-There are no campaign creation, keyword (positive), bid editing or ad editing
-actions on Microsoft Ads. A new ad group therefore has no keywords from here:
-say so, and tell the user to add keywords in Microsoft Advertising before
+- **Keywords:** `push_keywords` adds keywords to an ad group (needs
+  `campaign_id`, `ad_group_id` and `keywords`). Each keyword has `text`, a
+  `match_type` of BROAD, PHRASE or EXACT (default BROAD) and an optional `bid`
+  in the major unit; without a bid it uses the ad group bid. Keywords are added
+  **paused** unless `status` is `enabled` (for the whole push, or per keyword).
+  `update_keywords` changes the `status` and/or `bid` of keywords by
+  `keyword_id` (the `get_data` field `keyword_id`, or the result of
+  `push_keywords`); text and match type cannot be changed, so remove and add
+  again. `remove_keywords` deletes keywords by id and cannot be undone: a
+  keyword added again with `push_keywords` gets a new id and no history, so
+  prefer pausing.
+- **Bids:** `set_max_cpc` sets an ad group's default max CPC bid (by id or name,
+  plus the parent campaign) in the major unit. Keyword and ad group bids apply
+  only under the ManualCpc or EnhancedCpc bid strategy; Microsoft ignores them
+  under automated bidding, so check the campaign's strategy and say so.
+- **Audiences:** `create_customer_list_audience` creates an empty customer list
+  (`name`, optional `membership_duration_days` 1 to 390, or -1 for no
+  expiration; Microsoft's default is 30). `upload_customer_list` adds, removes
+  or replaces its emails (`operation` `add`, `remove` or `replace`, at most
+  1,000 emails per call; raw emails are trimmed, lowercased and sent only as
+  SHA-256 hashes). Microsoft matches emails only, takes up to 48 hours, and
+  targets an audience only from 300 matched people. Uploading needs the
+  Microsoft Customer Match terms accepted in Microsoft Advertising; Windsor.ai
+  never accepts them for the advertiser. `attach_audience` targets an audience
+  on a campaign or ad group (`bid_adjustment_percent` -90 to 900;
+  `targeting_mode` `unchanged`, `targeting` or `observation`, which applies to
+  every audience of that campaign or ad group), `exclude_audience` excludes one
+  (for example existing customers from prospecting), and `detach_audience`
+  removes both. Microsoft does not allow audience targets on a campaign and
+  on its ad groups at the same time, so attach at one level only. Audience ids
+  come from the `audience_id` field of the Audiences
+  table. Performance Max campaigns take audiences only as exclusions.
+
+There are no campaign creation or ad editing actions on Microsoft Ads. A new
+ad group starts with no keywords: add them with `push_keywords` before
 enabling it.
 
-Campaign and ad group status, budget and `create_ad_group` accept an id or a
-name (the action resolves `campaign_name` / `ad_group_name` at execution time);
-ad, negative keyword and ad creation actions need numeric ids, so a separate
+Campaign and ad group status, budget, `set_max_cpc` and `create_ad_group`
+accept an id or a name (the action resolves `campaign_name` / `ad_group_name`
+at execution time); ad, keyword, negative keyword, audience list and targeting, and ad creation
+actions need numeric ids, so a separate
 lookup call usually isn't needed — but if the target is ambiguous (e.g. "the
 underperforming ad group"), read and rank first, then confirm the specific one.
 
@@ -134,8 +168,9 @@ Write workflow — every time:
 4. Only after an explicit yes, call `execute_action` and report the result,
    including any shared-budget side effects or skipped keywords it reports.
 
-Budget changes and changes that turn spend on (enabling a campaign, ad group or
-ad, or creating an ad group or ad as enabled) can come back first as a preview
+Budget and bid changes, audience targets, and changes that turn spend on
+(enabling a campaign, ad group, ad or keyword, or creating an ad group, ad or
+keyword as enabled) can come back first as a preview
 with a `confirmation_token`. Show the preview, and only after the user approves
 it call `execute_action` again with that token.
 

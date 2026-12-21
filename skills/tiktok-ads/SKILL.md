@@ -127,8 +127,10 @@ Budget mechanics:
 - Lifetime budget changes take effect immediately. Daily and dynamic daily
   budget changes take effect from 00:00 the following day in the ad account's
   time zone; say so if the user expects an instant change.
-- Ad groups in Upgraded Smart+ campaigns are not supported by
-  `set_ad_group_budget`; their budget is changed in TikTok Ads Manager.
+- Upgraded Smart+ campaigns, and Upgraded Smart+ ad groups with a total or dynamic
+  daily budget, are updated through TikTok's Smart+ endpoints by the same
+  `set_campaign_budget` and `set_ad_group_budget` actions, and a Smart+ ad
+  group budget change takes effect immediately.
 - Budget, bid and targeting changes, and changes that turn spend on (enabling
   a campaign, ad group or ad), can come back first as a preview with a
   `confirmation_token`. Show the preview, and only after the user approves it

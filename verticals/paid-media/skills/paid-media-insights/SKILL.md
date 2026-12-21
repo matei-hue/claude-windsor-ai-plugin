@@ -29,7 +29,7 @@ Read live ad platform data through Windsor.ai and turn it into a clear report, r
 - Google Ads: `spend`, `cost`, `cpc`, `cost_per_conversion` and `budget_amount` are in the account currency; only fields whose id ends in `_micros` are in micros (1,000,000 = 1.00), so convert those before showing. Search terms cannot be requested together with keyword fields, so read them in separate calls.
 - Meta Ads: reach and frequency are deduplicated over the period; use `year_week_iso` or `year_month` for weekly or monthly reach instead of summing daily rows. Meta has no single conversions field: pick the action field for the result the user means (for example `actions_purchase` and `action_values_purchase`) and name it.
 - LinkedIn Ads: conversions depend on the Insight Tag or conversion API setup; zero conversions with steady spend can mean tracking, not performance.
-- ChatGPT Ads: conversions are click-through conversions for the account's configured events; `order_created_roas` is attributed order sales over spend. See the chatgpt-ads skill.
+- ChatGPT Ads: conversions follow the `attribution_window` option; the default `legacy` counts click-through conversions only, and `30d_click_1d_view` matches OpenAI Ads Manager. Say which window you used; `order_created_roas` is attributed order sales over spend. See the chatgpt-ads skill.
 - Amazon Ads: fields are grouped by report prefix (for example `sponsored_products_campaign__cost`); keep one report per call and pick one attribution window (1, 7, 14 or 30 days). See the amazon-ads skill.
 
 ## Answering "what can you do"

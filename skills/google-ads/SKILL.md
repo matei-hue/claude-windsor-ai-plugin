@@ -1,6 +1,6 @@
 ---
 name: google-ads
-description: "Analyze and manage Google Ads through Windsor.ai. Use when the user asks about their Google Ads performance, such as pulling campaign, ad group, or keyword metrics (cost, impressions, clicks, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns, or when they want to pause or enable campaigns, ad groups or ads, change budgets, bids, bidding strategies or portfolio bidding strategies, edit responsive search ads or Performance Max asset groups, upload image assets, set tracking templates or final URL suffixes (UTM parameters), change network and location settings, add keywords or negative keywords, set targeting, or create campaigns (Search, Display or Performance Max), ad groups, asset groups and responsive search ads. Do not use for other ad platforms (Meta/Facebook, TikTok, LinkedIn, Microsoft Ads, Amazon Ads, ChatGPT Ads), organic social, or GA4/website analytics."
+description: "Analyze and manage Google Ads through Windsor.ai. Use when the user asks about their Google Ads performance, such as pulling campaign, ad group, or keyword metrics (cost, impressions, clicks, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns, or when they want to pause or enable campaigns, ad groups or ads, change budgets, bids, bidding strategies or portfolio bidding strategies, edit responsive search ads or Performance Max asset groups, upload image assets, set tracking templates or final URL suffixes (UTM parameters), change network and location settings, add keywords or negative keywords, set targeting, set device bid adjustments or Shopping product group bids, or create campaigns (Search, Display or Performance Max), ad groups, asset groups, responsive search ads, and image or responsive display ads. Do not use for other ad platforms (Meta/Facebook, TikTok, LinkedIn, Microsoft Ads, Amazon Ads, ChatGPT Ads), organic social, or GA4/website analytics."
 ---
 
 # Google Ads via Windsor.ai
@@ -147,6 +147,42 @@ schemas, and treat the summary below as a guide. They cover:
   those campaigns in the confirmation. Read them with `get_data` and the
   `bidding_strategy_*` fields. To detach a campaign, set a standard strategy
   with `set_campaign_bidding_strategy`.
+- **Display ads:** both need a Display ad group (type DISPLAY_STANDARD) and
+  are created **paused** unless `status` is `enabled`.
+  `create_image_ad` makes 1 to 20 fixed-size banner ads, one per image, with
+  one `final_url`: images come as `image_asset_ids` from `upload_image_asset`
+  or as uploaded JPEG or PNG files, each at most 150 KB in one of Google's
+  fixed sizes (300x250, 728x90, 320x50, 160x600, 970x250 and others; the action
+  description lists them all). The images are checked before anything is created, and an ad
+  Google refuses is reported while the others are still created.
+  `create_responsive_display_ad` needs `headlines` (1 to 5, 30 characters),
+  `long_headline` (90), `descriptions` (1 to 5, 90), `business_name` (25),
+  `final_url`, and at least one landscape (1.91:1, from 600x314) and one square
+  (1:1, from 300x300) image, at most 15 together, as asset ids or uploaded
+  JPEG or PNG files; logos are optional.
+- **Device bid adjustments:** `set_device_bid_modifier` (needs `campaign_id`,
+  `device` DESKTOP, MOBILE, TABLET or CONNECTED_TV, and `bid_modifier`).
+  `bid_modifier` is a **multiplier, not a percent**: `1.2` bids 20% more, `0.7`
+  30% less, the range is 0.1 to 10.0, `0` opts the campaign out of the device
+  and `null` removes the adjustment. Search and Shopping campaigns have no
+  CONNECTED_TV. Smart Bidding ignores device adjustments except `0`, so they
+  apply in full only under Manual CPC; say so when the campaign uses Smart
+  Bidding. Google may refuse adjustments on Performance Max and Smart
+  campaigns.
+- **Shopping product groups** (Standard Shopping with Manual CPC only, not
+  Performance Max): `update_product_group_bids` sets bids on product groups by
+  `criterion_id` with `cpc_bid_micros` in **micros**, all or nothing.
+  `subdivide_product_group` splits a group by Merchant Center item id;
+  splitting a unit group recreates it with a **new id and no history**, so say
+  so. `remove_product_group` removes a group (its products move to "Other") or
+  collapses a subdivision into one new group. The result of a split names the
+  call that undoes it.
+- **Performance Max assets:** `list_asset_group_assets` (read-only, needs
+  `asset_group_id`) lists an asset group's headlines, descriptions, images,
+  logos and videos with counts against Google's limits, and shows assets that
+  Google created automatically separately, because `update_asset_group_assets`
+  does not remove them.
+  Call it before changing an asset group's assets.
 - **Tracking:** `set_url_options` sets or clears the final URL suffix and the
   tracking template of one campaign, ad group or ad (for example UTM
   parameters). Google uses the most specific level. A change on an ad sends the

@@ -1,6 +1,6 @@
 ---
 name: linkedin-ads
-description: Analyze and manage LinkedIn Ads through Windsor.ai. Use when the user asks about their LinkedIn Ads performance — spend, impressions, clicks, CTR, CPC, conversions, or leads at campaign, campaign-group, or creative level, with member demographic breakdowns — or wants to pause/enable a campaign, campaign group, or creative, or change a campaign or campaign-group budget. Also use it to rename a campaign, change its schedule or targeting, or create an ad from an existing post. Do not use for LinkedIn organic company-page data (that's the LinkedIn Organic connector), other ad platforms, or GA4/web analytics.
+description: Analyze and manage LinkedIn Ads through Windsor.ai. Use when the user asks about their LinkedIn Ads performance — spend, impressions, clicks, CTR, CPC, conversions, or leads at campaign, campaign-group, or creative level, with member demographic breakdowns — or wants to pause/enable a campaign, campaign group, or creative, or change a campaign or campaign-group budget. Also use it to rename a campaign, change its schedule, targeting or audiences, upload a company list audience, or create an ad from an existing post. Do not use for LinkedIn organic company-page data (that's the LinkedIn Organic connector), other ad platforms, or GA4/web analytics.
 ---
 
 # LinkedIn Ads via Windsor.ai
@@ -70,6 +70,17 @@ below as guidance:
   and creates it as a draft by default; `intended_status` ACTIVE starts
   spend at once, so keep the default unless the user asks. Build their
   params only from the schema `list_actions` returns, and confirm first.
+- **Audiences:** `create_company_list_audience` uploads a list of target
+  companies (`name` and 1 to 300,000 `companies`, each with at least a
+  `company_name`, `domain`, `website` or `linkedin_page_url`; LinkedIn
+  recommends at least 1,000). Matching takes up to 48 hours; check
+  `audience_status` and `audience_size` before using it.
+  `set_campaign_audiences` (needs `campaign_id`) sets the audiences a campaign
+  includes and excludes (`include_audience_ids`, `exclude_audience_ids`; leave
+  one out to keep it, pass `[]` to clear it) and keeps the rest of its
+  targeting; the result gives the ids that restore the previous audiences.
+  `delete_audience` permanently deletes a list-upload audience of the account,
+  and LinkedIn refuses it while an active campaign uses the audience.
 
 Budget mechanics:
 

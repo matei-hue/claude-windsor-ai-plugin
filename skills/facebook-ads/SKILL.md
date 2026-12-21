@@ -1,6 +1,6 @@
 ---
 name: facebook-ads
-description: Analyze and manage Meta Ads (Facebook & Instagram ad placements) through Windsor.ai. Use when the user asks about their Facebook Ads / Meta Ads performance (campaign, ad set, or ad metrics such as spend, impressions, clicks, conversions, CPA, ROAS; comparing date ranges; finding top or underperforming campaigns), or when they want to create, pause, or enable a campaign, ad set, or ad, change a budget, boost an existing post, edit ad creative or targeting, duplicate an ad set, look up targeting interests or locations, list audiences or create a website or lookalike audience, create a lead form (Instant Form), or archive or delete a campaign, ad set, or ad. Do not use for other ad platforms (Google Ads, TikTok, LinkedIn, Microsoft Ads, Amazon Ads, ChatGPT Ads), organic Facebook Page posts or Instagram organic content, or designing/generating ad creative images.
+description: Analyze and manage Meta Ads (Facebook & Instagram ad placements) through Windsor.ai. Use when the user asks about their Facebook Ads / Meta Ads performance (campaign, ad set, or ad metrics such as spend, impressions, clicks, conversions, CPA, ROAS; comparing date ranges; finding top or underperforming campaigns), or when they want to create, pause, or enable a campaign, ad set, or ad, change a budget, boost an existing post, edit ad creative or targeting, duplicate an ad set, look up targeting interests or locations, list audiences, create a website, lookalike or customer list audience, upload a customer list, send offline conversions through the Conversions API, create a lead form (Instant Form), or archive or delete a campaign, ad set, or ad. Do not use for other ad platforms (Google Ads, TikTok, LinkedIn, Microsoft Ads, Amazon Ads, ChatGPT Ads), organic Facebook Page posts or Instagram organic content, or designing/generating ad creative images.
 ---
 
 # Facebook Ads via Windsor.ai
@@ -148,6 +148,29 @@ the summary below as guidance, not gospel. They cover:
   `update_adset` replaces the whole targeting spec, so send the ad set's
   current targeting with the audience added. A saved audience is a targeting
   spec: copy its targeting into the ad set instead of passing its id.
+- **Customer lists:** `create_customer_list_audience` creates an empty
+  customer list audience (`name`, optional `customer_file_source`, default
+  USER_PROVIDED_ONLY) and returns its `audience_id`. `upload_customer_list`
+  adds, removes or replaces its people (`operation` `add`, `remove` or
+  `replace`, up to 10,000 `members` per call). Each member needs an email, a
+  phone (E.164) or first name, last name, country code and postal code. Pass
+  raw values: the action normalizes them and sends only SHA-256 hashes. Meta
+  takes up to 24 hours to match people. Replace must fit in one call and keeps
+  the ad sets' learning phase; add and remove can reset it. Both need the
+  Custom Audience terms accepted for the ad account; if Meta says they are not,
+  an ad account admin accepts them in Meta Business. Typical use: exclude
+  existing customers from prospecting through `excluded_custom_audiences`.
+- **Conversions API:** `send_capi_events` sends offline or server events, such
+  as closed CRM deals, qualified leads or in-store purchases, to a Meta dataset
+  (pixel) so Meta can attribute and optimize for them. It needs `dataset_id`
+  (the `get_data` fields `dataset_id` and `dataset_name`) and up to 1,000
+  `events`, each with `event_name`, `event_time` (ISO with a UTC offset),
+  `action_source`, `event_id` and `user_data`. Use the deal or order id as
+  `event_id`: Meta drops a repeat within 48 hours, so a batch can be sent again
+  safely. Website events need `event_source_url` and
+  `user_data.client_user_agent`, and must be from the last 7 days; purchases need `value`
+  and `currency`. Sent events cannot be deleted, and events sent with
+  `test_event_code` are recorded too, so confirm before sending.
 - **Targeting lookups:** `search_targeting` (interests, behaviors, job titles
   and other demographics, by keyword) and `search_locations` (countries,
   regions, cities, postal codes) are read-only and return the ids and keys
