@@ -1,6 +1,6 @@
 ---
 name: social-ads-insights
-description: Report, rank, compare, and trend paid social performance across Meta Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads through Windsor.ai: spend, impressions, reach, frequency, clicks, CTR, CPM, CPC, conversions, CPA and ROAS by account, campaign, ad set or ad group, and ad, with age, gender, country and placement breakdowns where the platform has them. Use for cross-platform comparisons, best and worst campaigns and creatives, weekly reviews, and when the user asks what this plugin can do. Do not use to change anything; use social-ads-manage for that.
+description: "Report, rank, compare, and trend paid social performance across Meta Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads through Windsor.ai: spend, impressions, reach, frequency, clicks, CTR, CPM, CPC, conversions, CPA and ROAS by account, campaign, ad set or ad group, and ad, with age, gender, country and placement breakdowns where the platform has them. Use for cross-platform comparisons, best and worst campaigns and creatives, weekly reviews, and when the user asks what this plugin can do. Do not use to change anything; use social-ads-manage for that."
 ---
 
 # Social ads insights

@@ -1,6 +1,6 @@
 ---
 name: social-ads-optimize
-description: Find and fix wasted paid social spend across Meta Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads through Windsor.ai: spend with no conversions, campaigns, ad sets and ads far above the account's cost per conversion, ads with rising frequency and falling CTR, and budgets on items worth pausing. Use when the user asks where money is wasted, how to cut spend, or to optimize campaigns. Proposes changes and applies them only after explicit approval.
+description: "Find and fix wasted paid social spend across Meta Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads through Windsor.ai: spend with no conversions, campaigns, ad sets and ads far above the account's cost per conversion, ads with rising frequency and falling CTR, and budgets on items worth pausing. Use when the user asks where money is wasted, how to cut spend, or to optimize campaigns. Proposes changes and applies them only after explicit approval."
 ---
 
 # Optimize social ad spend
