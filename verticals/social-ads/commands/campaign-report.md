@@ -1,6 +1,6 @@
 ---
 name: campaign-report
-description: Campaign performance report across every connected paid social account: Meta Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads
+description: "Campaign performance report across every connected paid social account: Meta Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads"
 ---
 
 # /campaign-report

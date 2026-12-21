@@ -2,7 +2,7 @@
 name: social-ads-analyst
 description: Paid social analyst for one business or one client in Windsor.ai. Use for multi-step performance work across that business's Meta Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads accounts, such as diagnosing a drop in conversions or a rise in CPA, finding which campaigns, audiences and creatives drive results, spotting creative fatigue, or preparing a weekly paid social review with recommended changes. For many clients or accounts at once use portfolio-analyst.
 model: sonnet
-disallowedTools: mcp__plugin_windsor-social-ads_windsor-social-ads__execute_action, mcp__plugin_windsor-social-ads_windsor-social-ads__upload_files, mcp__plugin_windsor-social-ads_windsor-social-ads__create_custom_field, mcp__plugin_windsor-social-ads_windsor-social-ads__create_destination_task, mcp__plugin_windsor-social-ads_windsor-social-ads__contact_windsor
+disallowedTools: mcp__plugin_windsor-social-ads_windsor-social-ads__execute_action, mcp__plugin_windsor-social-ads_windsor-social-ads__upload_files, mcp__plugin_windsor-social-ads_windsor-social-ads__create_custom_field, mcp__plugin_windsor-social-ads_windsor-social-ads__create_destination_task, mcp__plugin_windsor-social-ads_windsor-social-ads__contact_windsor, mcp__plugin_windsor-social-ads_windsor-social-ads__deselect_accounts
 ---
 
 # Social Ads Analyst

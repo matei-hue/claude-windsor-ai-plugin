@@ -165,12 +165,14 @@ schemas, and treat the summary below as a guide. They cover:
   `bid_modifier` is a **multiplier, not a percent**: `1.2` bids 20% more, `0.7`
   30% less, the range is 0.1 to 10.0, `0` opts the campaign out of the device
   and `null` removes the adjustment. Search and Shopping campaigns have no
-  CONNECTED_TV. Smart Bidding ignores device adjustments except `0`, so they
-  apply in full only under Manual CPC; say so when the campaign uses Smart
-  Bidding. Google may refuse adjustments on Performance Max and Smart
+  CONNECTED_TV. The effect depends on the bidding strategy: Manual CPC and
+  Maximize clicks apply them to bids, Target CPA applies them to the CPA
+  target, and Maximize conversions, Maximize conversion value and Target ROAS
+  accept only `0` (opt out); say so when the campaign uses one of those three.
+  Google may refuse adjustments on Performance Max and Smart
   campaigns.
-- **Shopping product groups** (Standard Shopping with Manual CPC only, not
-  Performance Max): `update_product_group_bids` sets bids on product groups by
+- **Shopping product groups** (Standard Shopping, not Performance Max; Manual
+  CPC only when setting bids): `update_product_group_bids` sets bids on product groups by
   `criterion_id` with `cpc_bid_micros` in **micros**, all or nothing.
   `subdivide_product_group` splits a group by Merchant Center item id;
   splitting a unit group recreates it with a **new id and no history**, so say
