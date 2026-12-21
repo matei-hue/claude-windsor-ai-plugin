@@ -28,7 +28,8 @@ Make confirmed changes on connected stores and feeds through Windsor.ai. Write a
 - A WooCommerce coupon from `create_coupon` works at checkout as soon as it exists, and can be changed or deleted only in the store admin.
 - WooCommerce order status refunded records a full refund but returns no money through the payment gateway, and a later status change does not undo it (delete the refund in the store admin).
 - Amazon `update_listing` can change the price, business price and quantity discounts; `bullet_points` replaces the whole list; success means Amazon accepted the update for processing, not that it is live.
-- Deleting a Google Merchant Center product removes it from Shopping ads and free listings; name the product and its id in the confirmation.
+- Deleting a Google Merchant Center product from a primary API data source removes the whole product from Shopping ads and free listings; from a supplemental source it removes only that source's values. Name the product, its id and the data source in the confirmation.
+- Price, stock and status changes on Shopify and WooCommerce are live in the store at once; Shopify DRAFT or ARCHIVED and WooCommerce draft or private hide the product from shoppers.
 - If `execute_action` reports that write actions are not enabled for the account, send the user to https://onboard.windsor.ai/app/settings/account to turn them on, then retry after they confirm.
 - If it reports a missing permission, hand off to /windsor-connect to reconnect the account. For Shopify, every write needs a write scope that only a store connected with its own Shopify app can grant, so the store must be connected through its own Shopify app.
 

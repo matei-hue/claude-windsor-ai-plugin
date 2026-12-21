@@ -9,7 +9,7 @@ Read live finance data from Stripe, QuickBooks, PayPal, Xero, Chargebee, and Bra
 into a clear report, ranking, comparison, or trend. The main connector ids for this area are stripe, quickbooks, paypal_transaction (PayPal), xero, chargebee, braintree. This server serves only these six payment and accounting sources.
 
 ## Stay in scope
-- Use this skill for metrics, rankings, comparisons, trends, and breakdowns of revenue, charges, refunds, payouts, fees, subscriptions and MRR, invoices, and balances across account, charge or transaction, subscription, and invoice.
+- Use this skill for metrics, rankings, comparisons, trends, and breakdowns of revenue, charges, refunds, payouts, fees, subscriptions and MRR, invoices, and balances, by account, charge or transaction, subscription, or invoice.
 - If the user asks to connect, reconnect, or add an account, use /finance-get-started instead.
 - If the user asks to create, change, void or delete something, use /finance-manage instead.
 

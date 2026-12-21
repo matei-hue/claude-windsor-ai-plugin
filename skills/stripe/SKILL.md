@@ -20,7 +20,7 @@ Call `list_actions` for `stripe` and build params from the returned schema. Toda
 
 ## Rules
 - Read first: check whether the customer already exists before creating one. Look for the email or customer id in `transaction__email` and `customer_id` (transaction table), `invoice__customer` or `subscription__customer`; if none matches, say that the customer may still exist in Stripe without any of these records.
-- A subscription bills the customer at once and then each interval. `collection_method` defaults to send_invoice, which emails the customer an invoice; `days_until_due` defaults to 0 (due on receipt). charge_automatically charges the customer's saved payment method instead.
+- A subscription bills the customer at once and then each interval. `collection_method` defaults to send_invoice, which emails the customer an invoice; `days_until_due` defaults to 0 (due on receipt). charge_automatically charges the customer's saved payment method instead. It only works for a customer who already has a saved payment method in Stripe; a customer created with `create_customer` has none, so use send_invoice for them.
 - In the confirmation, name the customer, `collection_method`, `days_until_due`, the amount (the user's amount and the minor-unit value sent), currency and interval, say that the first bill goes out immediately, and wait for an explicit yes.
 - There is no cancel or refund action here; say so and offer the Stripe dashboard.
 

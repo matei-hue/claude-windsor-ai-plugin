@@ -18,7 +18,7 @@ Call `list_actions` for `quickbooks` and build params from the returned schema. 
 - `update_object`: change fields of an existing transaction or account. A given `Line` replaces all lines, so send every line to keep.
 - `recategorize_expense`: change the expense account of the category lines of a Purchase or Bill
 - `void_transaction`: void an Invoice, Payment, SalesReceipt or BillPayment; it stays in the books with zero amounts and cannot be undone. A void of a Purchase (expense or check) returns success but leaves it unchanged; use `delete_transaction` for those.
-- `delete_transaction`: delete a transaction; QuickBooks cannot restore it. Accounts are not deleted: deactivate one with `update_object` and `{"Active": false}`.
+- `delete_transaction`: delete a transaction; QuickBooks cannot restore it. QuickBooks refuses to delete an Invoice or Bill with linked payments until the payments are deleted, and refuses to void or delete a Payment or SalesReceipt that is part of a deposit until it is removed from the deposit. Accounts are not deleted: deactivate one with `update_object` and `{"Active": false}`.
 
 ## Rules
 - Resolve each transaction with a `get_data` read and name it by type, number, date and amount in the confirmation.

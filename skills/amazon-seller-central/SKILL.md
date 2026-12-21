@@ -17,7 +17,7 @@ Call `list_actions` for `amazon_sp` and build params from the returned schema. T
 - `update_listing`: update editable attributes of an existing listing, identified by seller SKU. Provide only the fields to change:
   - `title`, `description`, and `bullet_points`, which replaces the entire list (send every bullet to keep; it cannot be empty)
   - `price` (standard offer price) and `business_price` (Amazon Business only, the standard price stays), both in the marketplace currency
-  - `quantity_discounts`: up to 5 business tiers by `lower_bound`, with `quantity_discount_type` fixed (unit price) or percent (off the business price); an empty list removes them. Business prices and quantity discounts need a seller enrolled in Amazon Business.
+  - `quantity_discounts`: up to 5 business tiers by `lower_bound`, with `quantity_discount_type` fixed (unit price) or percent (off the business price); an empty list removes them. Business prices and quantity discounts need a seller enrolled in Amazon Business. Quantity discounts apply to the business price, so on a listing without one set `business_price` first.
   - `main_image_url` and `other_image_urls` (up to 8, in gallery order): public http(s) links to the image file; use a new link to change an image
 
 It cannot create listings or manage Amazon Ads.

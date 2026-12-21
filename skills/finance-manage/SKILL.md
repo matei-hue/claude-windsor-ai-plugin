@@ -1,6 +1,6 @@
 ---
 name: finance-manage
-description: Make confirmed changes in Stripe and QuickBooks Online through Windsor.ai - create Stripe customers and subscriptions; create, import, update, recategorize, void and delete QuickBooks transactions and accounts. PayPal, Xero, Chargebee and Braintree are read-only. Use when the user wants to create, record, import, recategorize, void or delete something in a finance tool. Always read first, confirm the exact change, then execute. Do not use for reporting only.
+description: Make confirmed changes in Stripe and QuickBooks Online through Windsor.ai - create Stripe customers and subscriptions; create, import, update, recategorize, void and delete QuickBooks transactions, and create, update and deactivate accounts. PayPal, Xero, Chargebee and Braintree are read-only. Use when the user wants to create, record, import, recategorize, void or delete something in a finance tool. Always read first, confirm the exact change, then execute. Do not use for reporting only.
 ---
 
 # Manage finance records
@@ -21,7 +21,7 @@ Make confirmed changes through Windsor.ai. Write actions exist on Stripe (`strip
 
 ## Rules that prevent wrong writes
 - Show money in the user's terms and in the unit sent: Stripe takes the minor unit (5000 = 50.00).
-- A Stripe subscription bills the customer at once and then every interval. By default (`collection_method` send_invoice) Stripe emails an invoice due on receipt (`days_until_due` 0); charge_automatically charges the saved payment method. Name `collection_method`, `days_until_due`, amount and interval in the confirmation and say the first bill goes out immediately.
+- A Stripe subscription bills the customer at once and then every interval. By default (`collection_method` send_invoice) Stripe emails an invoice due on receipt (`days_until_due` 0); charge_automatically charges the saved payment method, so it only works for a customer who already has one (a customer created here has none). Name `collection_method`, `days_until_due`, amount and interval in the confirmation and say the first bill goes out immediately.
 - A QuickBooks void or delete cannot be undone. Say so in the confirmation. Voiding or deleting a Payment or BillPayment reopens the invoices or bills it paid.
 - A new QuickBooks Invoice from `create_object` or `import_transactions` can be emailed to the customer at once in a US company with online payments. For an invoice the customer should not get, such as a historical one, set `AllowOnlineCreditCardPayment` and `AllowOnlineACHPayment` to false.
 - QuickBooks transactions created here are recorded directly, without the bank feed's For Review list and bank rules, so check for an existing copy first to avoid a duplicate.

@@ -17,7 +17,7 @@ Call `list_actions` for `shopify` and build params from the returned schema. It 
 - `update_product`: change the given fields of a product or variant (title, description, price, compare-at price, status, tags). `tags` replaces all tags of the product. Status is ACTIVE, DRAFT, ARCHIVED or UNLISTED. Prices need `variant_id`.
 - `update_inventory`: set the available stock of a variant at one location. Shopify refuses it if the stock changed since the read; read again and repeat.
 - `fulfill_order`: mark all unfulfilled items of an order as fulfilled with a tracking number; `notify_customer` decides whether Shopify emails the customer. It refuses an order whose open items are at more than one location.
-- `create_discount`: a percentage or fixed-amount discount, `kind` code or automatic, for all products, collections or products (up to 250 ids)
+- `create_discount`: a percentage or fixed-amount discount, `kind` code or automatic, applying to all products, chosen collections or chosen products (up to 250 ids)
 - `deactivate_discount`: end a discount now and keep its history
 - `delete_discount`: delete a discount with its codes and history; cannot be undone
 - `create_collection`: create a manual collection (unpublished), optionally with up to 250 products; smart collections are not supported

@@ -9,7 +9,7 @@ Read live finance data from Stripe, QuickBooks, PayPal, Xero, Chargebee, and Bra
 into a clear report, ranking, comparison, or trend. The main connector ids for this area are stripe, quickbooks, paypal_transaction (PayPal), xero, chargebee, braintree. Other sources in the same category work the same way; find their ids with get_connectors.
 
 ## Stay in scope
-- Use this skill for metrics, rankings, comparisons, trends, and breakdowns of revenue, charges, refunds, payouts, fees, subscriptions and MRR, invoices, and balances across account, charge or transaction, subscription, and invoice.
+- Use this skill for metrics, rankings, comparisons, trends, and breakdowns of revenue, charges, refunds, payouts, fees, subscriptions and MRR, invoices, and balances, by account, charge or transaction, subscription, or invoice.
 - If the user asks to connect, reconnect, or add an account, use /windsor-connect instead.
 - If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.
 
