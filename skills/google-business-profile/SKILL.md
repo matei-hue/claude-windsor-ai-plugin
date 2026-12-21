@@ -7,7 +7,7 @@ description: "Google Business Profile through Windsor.ai: location views, clicks
 
 The connector id is `google_my_business`. It covers the user's own Google Business Profile locations: performance, reviews, local posts and photos, and listing management. It has no ad or website search data; Google Ads (`google_ads`) and Search Console (`searchconsole`) are separate connectors.
 
-Write actions today are `create_local_post`, `update_local_post`, `delete_local_post`, `reply_to_review`, `upload_media`, `delete_media`, `update_location`, `update_categories`, `update_attributes`, `update_service_items`, `update_service_area`, `update_address`, `set_regular_hours`, `set_special_hours` and `set_open_status`. The live set and each action's parameters are whatever `list_actions` returns. New posts follow the social-media-publish skill and review replies follow the social-media-engage skill.
+Write actions today are `create_local_post`, `update_local_post`, `delete_local_post`, `reply_to_review`, `upload_media`, `upload_image`, `delete_media`, `update_location`, `update_categories`, `update_attributes`, `update_service_items`, `update_service_area`, `update_address`, `set_regular_hours`, `set_special_hours` and `set_open_status`. The live set and each action's parameters are whatever `list_actions` returns. New posts follow the social-media-publish skill and review replies follow the social-media-engage skill.
 
 ## Reading
 1. Call `get_connectors` to pick the location; ask if several are connected.
@@ -42,7 +42,7 @@ Actions that can unpublish the listing:
 - `update_categories` can also trigger re-verification in some cases; say so.
 
 Other notes:
-- `upload_media` with category COVER or PROFILE replaces the current cover or profile photo. Photos must be public JPG or PNG URLs, at least 250x250 px and 10 KB.
+- `upload_media` with category COVER or PROFILE replaces the current cover or profile photo. Photos must be public JPG or PNG URLs, at least 250x250 px and 10 KB; an image the user attaches without a public URL goes through `upload_image` (run with `upload_files`) first, and its link is passed as the photo URL.
 - `delete_local_post` and `delete_media` are permanent: a deleted post or photo cannot be restored, only published again as a new one with `create_local_post` or `upload_media`. `delete_media` removes only photos or videos the owner uploaded; take `media_id` from the Media table or from the `upload_media` result. Show the post text or the photo before you ask.
 - `update_location` changes the description (up to 750 characters), website and phone numbers. Additional phone numbers are kept unless `additional_phones` is sent; `[]` removes them.
 - `set_open_status` switches between OPEN and CLOSED_TEMPORARILY; it is reversible.

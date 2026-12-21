@@ -35,7 +35,7 @@ ask which one.
 ## 2. Reading GA4 data
 
 1. Call `get_fields` for `googleanalytics4` to get valid field ids. GA4 splits
-   into **dimensions** (e.g. date, `sessionDefaultChannelGroup`, source/medium,
+   into **dimensions** (e.g. date, `session_default_channel_group`, source/medium,
    campaign, landing page, device category, country) and **metrics** (e.g.
    sessions, total/active/new users, `conversions` (key events), engagement
    rate, bounce rate, pageviews, average session duration, event count,
@@ -50,7 +50,7 @@ ask which one.
 Common requests → recipe:
 
 - **Traffic overview / trend:** `date` + sessions/users over a preset range.
-- **By channel:** `sessionDefaultChannelGroup` + sessions/conversions; rank in
+- **By channel:** `session_default_channel_group` + sessions/conversions; rank in
   your answer.
 - **Top source or campaign:** the source/medium or campaign dimension + the
   metric, then rank; return only what the user asked for (e.g. just the channel

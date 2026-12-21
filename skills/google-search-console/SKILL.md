@@ -65,10 +65,12 @@ Common requests → recipe:
   contains the domain name. Say which one you used.
 - **Search type:** `search_type` splits web, image, video, news, discover,
   googleNews and webMultimodal. Discover, Google News and webMultimodal have no
-  query data, and Discover has no device data, so a read with `query` or
-  `device` leaves them out.
-- **AI Overviews and AI Mode:** `gen_ai_clicks`, `gen_ai_impressions` and
-  `gen_ai_ctr` (from 2026-05-18) go in a separate read with date, page, country,
+  query or `branded_classification` data, and Discover has no device data, so a
+  read with `query`, `branded_classification` or `device` leaves them out.
+- **Generative AI features:** `gen_ai_clicks`, `gen_ai_impressions` and
+  `gen_ai_ctr` (from 2026-05-18) count AI Overviews, AI Mode and Discover
+  together; filter `search_type` to web for AI search only (a device split
+  also leaves out Discover). Read them separately with date, page, country,
   device or search_type, never with the other Search Analytics metrics.
 - Position is an **average position** (lower is better); CTR is clicks ÷
   impressions. Compute derived figures from returned fields.

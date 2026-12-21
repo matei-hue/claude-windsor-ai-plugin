@@ -11,7 +11,7 @@ These connectors are read-only: Semrush (`semrush`), Ahrefs (`ahrefs`), SE Ranki
 - Call `get_connectors` for the connected projects, domains or sites, then `get_fields` for the connector. Field sets differ a lot between tools; never guess a field id, and never assume one tool's metric exists in another.
 - Rank-tracking tools report a position per keyword, date and search engine or location. Say which engine, location and device the numbers are for.
 - Backlink tools report their own authority scores (for example Ahrefs Domain Rating, Semrush Authority Score). Name the tool with the score; they are not comparable with each other.
-- Bing Webmaster Tools reports clicks, impressions, CTR and position for Bing like Search Console does for Google; never add the two.
+- Bing Webmaster Tools reports clicks, impressions, CTR and position for Bing like Search Console does for Google; never add the two. Its position and page data are weekly and cover the top queries and pages only.
 - PageSpeed Insights returns lab and field metrics per URL and strategy (mobile or desktop): LCP, INP, CLS, and a performance score. Say which strategy, and whether a value is lab or field data.
 
 ## Answer

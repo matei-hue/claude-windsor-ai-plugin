@@ -6,7 +6,7 @@ For ads, social media, CRM, e-commerce and the other 350+ Windsor.ai sources, us
 
 ## What This Plugin Does
 
-- **Google Search Console:** clicks, impressions, CTR and average position by query, page, country, device, search type and date; Google's branded and non-branded split; clicks and impressions from AI Overviews and AI Mode
+- **Google Search Console:** clicks, impressions, CTR and average position by query, page, country, device, search type and date; Google's branded and non-branded split; clicks and impressions from Google's generative AI features (AI Overviews, AI Mode and Discover)
 - **URL inspection and sitemaps:** how Google indexes a URL (verdict, coverage, last crawl, canonical, rich results) and the state of each sitemap. Requesting indexing and submitting sitemaps stay in Search Console.
 - **GA4:** organic sessions, engagement rate and key events by landing page, and the visits ChatGPT, Perplexity, Copilot and Gemini referred
 - **Google Business Profile:** views on Search and Maps, website clicks, calls, direction requests and reviews by location
@@ -58,7 +58,7 @@ Claude loads these automatically when a request matches, or you can call them by
 
 ## Agent
 
-- **Organic Traffic Analyst** handles multi-step work: organic traffic drops, content and indexing audits, monthly SEO reports, or the same review for every site or client. Read-only: it cannot call write tools.
+- **Organic Traffic Analyst** handles multi-step work: organic traffic drops, content audits with a list of URLs to inspect, monthly SEO reports, or the same review for every site or client. Read-only: it cannot call write tools.
 
 ## Supported Sources
 
@@ -69,7 +69,7 @@ Google Search Console · Google Analytics 4 · Google Business Profile · Bing W
 ```
 > Which queries lost the most clicks this month, and on which pages?
 
-> How many clicks did AI Overviews send us last month, by page?
+> How many clicks did AI Overviews and AI Mode send us last month, by page?
 
 > Why did organic traffic drop last week?
 

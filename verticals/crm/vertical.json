@@ -3,7 +3,7 @@
   "displayName": "Windsor.ai for CRM",
   "version": "0.1.0",
   "repository": "https://github.com/windsor-ai/claude-windsor-crm-plugin",
-  "description": "Report on and update your CRM from Claude through Windsor.ai: HubSpot, Salesforce, Pipedrive, GoHighLevel, Zoho CRM and ActiveCampaign. Ask about new leads, leads by source, pipeline by stage, won and lost deals, a sales team leaderboard, leads without follow-up, recent appointments and duplicate contacts. Create and update HubSpot contacts, companies, deals, tasks and notes; create, update and delete Salesforce records, update or upsert them in bulk and convert leads; create Pipedrive people, deals and activities and move deals between stages; and create and update GoHighLevel contacts, tags, workflows, notes and draft invoices.",
+  "description": "Report on and update your CRM from Claude through Windsor.ai: HubSpot, Salesforce, Pipedrive, GoHighLevel, Zoho CRM and ActiveCampaign. Ask about new leads, leads by source, pipeline by stage, won and lost deals, a sales team leaderboard, leads without follow-up, recent appointments and duplicate contacts. Create, update and upsert HubSpot contacts, create companies, tasks and notes, and create and update deals; create, update and delete Salesforce records, update or upsert them in bulk and convert leads; create Pipedrive people, deals and activities and move deals between stages; and create and update GoHighLevel contacts, tags, workflows, notes and draft invoices.",
   "marketplaceDescription": "Windsor.ai for CRM: report on and update HubSpot, Salesforce, Pipedrive, GoHighLevel, Zoho CRM and ActiveCampaign from Claude.",
   "keywords": [
     "crm",
@@ -43,6 +43,14 @@
   "replacements": {
     "/windsor-connect": "/crm-get-started",
     "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector.",
-    "serves all connectors, so it is never implied.": "serves several CRMs, so it is never implied."
+    "serves all connectors, so it is never implied.": "serves several CRMs, so it is never implied.",
+    " Other sources in the same category work the same way; find their ids with get_connectors.": " This server serves only these six CRMs.",
+    "If the user asks to pause, enable, change a budget or bid, or update a record, use /crm-manage instead.": "If the user asks to create, update, move, tag or delete a record, use /crm-manage instead.",
+    "trend crm performance": "trend CRM performance",
+    "Read live crm data": "Read live CRM data",
+    "to connect an account, or to schedule exports - route those to the sibling skills.": "to connect an account (crm-get-started), or to schedule exports (main Windsor.ai plugin).",
+    "invoices are issued to a customer, so never create\n   one with placeholder amounts.": "an invoice is created as a draft and not sent to\n   the contact (send it from GoHighLevel), and never with placeholder amounts.",
+    "say it can be restored from the Recycle Bin for 15 days.": "say it can be restored from the Recycle Bin for 15 days, in Salesforce itself, not from here.",
+    "- Adding a contact to a GoHighLevel workflow can send messages from that workflow; say so in the confirmation.": "- Adding a contact to a GoHighLevel workflow can send messages from that workflow; say so in the confirmation. Adding or removing a tag and adding a note can start workflows too.\n- GoHighLevel `update_contact` replaces all of the contact's tags (use `add_tag` or `remove_tag` to keep the others), and `create_contact` can update an existing contact with the same email or phone instead of creating one.\n- Salesforce `convert_lead` cannot be undone; name each lead and the account, contact and opportunity it creates or merges into."
   }
 }

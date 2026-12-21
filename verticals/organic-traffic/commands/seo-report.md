@@ -11,6 +11,6 @@ description: Organic search report from Google Search Console - top queries and 
 4. Give the branded share of clicks, from `branded_classification` where the property has it, otherwise `branded_vs_nonbranded`, and say which.
 5. List pages with many impressions and a CTR well below the site average, as candidates for better titles and descriptions.
 6. If GA4 is connected, add engagement rate and key events for the top organic landing pages.
-7. State that Search Console data lags about two days and that average position is an average of averages.
+7. State that Search Console data lags two to three days and that average position is an average of averages.
 
 This command is read-only.

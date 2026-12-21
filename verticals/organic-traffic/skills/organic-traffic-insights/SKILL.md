@@ -1,6 +1,6 @@
 ---
 name: organic-traffic-insights
-description: Report, rank, compare, and trend organic search and website traffic through Windsor.ai across Google Search Console, GA4, Google Business Profile, Bing Webmaster Tools, PageSpeed Insights, Semrush, Ahrefs, SE Ranking and Serpstat. Use for clicks, impressions, CTR and position by query or page; branded and non-branded queries; AI Overviews and AI Mode clicks; organic and AI assistant sessions, engagement and key events by landing page; keyword rankings and backlinks; Core Web Vitals; local listing views and calls; traffic drops; indexing checks; and when the user asks what this plugin can do. Do not use to change anything; Google Business Profile changes go through google-business-profile.
+description: Report, rank, compare, and trend organic search and website traffic through Windsor.ai across Google Search Console, GA4, Google Business Profile, Bing Webmaster Tools, PageSpeed Insights, Semrush, Ahrefs, SE Ranking and Serpstat. Use for clicks, impressions, CTR and position by query or page; branded and non-branded queries; clicks from Google's generative AI features; organic and AI assistant sessions, engagement and key events by landing page; keyword rankings and backlinks; Core Web Vitals; local listing views and calls; traffic drops; indexing checks; and when the user asks what this plugin can do. Do not use to change anything; Google Business Profile changes go through google-business-profile.
 ---
 
 # Organic traffic insights
@@ -15,7 +15,7 @@ Read live organic search and website data through Windsor.ai and turn it into a 
 ## Choose the smallest useful read
 - Top queries or pages -> Search Console `query` or `page` with `clicks`, `impressions`, `ctr` and `position`, ranked by clicks unless told otherwise.
 - Branded vs non-branded -> `branded_classification` (Google's label) where the property has it, otherwise `branded_vs_nonbranded` (domain name in the query); say which.
-- AI Overviews and AI Mode -> `gen_ai_clicks`, `gen_ai_impressions`, `gen_ai_ctr` in their own read (date, page, country, device or search_type only), from 18 May 2026.
+- Google's AI features -> `gen_ai_clicks`, `gen_ai_impressions`, `gen_ai_ctr` in their own read (date, page, country, device or search_type only), from 18 May 2026. They count AI Overviews, AI Mode and Discover together; filter `search_type` to web for AI search only, and say which you report.
 - Organic landing pages -> GA4 `landing_page` with `sessions`, `engagement_rate` and `conversions` (key events), filtered to `session_default_channel_group` = Organic Search; add Search Console clicks for the same pages when asked.
 - AI assistant traffic -> GA4 sessions by `source` for chatgpt.com, perplexity, copilot and gemini; say these are referrals GA4 recorded, not every visit those assistants caused.
 - Traffic drop -> /find-traffic-drop.
@@ -27,7 +27,7 @@ Read live organic search and website data through Windsor.ai and turn it into a 
 
 ## Accuracy guardrails
 - Search Console counts clicks, GA4 counts sessions, Bing Webmaster Tools counts Bing clicks; never add them together.
-- Search Console data lags about two days, and average position is an average of averages; say so when precision matters.
+- Search Console data lags two to three days, and average position is an average of averages; say so when precision matters.
 - Compute rates (CTR, engagement rate, conversion rate) from summed totals, never by averaging rates across rows.
 - Authority scores (Ahrefs Domain Rating, Semrush Authority Score) belong to their tool and are not comparable.
 - Only Google Business Profile has write actions here (see the google-business-profile skill). Search Console's actions only read. Never imply a search or analytics setting can be changed from here, or that indexing can be requested.

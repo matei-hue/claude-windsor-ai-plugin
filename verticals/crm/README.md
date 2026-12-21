@@ -8,7 +8,7 @@ For ads, analytics, e-commerce and the other 350+ Windsor.ai sources, use the ma
 
 - **Report:** new leads and leads by source, pipeline by stage with count and value, won and lost deals, a sales team leaderboard, leads without follow-up, recent appointments, duplicate contacts and a weekly CRM summary
 - **Make changes:**
-  - HubSpot: create contacts, companies, deals and tasks; update contacts and deals; log notes; associate records; add contacts to lists or remove them
+  - HubSpot: create contacts, companies, deals and tasks; update contacts and deals; create or update contacts in bulk by email; log notes; associate records; add contacts to lists or remove them
   - Salesforce: create, update and delete records of any object; update or upsert records in bulk; add campaign members; convert leads
   - Pipedrive: create people, deals and activities; update people; move deals between stages; add notes and labels
   - GoHighLevel: create and update contacts; add and remove tags; add contacts to workflows or remove them; add and delete contact notes; create draft invoices
@@ -31,6 +31,10 @@ Or from the command line:
 claude plugin marketplace add https://github.com/windsor-ai/claude-windsor-crm-plugin
 claude plugin install windsor-crm@windsor-crm
 ```
+
+## Setup
+
+After installing, run `/mcp`, select `windsor-crm` and sign in with your Windsor.ai account. Sign-up happens in the same browser flow. Then ask Claude to "get started" or run `/pipeline-report`.
 
 ## Slash Commands
 
