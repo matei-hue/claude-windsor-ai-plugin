@@ -1,12 +1,12 @@
 ---
 name: finance-insights
-description: Report, rank, compare, and trend finance performance across Stripe, QuickBooks, PayPal, Xero, Chargebee, and Braintree through Windsor.ai. Use when the user asks about revenue, charges, refunds, payouts, fees, subscriptions and MRR, invoices, and balances. Do not use to change anything, to connect an account, or to schedule exports - route those to the sibling skills.
+description: Report, rank, compare, and trend finance performance across Stripe, QuickBooks, PayPal, Xero, Chargebee, and Braintree through Windsor.ai. Use when the user asks about revenue, charges, refunds, payouts, fees, subscriptions and MRR, invoices, and balances. Do not use to change anything, to connect an account (finance-get-started), or to schedule exports (main Windsor.ai plugin).
 ---
 
 # Finance insights
 
 Read live finance data from Stripe, QuickBooks, PayPal, Xero, Chargebee, and Braintree through Windsor.ai and turn it
-into a clear report, ranking, comparison, or trend. The main connector ids for this area are stripe, quickbooks, paypal_transaction (PayPal), xero, chargebee, braintree. Other sources in the same category work the same way; find their ids with get_connectors.
+into a clear report, ranking, comparison, or trend. The main connector ids for this area are stripe, quickbooks, paypal_transaction (PayPal), xero, chargebee, braintree. This server serves only these six payment and accounting sources.
 
 ## Stay in scope
 - Use this skill for metrics, rankings, comparisons, trends, and breakdowns of revenue, charges, refunds, payouts, fees, subscriptions and MRR, invoices, and balances across account, charge or transaction, subscription, and invoice.
