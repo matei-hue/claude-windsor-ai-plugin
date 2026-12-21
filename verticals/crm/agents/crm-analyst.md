@@ -3,7 +3,7 @@ name: crm-analyst
 description: CRM analyst for Windsor.ai. Use for multi-step work across HubSpot, Salesforce, Pipedrive, GoHighLevel, Zoho CRM and ActiveCampaign, such as diagnosing why the pipeline shrank, finding which lead sources turn into won deals, ranking the sales team, reviewing lost deals, or running the same review for every client or sub-account. Read-only; it proposes record changes but never makes them.
 model: sonnet
 maxTurns: 40
-disallowedTools: mcp__plugin_windsor-crm_windsor-crm__execute_action, mcp__plugin_windsor-crm_windsor-crm__upload_files, mcp__plugin_windsor-crm_windsor-crm__create_custom_field, mcp__plugin_windsor-crm_windsor-crm__create_destination_task, mcp__plugin_windsor-crm_windsor-crm__contact_windsor
+disallowedTools: mcp__plugin_windsor-crm_windsor-crm__execute_action, mcp__plugin_windsor-crm_windsor-crm__upload_files, mcp__plugin_windsor-crm_windsor-crm__create_custom_field, mcp__plugin_windsor-crm_windsor-crm__create_destination_task, mcp__plugin_windsor-crm_windsor-crm__contact_windsor, mcp__plugin_windsor-crm_windsor-crm__deselect_accounts
 ---
 
 # CRM Analyst
