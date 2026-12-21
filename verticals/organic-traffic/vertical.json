@@ -1,0 +1,54 @@
+{
+  "name": "windsor-organic-traffic",
+  "displayName": "Windsor.ai for Organic Traffic",
+  "version": "0.1.0",
+  "repository": "https://github.com/windsor-ai/claude-windsor-organic-traffic-plugin",
+  "description": "Report on organic search and website traffic from Claude through Windsor.ai. See Google Search Console clicks, impressions, CTR and position by query and page, branded and non-branded queries, and clicks from AI Overviews and AI Mode; GA4 sessions, engagement and key events from organic search and AI assistants by landing page; Bing search performance, keyword rankings and backlinks from Semrush, Ahrefs, SE Ranking and Serpstat, and Core Web Vitals from PageSpeed Insights. Check how Google indexes a URL, find the pages behind a traffic drop, and manage Google Business Profile: reply to reviews, publish posts and update hours and listing details.",
+  "marketplaceDescription": "Windsor.ai for Organic Traffic: Search Console, GA4, Google Business Profile, Bing Webmaster Tools, PageSpeed Insights and SEO tool data from Claude.",
+  "keywords": [
+    "seo",
+    "organic-search",
+    "organic-traffic",
+    "google-search-console",
+    "ga4",
+    "google-analytics",
+    "url-inspection",
+    "ai-overviews",
+    "ai-referral-traffic",
+    "google-business-profile",
+    "local-seo",
+    "bing-webmaster-tools",
+    "pagespeed",
+    "core-web-vitals",
+    "semrush",
+    "ahrefs",
+    "se-ranking",
+    "serpstat",
+    "keyword-rankings",
+    "backlinks",
+    "agency",
+    "mcp"
+  ],
+  "mcp": {
+    "server": "windsor-organic-traffic",
+    "url": "https://mcp.windsor.ai/seo/",
+    "description": "Windsor.ai for Organic Traffic: Search Console, GA4, Google Business Profile, Bing Webmaster Tools, PageSpeed Insights, Semrush, Ahrefs, SE Ranking and Serpstat data"
+  },
+  "skills": [
+    "google-search-console",
+    "google-analytics-4",
+    "google-business-profile",
+    "seo-tools"
+  ],
+  "commands": [
+    "review-replies"
+  ],
+  "agents": [],
+  "replacements": {
+    "serves all connectors, so it is never implied.": "serves several sources, so it is never implied.",
+    "New posts follow the social-media-publish skill and review replies follow the social-media-engage skill.": "Draft a new post or review reply in the business's voice and show it word for word before publishing; /review-replies handles reviews without a reply.",
+    "/web-analytics-insights": "/organic-traffic-insights",
+    "/windsor-connect": "/organic-traffic-get-started",
+    "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector."
+  }
+}

@@ -2,7 +2,7 @@
   "name": "windsor-crm",
   "displayName": "Windsor.ai for CRM",
   "version": "0.1.0",
-  "repository": "https://github.com/windsor-ai/windsor-ai-crm-cursor-plugin",
+  "repository": "https://github.com/windsor-ai/claude-windsor-crm-plugin",
   "description": "Report on and update your CRM from Claude through Windsor.ai: HubSpot, Salesforce, Pipedrive, GoHighLevel, Zoho CRM and ActiveCampaign. Ask about new leads, leads by source, pipeline by stage, won and lost deals, a sales team leaderboard, leads without follow-up, recent appointments and duplicate contacts. Create and update HubSpot contacts, companies, deals, tasks and notes; create, update and delete Salesforce records, update or upsert them in bulk and convert leads; create Pipedrive people, deals and activities and move deals between stages; and create and update GoHighLevel contacts, tags, workflows, notes and draft invoices.",
   "marketplaceDescription": "Windsor.ai for CRM: report on and update HubSpot, Salesforce, Pipedrive, GoHighLevel, Zoho CRM and ActiveCampaign from Claude.",
   "keywords": [
@@ -42,6 +42,7 @@
   "agents": [],
   "replacements": {
     "/windsor-connect": "/crm-get-started",
-    "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector."
+    "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector.",
+    "serves all connectors, so it is never implied.": "serves several CRMs, so it is never implied."
   }
 }

@@ -46,3 +46,5 @@ not ship.
 | `social-media` | `https://mcp.windsor.ai/social_media` | https://github.com/windsor-ai/claude-windsor-social-media-plugin |
 | `paid-media` | `https://mcp.windsor.ai/paid_media` | https://github.com/windsor-ai/claude-windsor-paid-media-plugin |
 | `social-ads` | `https://mcp.windsor.ai/social_ads/` | https://github.com/windsor-ai/claude-windsor-social-ads-plugin |
+| `organic-traffic` | `https://mcp.windsor.ai/seo/` | https://github.com/windsor-ai/claude-windsor-organic-traffic-plugin |
+| `crm` | `https://mcp.windsor.ai/crm/` | https://github.com/windsor-ai/claude-windsor-crm-plugin |

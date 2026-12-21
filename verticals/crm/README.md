@@ -18,7 +18,19 @@ The current write actions per CRM are listed in the [Windsor.ai documentation](h
 
 ## Installation
 
-Installed from the plugin marketplace.
+In Claude Code:
+
+```
+/plugin marketplace add windsor-ai/claude-windsor-crm-plugin
+/plugin install windsor-crm@windsor-crm
+```
+
+Or from the command line:
+
+```bash
+claude plugin marketplace add https://github.com/windsor-ai/claude-windsor-crm-plugin
+claude plugin install windsor-crm@windsor-crm
+```
 
 ## Slash Commands
 
