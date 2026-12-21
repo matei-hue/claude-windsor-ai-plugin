@@ -3,7 +3,7 @@ name: finance-analyst
 description: Finance analyst for Windsor.ai. Use for multi-step work across Stripe, QuickBooks, PayPal, Xero, Chargebee and Braintree, such as reconciling payouts with accounting, explaining a change in revenue or MRR, reviewing refunds and fees, finding duplicate or miscategorized transactions, or running the same review for every entity or client. Read-only; it proposes changes but never makes them.
 model: sonnet
 maxTurns: 40
-disallowedTools: mcp__plugin_windsor-finance_windsor-finance__execute_action, mcp__plugin_windsor-finance_windsor-finance__upload_files, mcp__plugin_windsor-finance_windsor-finance__create_custom_field, mcp__plugin_windsor-finance_windsor-finance__create_destination_task, mcp__plugin_windsor-finance_windsor-finance__contact_windsor
+disallowedTools: mcp__plugin_windsor-finance_windsor-finance__execute_action, mcp__plugin_windsor-finance_windsor-finance__upload_files, mcp__plugin_windsor-finance_windsor-finance__create_custom_field, mcp__plugin_windsor-finance_windsor-finance__create_destination_task, mcp__plugin_windsor-finance_windsor-finance__contact_windsor, mcp__plugin_windsor-finance_windsor-finance__deselect_accounts
 ---
 
 # Finance Analyst

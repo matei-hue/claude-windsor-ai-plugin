@@ -1,6 +1,6 @@
 ---
 name: klaviyo
-description: Analyze Klaviyo email and SMS performance and manage flows through Windsor.ai. Use when the user asks about their Klaviyo campaigns, flows, lists, or metrics: opens, clicks, conversions, revenue, unsubscribes, or wants to create a flow or change a flow's status (draft / manual / live). Do not use for other email platforms (Mailchimp, Brevo, ...), ad campaigns, or writing email copy.
+description: "Analyze Klaviyo email and SMS performance and manage flows through Windsor.ai. Use when the user asks about their Klaviyo campaigns, flows, lists, or metrics: opens, clicks, conversions, revenue, unsubscribes, or wants to create a flow or change a flow's status (draft / manual / live). Do not use for other email platforms (Mailchimp, Brevo, ...), ad campaigns, or writing email copy."
 ---
 
 # Klaviyo via Windsor.ai
