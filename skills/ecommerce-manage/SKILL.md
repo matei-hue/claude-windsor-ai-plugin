@@ -1,6 +1,6 @@
 ---
 name: ecommerce-manage
-description: Make confirmed changes on Shopify, Amazon Seller Central, WooCommerce, Klaviyo and Google Merchant Center through Windsor.ai - update Shopify products and inventory and fulfill orders; update Amazon listings; update WooCommerce products and order status, add order notes and create coupons; create Klaviyo flows and change a flow's status; add, update and delete Google Merchant Center products and create API data sources. BigCommerce is read-only. Use when the user wants to update, create, fulfill, publish or delete something in a store or feed. Always read first, confirm the exact change, then execute. Do not use for reporting only.
+description: Make confirmed changes on Shopify, Amazon Seller Central, WooCommerce, Klaviyo and Google Merchant Center through Windsor.ai - update Shopify products and inventory, fulfill orders, create, end and delete discounts, manage manual collections and add or remove tags; update Amazon listings, including price, business price, quantity discounts and images; update WooCommerce products and order status, add order notes and create coupons; create Klaviyo flows and change a flow's status; add, update and delete Google Merchant Center products and create API data sources. BigCommerce is read-only. Use when the user wants to update, create, fulfill, publish or delete something in a store or feed. Always read first, confirm the exact change, then execute. Do not use for reporting only.
 ---
 
 # Manage e-commerce
@@ -22,9 +22,15 @@ Make confirmed changes on connected stores and feeds through Windsor.ai. Write a
 ## Rules that prevent wrong writes
 - Prices and stock are absolute values. To raise a price by 10 percent, read the current price, compute the new amount and set that.
 - Say when a change reaches customers: a fulfilled Shopify order can send a shipping email, a WooCommerce status change or customer note can email the customer, and a Klaviyo flow set to live starts sending.
+- Shopify `delete_discount` removes the discount with its codes and history and cannot be undone; offer `deactivate_discount`, which ends it and keeps the history.
+- A Shopify discount from `create_discount` is usable by customers as soon as it starts; `kind` automatic applies to every eligible cart, and without `ends_at` it never ends.
+- Shopify `fulfill_order` refuses an order whose open items are at more than one location, because one tracking number cannot cover separate shipments.
+- A WooCommerce coupon from `create_coupon` works at checkout as soon as it exists, and can be changed or deleted only in the store admin.
+- WooCommerce order status refunded records a full refund but returns no money through the payment gateway, and a later status change does not undo it (delete the refund in the store admin).
+- Amazon `update_listing` can change the price, business price and quantity discounts; `bullet_points` replaces the whole list; success means Amazon accepted the update for processing, not that it is live.
 - Deleting a Google Merchant Center product removes it from Shopping ads and free listings; name the product and its id in the confirmation.
 - If `execute_action` reports that write actions are not enabled for the account, send the user to https://onboard.windsor.ai/app/settings/account to turn them on, then retry after they confirm.
-- If it reports a missing permission, hand off to /windsor-connect to reconnect the account.
+- If it reports a missing permission, hand off to /windsor-connect to reconnect the account. For Shopify, every write needs a write scope that only a store connected with its own Shopify app can grant, so the store must be connected through its own Shopify app.
 
 ## Hand-offs
 - Reporting, rankings, comparisons, trends -> /ecommerce-insights

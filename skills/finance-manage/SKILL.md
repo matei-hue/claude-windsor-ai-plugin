@@ -21,7 +21,11 @@ Make confirmed changes through Windsor.ai. Write actions exist on Stripe (`strip
 
 ## Rules that prevent wrong writes
 - Show money in the user's terms and in the unit sent: Stripe takes the minor unit (5000 = 50.00).
-- A Stripe subscription charges the customer on every interval. A QuickBooks void or delete cannot be undone. Say so in the confirmation.
+- A Stripe subscription bills the customer at once and then every interval. By default (`collection_method` send_invoice) Stripe emails an invoice due on receipt (`days_until_due` 0); charge_automatically charges the saved payment method. Name `collection_method`, `days_until_due`, amount and interval in the confirmation and say the first bill goes out immediately.
+- A QuickBooks void or delete cannot be undone. Say so in the confirmation. Voiding or deleting a Payment or BillPayment reopens the invoices or bills it paid.
+- A new QuickBooks Invoice from `create_object` or `import_transactions` can be emailed to the customer at once in a US company with online payments. For an invoice the customer should not get, such as a historical one, set `AllowOnlineCreditCardPayment` and `AllowOnlineACHPayment` to false.
+- QuickBooks transactions created here are recorded directly, without the bank feed's For Review list and bank rules, so check for an existing copy first to avoid a duplicate.
+- QuickBooks accounts cannot be deleted; deactivate one with `update_object` and `{"Active": false}`.
 - Never create a transaction or subscription with placeholder amounts, accounts or customers.
 - If `execute_action` reports that write actions are not enabled for the account, send the user to https://onboard.windsor.ai/app/settings/account to turn them on, then retry after they confirm.
 - If it reports a missing permission, hand off to /windsor-connect to reconnect the account.

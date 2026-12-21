@@ -9,7 +9,7 @@ Read live e-commerce data from Shopify, Amazon Seller Central, WooCommerce, BigC
 into a clear report, ranking, comparison, or trend. The main connector ids for this area are shopify, amazon_sp (Amazon Seller Central), woocommerce, bigcommerce, klaviyo, google_merchant. Other sources in the same category work the same way; find their ids with get_connectors.
 
 ## Stay in scope
-- Use this skill for metrics, rankings, comparisons, trends, and breakdowns of orders, revenue, average order value, units, refunds, top products, listing and product-feed status, and email-flow performance across store or marketplace account, order, product or listing, and flow.
+- Use this skill for metrics, rankings, comparisons, trends, and breakdowns of orders, revenue, average order value, units, refunds, top products, listing and product-feed status, and email-flow performance, by store or marketplace account, order, product or listing, or email flow.
 - If the user asks to pause, enable, change a budget or bid, or update a record, use /ecommerce-manage instead.
 - If the user asks to connect, reconnect, or add an account, use /windsor-connect instead.
 - If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.
@@ -23,7 +23,7 @@ into a clear report, ranking, comparison, or trend. The main connector ids for t
 - Sales overview -> fields [date, orders, revenue] over the preset; add average order value = revenue / orders.
 - Top products -> fields [product, units, revenue], rank by the metric the user names.
 - Listing health -> Merchant Center or Amazon fields for status and disapprovals; report counts and reasons.
-- Flow performance -> Klaviyo fields [flow, sent, opens, clicks, revenue] over the preset.
+- Flow performance -> Klaviyo fields [flow_name, flow_recipients, flow_delivered, flow_opens, flow_clicks, flow_conversion_value] over the preset.
 - Keep field sets small and request only the accounts you need. Check for truncated or paginated results before claiming complete coverage.
 
 ## Accuracy guardrails

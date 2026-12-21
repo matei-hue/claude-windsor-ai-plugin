@@ -13,10 +13,10 @@ WooCommerce data and write actions are on the `woocommerce` connector.
 
 ## Write actions
 Call `list_actions` for `woocommerce` and build params from the returned schema. Today it offers:
-- `update_product`: change the given fields of a product
-- `update_order_status`: move an order to another status (for example processing, completed, cancelled)
+- `update_product`: change the given fields of a product (name, descriptions, regular and sale price, stock, status). It does not change the variations of a variable product, which hold their own prices and stock. A `regular_price` at or below the current sale price clears the sale price and ends the sale. `stock_quantity` takes effect only when `manage_stock` is true.
+- `update_order_status`: move an order to another status (for example processing, completed, cancelled). Status refunded records a full refund in WooCommerce but returns no money through the payment gateway, and a later status change keeps that refund.
 - `add_order_note`: add a note to an order, private or visible to the customer
-- `create_coupon`: create a coupon code
+- `create_coupon`: create a coupon code. Customers can use it at checkout as soon as it exists; change or delete it in the store admin.
 
 ## Rules
 - Resolve each product or order with a `get_data` read first, so a change points at an id.

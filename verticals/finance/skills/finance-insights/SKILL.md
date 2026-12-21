@@ -20,7 +20,7 @@ into a clear report, ranking, comparison, or trend. The main connector ids for t
 
 ## Choose the smallest useful read
 - Revenue and refunds -> fields [date, gross revenue, refunds] over the preset; report net as gross minus refunds.
-- Provider comparison -> the same fields per connector, compared in the answer with the caveat that fee and timing conventions differ.
+- Provider comparison -> the same fields per connector, compared in the answer with the caveat that fee and timing conventions differ. PayPal (`paypal_transaction`) has no separate gross, fee or refund fields; its amounts are inside the nested `transactions__transaction_info` field. Read them from there, or leave PayPal out of a fee and refund breakdown and say so.
 - Outstanding invoices -> QuickBooks or Xero invoice fields filtered to unpaid or overdue status.
 - Subscription health -> Chargebee or Stripe fields for active subscriptions, MRR, churn.
 - Keep field sets small and request only the accounts you need. Check for truncated or paginated results before claiming complete coverage.
