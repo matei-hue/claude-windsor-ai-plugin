@@ -16,7 +16,23 @@ The current write actions per tool are listed in the [Windsor.ai documentation](
 
 ## Installation
 
-Installed from the plugin marketplace.
+In Claude Code:
+
+```
+/plugin marketplace add windsor-ai/claude-windsor-finance-plugin
+/plugin install windsor-finance@windsor-finance
+```
+
+Or from the command line:
+
+```bash
+claude plugin marketplace add https://github.com/windsor-ai/claude-windsor-finance-plugin
+claude plugin install windsor-finance@windsor-finance
+```
+
+## Setup
+
+After installing, run `/mcp`, select `windsor-finance` and sign in with your Windsor.ai account. Sign-up happens in the same browser flow. Then ask Claude to "get started" or run `/revenue-report`.
 
 ## Slash Commands
 

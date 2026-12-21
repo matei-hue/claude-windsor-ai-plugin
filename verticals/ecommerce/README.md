@@ -19,7 +19,23 @@ The current write actions per platform are listed in the [Windsor.ai documentati
 
 ## Installation
 
-Installed from the plugin marketplace.
+In Claude Code:
+
+```
+/plugin marketplace add windsor-ai/claude-windsor-ecommerce-plugin
+/plugin install windsor-ecommerce@windsor-ecommerce
+```
+
+Or from the command line:
+
+```bash
+claude plugin marketplace add https://github.com/windsor-ai/claude-windsor-ecommerce-plugin
+claude plugin install windsor-ecommerce@windsor-ecommerce
+```
+
+## Setup
+
+After installing, run `/mcp`, select `windsor-ecommerce` and sign in with your Windsor.ai account. Sign-up happens in the same browser flow. Then ask Claude to "get started" or run `/store-sales`.
 
 ## Slash Commands
 
