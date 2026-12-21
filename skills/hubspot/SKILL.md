@@ -1,20 +1,24 @@
 ---
 name: hubspot
-description: Analyze HubSpot CRM and marketing data through Windsor.ai. Use when the user asks about their HubSpot contacts, companies, deals, pipeline stages, deal value, owners, lead sources, or marketing email and campaign metrics (opens, clicks, conversions, revenue). This connector is read-only — it has no write actions and cannot create or edit records or send emails. Do not use for other CRMs (Salesforce, GoHighLevel), outbound messaging, or ad-platform performance data.
+description: Analyze HubSpot CRM and marketing data through Windsor.ai. Use when the user asks about their HubSpot contacts, companies, deals, pipeline stages, deal value, owners, lead sources, or marketing email and campaign metrics (opens, clicks, conversions, revenue). It can also create contacts, companies, deals and tasks, update contacts and deals, log notes, associate records, and add contacts to lists or remove them, always after the user confirms the exact change. It cannot send emails. Do not use for other CRMs (Salesforce, Pipedrive, GoHighLevel), outbound messaging, or ad-platform performance data.
 ---
 
 # HubSpot via Windsor.ai
 
-Windsor.ai exposes live HubSpot CRM and marketing data (read only) through MCP
-tools. The connector id is `hubspot`. Pass `hubspot` as the connector on every tool call; the Windsor.ai server
+Windsor.ai exposes live HubSpot CRM and marketing data, and a set of record
+write actions, through MCP tools. The connector id is `hubspot`. Pass `hubspot` as the connector on every tool call; the Windsor.ai server
 serves all connectors, so it is never implied.
 
 Golden rules:
 
 - **Never guess field, account, or option names.** They come from `get_fields`,
   `get_connectors`, and `get_options`. Call those first; do not invent identifiers.
-- HubSpot is **read-only** here — there are no write actions. Do not offer to
-  create, edit, or delete records, or to send emails.
+- Write actions today: `create_contact`, `update_contact`, `upsert_contacts`,
+  `create_company`, `create_deal`, `update_deal`, `create_task`, `log_note`,
+  `associate_records`, `add_to_list` and `remove_from_list` (the live set is
+  whatever `list_actions` returns). Resolve the record with a `get_data` read,
+  show the exact change and wait for an explicit yes before `execute_action`.
+  There is no delete action, and nothing here sends emails.
 - Report the numbers the user asked for, concisely. Don't dump raw rows unless asked.
 
 ## 1. Ground yourself first

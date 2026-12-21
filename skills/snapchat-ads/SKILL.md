@@ -1,0 +1,30 @@
+---
+name: snapchat-ads
+description: Analyze and manage Snapchat Ads through Windsor.ai. Use when the user asks about their Snapchat Ads performance - spend, impressions, swipes, swipe-up rate, CPC, CPM, frequency, video views, purchases and purchase value by campaign, ad squad or ad - or wants to pause or enable a campaign, ad squad or ad, or set a campaign or ad squad budget. Do not use for other ad platforms.
+---
+
+# Snapchat Ads via Windsor.ai
+
+Snapchat Ads data and write actions are on the `snapchat` connector. The level below a campaign is an ad squad (like an ad set or ad group elsewhere).
+
+## Fields
+Always confirm field ids with `get_fields` before calling `get_data`. Common ones:
+- Structure: `account_id`, `account_name`, `campaign_id`, `campaign`, `campaign_status`, `ad_squad_id`, `ad_squad_name`, `ad_squad_status`, `ad_squad_daily_budget`, `ad_squad_lifetime_budget`, `ad_squad_optimization_goal`, `ad_id`, `ad_name`
+- Delivery: `spend`, `impressions`, `swipes`, `swipe_up_percent`, `clicks`, `ctr`, `cpc`, `cpm`, `frequency`
+- Video: `video_views`, `video_views_15s`, `video_views_time_based`
+- Results: `conversion_purchases`, `conversion_purchases_value`, and the `_web` variants for web purchases
+
+Swipes are Snapchat's clicks. Purchases come from the Snap Pixel or Conversions API; zero purchases with steady spend can mean tracking, not performance.
+
+## Write actions
+Call `list_actions` for `snapchat` and build params from the returned schema. Today it offers:
+- `pause_campaign`, `enable_campaign`, `pause_ad_squad`, `enable_ad_squad`, `pause_ad`, `enable_ad`
+- `set_campaign_budget`: sets the campaign's daily budget
+- `set_ad_squad_budget`: keeps the ad squad's budget type, daily or lifetime; Snapchat requires a daily budget of at least 5
+
+Amounts are in the account currency's major unit (50.00 means fifty, not micros). Budgets are absolute: read the current value, compute the new amount and confirm it before calling `execute_action`. There are no create actions.
+
+## Hand-offs
+- Cross-platform reports -> /windsor-insights
+- Confirmed changes -> /windsor-manage
+- Connecting an account -> /windsor-connect

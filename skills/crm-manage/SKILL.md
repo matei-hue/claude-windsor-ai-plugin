@@ -1,36 +1,35 @@
 ---
 name: crm-manage
-description: Make confirmed changes on HubSpot, Salesforce, Pipedrive, GoHighLevel, Zoho CRM, and ActiveCampaign through Windsor.ai - create, update, or delete Salesforce records; create or update GoHighLevel contacts and create GoHighLevel invoices; HubSpot, Pipedrive, Zoho CRM, and ActiveCampaign are read-only today, and the live set is whatever list_actions returns. Use when the user wants to pause, enable, set, or update something. Always read first, confirm the exact change, then execute. Do not use for reporting only.
+description: Make confirmed changes in HubSpot, Salesforce, Pipedrive and GoHighLevel through Windsor.ai - create and update HubSpot contacts, companies, deals, tasks and notes, associate records and manage list membership; create, update and delete Salesforce records, update or upsert them in bulk, add campaign members and convert leads; create Pipedrive people, deals and activities, move deals between stages, add notes and labels; create and update GoHighLevel contacts, tags, workflows and notes and create draft invoices. Zoho CRM and ActiveCampaign are read-only. Use when the user wants to create, update, move, tag, convert or delete something in a CRM. Always read first, confirm the exact change, then execute. Do not use for reporting only.
 ---
 
-# Manage crm
+# Manage CRM records
 
-Make confirmed changes on connected crm accounts through Windsor.ai:
-create, update, or delete Salesforce records; create or update GoHighLevel contacts and create GoHighLevel invoices; HubSpot, Pipedrive, Zoho CRM, and ActiveCampaign are read-only today, and the live set is whatever list_actions returns. The main connector ids for this area are hubspot, salesforce, pipedrive, gohighlevel, zoho, activecampaign. Other sources in the same category work the same way; find their ids with get_connectors.
+Make confirmed changes in connected CRMs through Windsor.ai. Write actions exist on HubSpot (`hubspot`), Salesforce (`salesforce`), Pipedrive (`pipedrive`) and GoHighLevel (`gohighlevel`). Zoho CRM (`zoho`) and ActiveCampaign (`activecampaign`) are read-only. The exact set is whatever `list_actions` returns for the connector; never assume an action exists. The hubspot, salesforce, pipedrive and gohighlevel skills list each CRM's actions.
 
 ## Non-negotiable contract
-- Interpret pause, enable, stop, resume, set, raise, lower, update, and change as a write request for this skill.
-- Every write follows read, propose, confirm, execute. Never call execute_action without an explicit yes to the specific change.
-- The set of actions is whatever list_actions returns for the connector. Do not assume an action exists, and do not improvise a write with a different tool.
-- One change per confirmation. For a batch, list every item and get one explicit approval for the exact list.
+- Every write follows read, propose, confirm, execute. Never call `execute_action` without an explicit yes to the specific change.
+- Do not improvise a write with a different tool. If `list_actions` has no matching action, say so and offer the dashboard link from `get_windsor_login_url`.
+- One change per confirmation. For a batch, list every record and get one explicit approval for the exact list.
 
 ## Workflow
-1. Resolve the target with a get_data read (name plus id fields) so the change points at an id, not a name. If several items match, ask which one.
-2. Call list_actions for the connector and build the params from the returned JSON schema.
-3. Show the concrete change and ask for confirmation, for example "Pause campaign 'Summer Sale' (id ...) on account ...?" or "Set daily budget for campaign X to 50.00 (50000000 micros)?".
-4. After an explicit yes, call execute_action once and report the result, including anything the platform returned.
+1. Call `get_connectors` to find the CRM and account; ask if several match.
+2. Resolve the target with a `get_data` read (name plus id fields) so the change points at an id, not a name. If several records match, ask which one.
+3. Call `list_actions` for the connector and build the params from the returned JSON schema.
+4. Show the record, its id, the old and new values, and ask for confirmation.
+5. After an explicit yes, call `execute_action` once and report the result, including anything the CRM returned.
 
 ## Rules that prevent wrong writes
-- Resolve the exact record with a get_data read (object, id, key fields) before proposing a change.
-- Show old value, new value, object, and record id in the confirmation; write only after an explicit yes.
-- If list_actions returns no action for the connector, say so plainly and do not attempt a workaround.
-- If the user says "pause the worst one", first run the read and ranking (or hand the ranking to /crm-insights), then name the specific item and confirm before writing.
-- If execute_action reports that write actions are not enabled for the account, send the user to https://onboard.windsor.ai/app/settings/account to turn them on, then retry after they confirm.
+- Updates overwrite the existing field values. Read the current value first and show it next to the new one.
+- A Salesforce delete moves the record to the Recycle Bin for 15 days; name the record and its id in the confirmation. A GoHighLevel note delete cannot be undone.
+- Never create an invoice with placeholder amounts; show the full draft with amount, currency and customer first.
+- Adding a contact to a GoHighLevel workflow can send messages from that workflow; say so in the confirmation.
+- If `execute_action` reports that write actions are not enabled for the account, send the user to https://onboard.windsor.ai/app/settings/account to turn them on, then retry after they confirm.
+- If it reports a missing permission, hand off to /windsor-connect to reconnect the account.
 
-## Stay in scope
-- Reporting without a change -> /crm-insights.
-- Creating a record (a Salesforce object, a GoHighLevel contact or invoice) follows the same read, propose, confirm, execute steps in this skill; deleting a Salesforce record cannot be undone, so name the record and its id in the confirmation.
-- Connecting or reconnecting an account -> /windsor-connect.
+## Hand-offs
+- Reporting, rankings, comparisons, trends -> /crm-insights
+- Connecting or reconnecting an account -> /windsor-connect
 
 ## Answer with evidence
-State what changed, on which account and item, and the value before and after. Never claim a change succeeded without the execute_action result.
+State what changed, in which CRM and record, and the value before and after. Never claim a change succeeded without the `execute_action` result.

@@ -1,0 +1,58 @@
+{
+  "name": "windsor-pipeline",
+  "displayName": "Windsor.ai for CRM & Pipeline",
+  "version": "0.1.0",
+  "repository": "https://github.com/windsor-ai/windsor-ai-crm-pipeline-cursor-plugin",
+  "description": "Connect your CRM, your ad accounts and Google Analytics 4 from Claude through Windsor.ai, and see which campaigns your deals came from. Report cost per lead, cost per opportunity and cost per won deal by campaign, closed-won revenue against ad spend per channel, the funnel from impressions to won deals, pipeline by stage and win rate by source. Works with HubSpot, Salesforce, Pipedrive, GoHighLevel, Zoho CRM and ActiveCampaign, Meta Ads, Google Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads and GA4. Update CRM records in HubSpot, Salesforce, Pipedrive and GoHighLevel, and pause campaigns or set budgets on the ad platforms.",
+  "marketplaceDescription": "Windsor.ai for CRM & Pipeline: match ad spend to CRM leads, deals and won revenue across HubSpot, Salesforce, Pipedrive, GoHighLevel, Meta Ads, Google Ads, LinkedIn Ads and GA4.",
+  "keywords": [
+    "crm",
+    "pipeline",
+    "revenue-attribution",
+    "cost-per-lead",
+    "roas",
+    "full-funnel",
+    "b2b-marketing",
+    "hubspot",
+    "salesforce",
+    "pipedrive",
+    "gohighlevel",
+    "zoho-crm",
+    "activecampaign",
+    "meta-ads",
+    "google-ads",
+    "linkedin-ads",
+    "tiktok-ads",
+    "microsoft-ads",
+    "ga4",
+    "agency",
+    "mcp"
+  ],
+  "mcp": {
+    "server": "windsor-pipeline",
+    "url": "https://mcp.windsor.ai/pipeline/",
+    "description": "Windsor.ai for CRM & Pipeline: CRM, ad platform and GA4 data and write actions"
+  },
+  "skills": [
+    "crm-insights",
+    "crm-manage",
+    "hubspot",
+    "salesforce",
+    "pipedrive",
+    "gohighlevel",
+    "google-ads",
+    "facebook-ads",
+    "tiktok-ads",
+    "linkedin-ads",
+    "microsoft-ads",
+    "google-analytics-4"
+  ],
+  "commands": [
+    "pipeline-report"
+  ],
+  "agents": [],
+  "replacements": {
+    "/windsor-connect": "/pipeline-get-started",
+    "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector."
+  }
+}
