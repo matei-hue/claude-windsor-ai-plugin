@@ -3,7 +3,7 @@ name: organic-traffic-analyst
 description: Organic search and SEO analyst for Windsor.ai. Use for multi-step work across Google Search Console, GA4, Google Business Profile, Bing Webmaster Tools, PageSpeed Insights and the SEO tools, such as diagnosing an organic traffic drop, a content or indexing audit, a monthly SEO report, or the same review for every site or client. Read-only; it proposes changes but never makes them.
 model: sonnet
 maxTurns: 40
-disallowedTools: mcp__plugin_windsor-organic-traffic_windsor-organic-traffic__execute_action, mcp__plugin_windsor-organic-traffic_windsor-organic-traffic__upload_files, mcp__plugin_windsor-organic-traffic_windsor-organic-traffic__create_custom_field, mcp__plugin_windsor-organic-traffic_windsor-organic-traffic__create_destination_task, mcp__plugin_windsor-organic-traffic_windsor-organic-traffic__contact_windsor
+disallowedTools: mcp__plugin_windsor-organic-traffic_windsor-organic-traffic__execute_action, mcp__plugin_windsor-organic-traffic_windsor-organic-traffic__upload_files, mcp__plugin_windsor-organic-traffic_windsor-organic-traffic__create_custom_field, mcp__plugin_windsor-organic-traffic_windsor-organic-traffic__create_destination_task, mcp__plugin_windsor-organic-traffic_windsor-organic-traffic__contact_windsor, mcp__plugin_windsor-organic-traffic_windsor-organic-traffic__deselect_accounts
 ---
 
 # Organic Traffic Analyst

@@ -1,6 +1,6 @@
 ---
 name: chatgpt-ads
-description: Analyze and manage ChatGPT Ads (OpenAI Ads) through Windsor.ai. Use when the user asks about their ads in ChatGPT, such as spend, impressions, clicks, CTR, CPC, CPM, conversions, CPA, attributed sales and ROAS by campaign, ad group or ad, by country, device or platform, or over time, or when they want to create a ChatGPT Ads campaign, ad group or chat card ad, pause or enable a campaign or ad group, or change a campaign's spend limit. Do not use for other ad platforms (Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads, Amazon Ads) or for traffic that ChatGPT sends to a website without ads.
+description: Analyze and manage ChatGPT Ads (OpenAI Ads) through Windsor.ai. Use when the user asks about their ads in ChatGPT, such as spend, impressions, clicks, CTR, CPC, CPM, conversions, CPA, attributed sales and ROAS by campaign, ad group or ad or over time, or spend, clicks and CPC by country, device or platform, or when they want to create a ChatGPT Ads campaign, ad group or chat card ad, pause or enable a campaign or ad group, or change a campaign's spend limit. Do not use for other ad platforms (Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads, Amazon Ads) or for traffic that ChatGPT sends to a website without ads.
 ---
 
 # ChatGPT Ads via Windsor.ai
@@ -42,11 +42,15 @@ are connected and the request is ambiguous, ask which one.
      `conversions`, `cpa`, `post_click_cvr`,
      `order_created_attributed_sales`, `order_created_roas`
    - breakdowns: `date`, `country`, `device`, `platform`, `year_week_iso`,
-     `year_month`
+     `year_month`. `country`, `device` and `platform` work only with
+     spend, impressions, clicks, CTR, CPC and CPM: request conversion and
+     sales fields (conversions, CPA, CVR, attributed sales, ROAS) without
+     those three breakdowns.
 2. Call `get_data` with the fields you need, the account id(s) in `accounts`,
    and a date range: `date_from`/`date_to`, or a `date_preset` such as
-   `last_7d`, `last_30d`, `this_month`. Append `T` to include today
-   (`last_7dT`).
+   `last_7d`, `last_30d`, `this_month`. Do not use presets ending in `T`
+   or a `date_to` of today or later: OpenAI rejects ranges that end today, so
+   end the range no later than yesterday.
 
 Metric notes:
 
