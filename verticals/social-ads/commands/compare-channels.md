@@ -1,6 +1,6 @@
 ---
 name: compare-channels
-description: Compare spend, reach, conversions, cost per conversion and ROAS by social ad platform for this period against the previous one
+description: Compare spend, conversions, cost per conversion and ROAS by social ad platform for this period against the previous one
 ---
 
 # /compare-channels

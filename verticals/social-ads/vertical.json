@@ -60,10 +60,11 @@
     "Google Ads, Microsoft Ads, Meta Ads, TikTok Ads, LinkedIn Ads and Amazon Ads": "Meta Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads",
     "conversions or sessions fell to zero": "conversions fell to zero",
     " For Google Ads search terms, follow `/search-terms`.": "",
-    ", and, for Google Ads, search terms worth excluding": "",
-    " Also flag campaigns limited by budget that convert below the account's average cost, where impression-share fields exist in `get_fields`.": "",
     "\"audit every Google Ads account\"": "\"audit every Meta Ads account\"",
     "/windsor-connect": "/social-ads-get-started",
-    "/windsor-insights": "/social-ads-insights"
+    "/windsor-insights": "/social-ads-insights",
+    "propose pauses, budget cuts or negative keywords": "propose pauses or budget cuts",
+    ", cost per conversion more than twice the account average, and, for Google Ads, search terms worth excluding.": " and cost per conversion more than twice the account average.",
+    " Also flag campaigns limited by budget that convert below the account's average cost, where impression-share fields exist in `get_fields`.": ""
   }
 }

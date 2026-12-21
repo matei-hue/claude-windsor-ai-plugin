@@ -15,12 +15,12 @@ For organic posts, comments and Page insights, use the [Windsor.ai for Social Me
 - **Make changes:**
   - Meta Ads: create campaigns, ad sets, image and video ads and lead forms; create website, lookalike and customer list audiences and upload customer lists; send offline conversions through the Conversions API; duplicate ad sets; edit targeting, bids, ad copy and creative; set budgets and spend caps; boost posts; archive or delete
   - TikTok Ads: create campaigns, ad groups and ads from existing videos or TikTok posts; edit ad group targeting and bids and ad text, call to action, landing page and creative; set budgets
-  - LinkedIn Ads: set campaign and campaign group budgets, schedules, targeting and audiences; upload company list audiences; create ads from existing posts
+  - LinkedIn Ads: set campaign and campaign group budgets; set campaign schedules, targeting and audiences; upload company list audiences; create ads from existing posts
   - Pinterest Ads: pause or enable campaigns, ad groups and ads; set campaign and ad group budgets
   - Snapchat Ads: pause or enable campaigns, ad squads and ads; set campaign and ad squad budgets
   - Every platform: pause or enable campaigns, ad sets or ad groups, and ads
 
-Changes to budgets, bids, targeting and audiences, and changes that turn on spend, come back from Windsor.ai as a preview that you approve before anything runs. New campaigns, ad sets, ad groups and ads on Meta Ads and TikTok Ads are created paused, and new LinkedIn Ads creatives as drafts. The current write actions per platform are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/mcp/write-actions/).
+Changes to budgets and bids, Meta and TikTok targeting changes, and changes that turn on spend come back from Windsor.ai as a preview that you approve before anything runs. New campaigns, ad sets, ad groups and ads on Meta Ads and TikTok Ads are created paused, and new LinkedIn Ads creatives as drafts. The current write actions per platform are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/mcp/write-actions/).
 
 ## Installation
 
