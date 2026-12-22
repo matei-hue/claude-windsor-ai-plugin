@@ -3,8 +3,8 @@
   "displayName": "Windsor.ai for Social Ads",
   "version": "0.1.0",
   "repository": "https://github.com/windsor-ai/claude-windsor-social-ads-plugin",
-  "description": "Create, change and report on paid social campaigns in Meta Ads (Facebook and Instagram), TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads from Claude through Windsor.ai. Create Meta Ads campaigns, ad sets, ads, lead forms and website, lookalike and customer list audiences, TikTok Ads campaigns, ad groups and ads, and LinkedIn Ads company list audiences and ads from existing posts. Set budgets, bids and targeting, and pause or enable campaigns, ad sets and ads. Report on spend, reach, frequency, clicks, CTR, CPM, conversions, CPA and ROAS by campaign, ad set and ad, check budget pacing, compare platforms and find spend that is not converting.",
-  "marketplaceDescription": "Windsor.ai for Social Ads: create, change and report on Meta Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads campaigns from Claude.",
+  "description": "Create, change and report on paid social campaigns in Meta Ads (Facebook and Instagram), TikTok Ads, LinkedIn Ads, Snapchat Ads and Pinterest Ads from Claude through Windsor.ai. Create Meta Ads campaigns, ad sets, ads, lead forms and website, lookalike and customer list audiences, TikTok Ads campaigns, ad groups and ads, and LinkedIn Ads company list audiences and ads from existing posts. Set budgets, bids and targeting, and pause or enable campaigns, ad sets and ads. Report on spend, reach, frequency, clicks, CTR, CPM, conversions, CPA and ROAS by campaign, ad set and ad, check budget pacing, compare platforms and find spend that is not converting.",
+  "marketplaceDescription": "Windsor.ai for Social Ads: create, change and report on Meta Ads, TikTok Ads, LinkedIn Ads, Snapchat Ads and Pinterest Ads campaigns from Claude.",
   "keywords": [
     "ads",
     "advertising",
@@ -31,7 +31,7 @@
   "mcp": {
     "server": "windsor-social-ads",
     "url": "https://mcp.windsor.ai/social_ads/",
-    "description": "Windsor.ai for Social Ads: Meta Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads data and write actions"
+    "description": "Windsor.ai for Social Ads: Meta Ads, TikTok Ads, LinkedIn Ads, Snapchat Ads and Pinterest Ads data and write actions"
   },
   "skills": [
     "facebook-ads",
@@ -57,7 +57,7 @@
     "`windsor-manage`": "`social-ads-manage`",
     "windsor-optimize": "social-ads-optimize",
     "from a connected Google Sheet they name, ": "",
-    "Google Ads, Microsoft Ads, Meta Ads, TikTok Ads, LinkedIn Ads and Amazon Ads": "Meta Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads",
+    "Google Ads, Microsoft Ads, Meta Ads, TikTok Ads, LinkedIn Ads and Amazon Ads": "Meta Ads, TikTok Ads, LinkedIn Ads, Snapchat Ads and Pinterest Ads",
     "conversions or sessions fell to zero": "conversions fell to zero",
     " For Google Ads search terms, follow `/search-terms`.": "",
     "\"audit every Google Ads account\"": "\"audit every Meta Ads account\"",
