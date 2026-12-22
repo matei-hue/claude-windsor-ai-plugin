@@ -1,11 +1,11 @@
 ---
 name: social-media-engage
-description: "Handle comments, replies and reviews through Windsor.ai: read Instagram comments and reply to, comment on, hide, unhide or delete them; read the replies on the account's Threads posts and answer them; read YouTube comments and reply to, hold, reject or delete them; read TikTok comments and reply to, hide, unhide or delete them; reply to, hide or unhide Facebook Page comments; reply to Facebook Page messages in Messenger; and read Google Business Profile reviews and publish or replace the owner's reply. Use when the user asks to answer comments, moderate spam, find unanswered comments, replies or reviews, or reply to a review. Read first, draft each reply, act only after an explicit yes."
+description: "Handle comments, replies and reviews through Windsor.ai: read Instagram comments and reply to, comment on, hide, unhide or delete them; read the replies on the account's Threads posts and answer them; list, add, reply to or delete LinkedIn company page comments; read YouTube comments and reply to, hold, reject or delete them; read TikTok comments and reply to, hide, unhide or delete them; reply to, hide or unhide Facebook Page comments; reply to Facebook Page messages in Messenger; and read Google Business Profile reviews and publish or replace the owner's reply. Use when the user asks to answer comments, moderate spam, find unanswered comments, replies or reviews, or reply to a review. Read first, draft each reply, act only after an explicit yes."
 ---
 
 # Comments, replies and reviews
 
-Read and answer comments, replies and reviews on connected accounts through Windsor.ai. Write actions exist for Instagram comments (`instagram`), Threads replies (`threads`), YouTube comments (`youtube`), TikTok comments (`tiktok_organic`), Facebook Page comments and messages (`facebook_organic`) and Google Business Profile reviews (`google_my_business`). LinkedIn Pages (`linkedin_organic`) reports comment counts only; say so if asked to reply there. The exact set is whatever list_actions returns; never assume an action exists.
+Read and answer comments, replies and reviews on connected accounts through Windsor.ai. Write actions exist for Instagram comments (`instagram`), Threads replies (`threads`), LinkedIn Page comments (`linkedin_organic`), YouTube comments (`youtube`), TikTok comments (`tiktok_organic`), Facebook Page comments and messages (`facebook_organic`) and Google Business Profile reviews (`google_my_business`). The exact set is whatever list_actions returns; never assume an action exists.
 
 ## Non-negotiable contract
 - Replies and comments are public and attributed to the account. Show the original comment, reply or review next to the exact reply text, and act only after an explicit yes.
@@ -22,6 +22,10 @@ Read and answer comments, replies and reviews on connected accounts through Wind
 ## Threads replies
 1. Read replies with get_data on `threads`: `reply_id`, `reply_text`, `reply_username`, `reply_timestamp`, `reply_to_id`, `reply_root_post_id` and `reply_has_replies`. The account's own replies carry its username (`profile_username`). A reply with `reply_has_replies` false has no answer yet. If the read returns only the account's own replies, say that other people's replies are not available for this account.
 2. `create_reply` (reply_to_id, text up to 500 characters) answers a post or a reply. There is no action to hide or delete a reply; `reply_hide_status` can be read only.
+
+## LinkedIn Page comments
+1. `list_comments` (an action, read-only) returns the comments on one company page post: id, `comment_urn`, author, text, created time and `reply_count`; set `include_replies` for the first page of replies. Take `post_urn` from the post's `post_id` field in get_data, or from a `create_*_post` result.
+2. Actions (check list_actions for the current schema): `create_comment` (post_urn, message up to 1,250 characters; a new comment as the organization), `reply_to_comment` (post_urn, `comment_urn` from list_comments, message up to 1,250 characters) and `delete_comment` (post_urn, the comment id or URN, and `parent_comment_urn` for a reply; only the organization's own comments, permanent). There is no action to hide other people's comments.
 
 ## YouTube comments
 1. Read comments with get_data on `youtube`: `comment_id`, `comment_text`, `comment_author`, `comment_published_at`, `comment_like_count`, `comment_reply_count` and `comment_video_id`. Reading comments needs the channel management permission; if the connection has read-only access, hand off to /windsor-connect to reconnect it with every permission ticked.

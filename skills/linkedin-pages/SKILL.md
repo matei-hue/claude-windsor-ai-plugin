@@ -1,13 +1,13 @@
 ---
 name: linkedin-pages
-description: "LinkedIn company pages (organic) through Windsor.ai: follower growth, page views, post impressions, clicks, reactions, comments, shares and engagement rate, follower and visitor breakdowns by industry, job function, seniority, company size and country, and publishing a text, link or image post to the company page after the user approves the full draft. Use for questions about the user's own LinkedIn company page. Do not use for LinkedIn Ads, personal profiles, or replying to LinkedIn comments (no such action exists here)."
+description: "LinkedIn company pages (organic) through Windsor.ai: follower growth, page views, post impressions, clicks, reactions, comments, shares and engagement rate, follower and visitor breakdowns by industry, job function, seniority, company size and country, and publishing a text, link or image post to the company page and commenting on, replying to or deleting comments on its posts, after the user approves the full draft. Use for questions about the user's own LinkedIn company page. Do not use for LinkedIn Ads or personal profiles."
 ---
 
 # LinkedIn Pages via Windsor.ai
 
 The connector id is `linkedin_organic`. It covers the user's own LinkedIn company pages: page and post analytics, follower and visitor breakdowns, and publishing. It has no ad or cost data; LinkedIn Ads are in the LinkedIn Ads connector (`linkedin`), a separate connector. Personal profiles are not covered.
 
-Write actions today are `create_post`, `create_image_post` and `upload_image`. There are no actions to reply to or moderate comments. The live set and each action's parameters are whatever `list_actions` returns. Publishing follows the social-media-publish skill.
+Write actions today are `create_post`, `create_image_post`, `upload_image`, `list_comments`, `create_comment`, `reply_to_comment` and `delete_comment`. Comment work follows the social-media-engage skill; there is no action to hide other people's comments. The live set and each action's parameters are whatever `list_actions` returns. Publishing follows the social-media-publish skill.
 
 ## Reading insights
 1. Call `get_connectors` to pick the page; ask if several are connected.
