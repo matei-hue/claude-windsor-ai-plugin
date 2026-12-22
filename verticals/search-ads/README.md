@@ -13,7 +13,7 @@ For Meta, TikTok, LinkedIn and Amazon Ads, analytics, CRM, e-commerce and the ot
 - **Check pacing:** month-to-date spend against budget for every account, client or brand
 - **Make changes** (Google Ads and Microsoft Ads; Yahoo! JAPAN Ads is read-only):
   - Google Ads: create Search, Display and Performance Max campaigns, ad groups, asset groups, responsive search ads and assets; add, update and remove keywords and negative keywords; set budgets, bidding strategies, portfolio strategies, max CPC, CPC ceilings, target CPA and ROAS; change networks, locations, languages, ad schedules, device bids, tracking templates and URL suffixes; manage conversion actions, Customer Match lists and product groups; upload image assets
-  - Microsoft Ads: create ad groups and responsive search ads; add, update and remove keywords and negative keywords; set budgets and max CPC; pause or enable campaigns, ad groups and ads; build customer list audiences and attach, exclude or detach them
+  - Microsoft Ads: create Search campaigns (paused), ad groups and responsive search ads; change bid strategies; add, update and remove keywords and negative keywords; set budgets and max CPC; pause or enable campaigns, ad groups and ads; build customer list audiences and attach, exclude or detach them
 
 Most new items are created paused; a new Google Ads asset group or ad asset can serve as soon as its campaign does. Budget, bid and target changes, cuts included, and changes that turn on spend come back as a preview that you approve before they run.
 
@@ -21,7 +21,7 @@ Most new items are created paused; a new Google Ads asset group or ad asset can 
 
 Most tools of the `windsor-search-ads` server only read. These tools change, send or delete something in your name. The plugin's skills tell Claude to ask you before it runs one:
 
-- `google_ads_create`, `google_ads_update`, `microsoft_ads_create`, `microsoft_ads_update` **create and change** campaigns (new campaigns on Google Ads only), ad groups, ads, keywords, budgets, bids, targeting and the other items listed above. `upload_customer_match_list`, `upload_customer_list` and `upload_offline_conversions` **send** customer emails, phone numbers or addresses and offline conversions to Google or Microsoft (the Google Ads actions hash them before sending).
+- `google_ads_create`, `google_ads_update`, `microsoft_ads_create`, `microsoft_ads_update` **create and change** campaigns (new Microsoft Ads campaigns are Search campaigns), ad groups, ads, keywords, budgets, bids, targeting and the other items listed above. `upload_customer_match_list`, `upload_customer_list` and `upload_offline_conversions` **send** customer emails, phone numbers or addresses and offline conversions to Google or Microsoft (the Google Ads actions hash them before sending).
 - `google_ads_delete`, `microsoft_ads_delete` **remove** keywords, negative keywords, product groups, ad assets, Customer Match lists and audience targeting. Removed keywords, product groups and Customer Match lists cannot be undone; removed negative keywords, ad asset links and audience targeting can be added back.
 - `google_ads_upload_image_asset` opens an upload link and **sends** the images you pick to your Google Ads asset library.
 - `contact_windsor` **sends** a message from you to Windsor.ai support.
