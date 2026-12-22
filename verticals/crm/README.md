@@ -6,7 +6,7 @@ For ads, analytics, e-commerce and the other 350+ Windsor.ai sources, use the ma
 
 ## What This Plugin Does
 
-- **Report:** new leads and leads by source, pipeline by stage with count and value, won and lost deals, a sales team leaderboard, leads without follow-up, recent appointments, duplicate contacts and a weekly CRM summary
+- **Report:** new leads and leads by source, pipeline by stage with count and value, won and lost deals, leads without follow-up, recent appointments, duplicate contacts and a weekly CRM summary
 - **Make changes:**
   - HubSpot: create contacts, companies, deals and tasks; update contacts and deals; create or update contacts in bulk by email; log notes; associate records; add contacts to lists or remove them
   - Salesforce: create, update and delete records of any object; update or upsert records in bulk; add campaign members; convert leads
@@ -15,6 +15,19 @@ For ads, analytics, e-commerce and the other 350+ Windsor.ai sources, use the ma
   - Zoho CRM and ActiveCampaign are read-only
 
 The current write actions per CRM are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/mcp/write-actions/).
+
+## What the Server's Tools Can Do
+
+Most tools of the `windsor-crm` server only read. These tools change something, send something or delete something in your name. The plugin's skills tell Claude to ask you before it runs one:
+
+- `execute_action` runs the CRM changes listed above. It can **create, update and delete** records: Salesforce records of any object are deleted (they go to the Salesforce Recycle Bin), GoHighLevel contact notes and tags are deleted or removed, and HubSpot contacts are removed from lists. Adding a GoHighLevel contact to a workflow, or adding a tag or note, can make that workflow **send** messages to the contact. A GoHighLevel invoice is created as a draft and not sent.
+- `contact_windsor` **sends** a message from you to Windsor.ai support.
+- `create_destination_task` creates a scheduled export that **writes** CRM data to a destination you connected in Windsor.ai, such as a spreadsheet or a data warehouse, and can **overwrite** rows already there.
+- `create_custom_field` creates a custom field in your Windsor.ai account.
+- `deselect_accounts` **removes** CRM accounts from the accounts Windsor.ai reads for you, which changes what this plugin can access until you choose them again.
+- `upload_files` opens an upload link and **sends** the files you pick to a CRM write action.
+
+No tool pays for anything, publishes posts or changes who can sign in to your CRM.
 
 ## Installation
 
@@ -52,13 +65,13 @@ Claude loads these automatically when a request matches, or you can call them by
 | Skill | Use it for |
 |-------|------------|
 | `/crm-get-started` | Sign in, connect or reconnect a CRM, first report |
-| `/crm-insights` | Reports, rankings, comparisons and trends across CRMs |
+| `/crm-insights` | Reports, comparisons and trends across CRMs |
 | `/crm-manage` | Confirmed changes in HubSpot, Salesforce, Pipedrive and GoHighLevel |
 | `/hubspot`, `/salesforce`, `/pipedrive`, `/gohighlevel` | CRM-specific fields and write actions |
 
 ## Agent
 
-- **CRM Analyst** handles multi-step work: why the pipeline shrank, which lead sources turn into won deals, sales team rankings, lost deal reviews, or the same review for every client or sub-account. It proposes record changes; you confirm them in the main conversation. Read-only: it cannot call write tools.
+- **CRM Analyst** handles multi-step work: why the pipeline shrank, which lead sources turn into won deals, lost deal reviews, or the same review for every client or sub-account. It proposes record changes; you confirm them in the main conversation. Read-only: it cannot call write tools.
 
 ## Supported CRMs
 
@@ -71,7 +84,7 @@ HubSpot · Salesforce · Pipedrive · GoHighLevel · Zoho CRM · ActiveCampaign
 
 > Which lead sources turned into the most won deals in the last 90 days?
 
-> Rank my sales reps by deals won and revenue this month
+> Compare won deals and revenue this month with last month, by lead source
 
 > Find the leads of the last 14 days that nobody followed up on
 
