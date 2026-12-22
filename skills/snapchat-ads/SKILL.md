@@ -24,7 +24,7 @@ Call `list_actions` for `snapchat` and build params from the returned schema. To
 
 Amounts are in the account currency's major unit (50.00 means fifty, not micros). Budgets are absolute: compute the new amount and confirm it before calling `execute_action`. Ad squad budgets can be read (`ad_squad_daily_budget`, `ad_squad_lifetime_budget`), but no field returns a campaign's budget: for a relative campaign change such as "raise it by 20%", ask the user for the current campaign budget. There are no create actions.
 
-Budget changes (cuts included) and enabling a campaign, ad squad or ad can come back as a preview with a `confirmation_token` instead of running. Nothing has changed yet. Show the preview, and only after the user approves it call `execute_action` again with the same connector, action, account and params plus the token. The token is valid for 10 minutes and one call. Report a change as done only after the call that ran it, and report the result of that second call.
+Any action can come back as a preview with a `confirmation_token` instead of running; `affects_spend` in `list_actions` marks the ones that can, such as budget changes (cuts included) and enabling a campaign, ad squad or ad. Whenever a result carries a token, nothing has changed yet. Show the preview, and only after the user approves it call `execute_action` again with the same connector, action, account and params plus the token. The token is valid for 10 minutes and one call. Report a change as done only after the call that ran it, and report the result of that second call.
 
 ## Hand-offs
 - Cross-platform reports -> /windsor-insights
