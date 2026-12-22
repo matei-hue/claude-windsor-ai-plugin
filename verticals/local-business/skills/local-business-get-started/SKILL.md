@@ -25,13 +25,13 @@ Get the user from a fresh install to a first real answer in as few steps as poss
 
 ## 4. Match locations to accounts
 - If a request names a location, city or branch, match it to a `google_my_business` account id. If several could match, ask which one before any read or write.
-- When the business has several locations, ask once which Instagram, TikTok, Facebook and YouTube accounts belong to which location, or whether one set of accounts covers them all. Use that mapping in every report and say how you grouped.
+- When the business has several locations, ask once which Instagram, TikTok, Facebook, YouTube, LinkedIn and Threads accounts belong to which location, or whether one set of accounts covers them all. Use that mapping in every report and say how you grouped.
 
 ## 5. First answer
 Offer one first report and run it on a yes: views on Search and Maps, calls, direction requests, website clicks and new reviews per location for the last 30 days against the 30 days before, with the reviews that have no reply yet (`/local-report`).
 
 ## Out of scope on this server
-This plugin connects Windsor.ai's social media endpoint, which serves Google Business Profile, Instagram, TikTok, Facebook Pages and YouTube (and LinkedIn Pages and Threads). Search Console, Google Analytics 4, ad platforms such as TikTok Ads, Google Ads and Meta Ads, call tracking and review sites such as Trustpilot are not available on it; for those, point the user to the main Windsor.ai plugin or connector.
+This plugin connects Windsor.ai's social media endpoint, which serves Google Business Profile, Instagram, TikTok, Facebook Pages, YouTube, LinkedIn Pages and Threads. Search Console, Google Analytics 4, ad platforms such as TikTok Ads, Google Ads and Meta Ads, call tracking and review sites such as Trustpilot are not available on it; for those, point the user to the main Windsor.ai plugin or connector.
 
 ## Support
 `get_windsor_login_url` gives an auto-login link into the Windsor.ai dashboard; `contact_windsor` files a support or feature request. Never discuss plans or pricing.

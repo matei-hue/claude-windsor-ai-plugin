@@ -30,7 +30,7 @@ Read Google Business Profile and social data through Windsor.ai and turn it into
 - Group low ratings (1 and 2 stars) by the complaint the reviewers repeat, described in plain words. Quote at most a few words per review and leave out reviewer names.
 
 ## Social accounts of the business
-- For Instagram, TikTok, Facebook Pages and YouTube, follow /social-media-insights and the platform skills (/instagram, /tiktok-organic, /facebook-organic, /youtube) for fields and limits.
+- For Instagram, TikTok, Facebook Pages, YouTube, LinkedIn Pages and Threads, follow /social-media-insights and the platform skills (/instagram, /tiktok-organic, /facebook-organic, /youtube, /linkedin-pages, /threads) for fields and limits.
 - Put social results next to the location's actions by week when the user asks what drove calls or visits. A week with more posts and more calls shows the two moved together; it does not show that the posts caused the calls. Say so.
 
 ## Accuracy guardrails

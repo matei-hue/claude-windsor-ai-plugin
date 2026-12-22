@@ -15,7 +15,7 @@ Windsor.ai for Local Business
 
 The directory shows the `description` from `.claude-plugin/plugin.json`:
 
-> Run the online presence of a local business, or of every location an agency manages, from Claude through Windsor.ai. Report on Google Business Profile views on Search and Maps, calls, direction requests, website clicks, bookings and the search keywords that find each location, with reviews, ratings and reply rates. Answer Google reviews, publish local posts and keep hours, holiday hours, services and photos current after you approve. Add Instagram, TikTok, Facebook Pages and YouTube results to the same location report, publish posts and videos to all four, and answer their comments.
+> Run the online presence of a local business, or of every location an agency manages, from Claude through Windsor.ai. Report on Google Business Profile views on Search and Maps, calls, direction requests, website clicks, bookings and the search keywords that find each location, with reviews, ratings and reply rates. Answer Google reviews, publish local posts and keep hours, holiday hours, services and photos current after you approve. Add Instagram, TikTok, Facebook Pages, YouTube, LinkedIn Pages and Threads results to the same location report, publish posts and videos there, and answer their comments.
 
 ## Before submitting
 
