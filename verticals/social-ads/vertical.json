@@ -66,6 +66,8 @@
     "propose pauses, budget cuts or negative keywords": "propose pauses or budget cuts",
     ", cost per conversion more than twice the account average, and, for Google Ads, search terms worth excluding.": " and cost per conversion more than twice the account average.",
     " Also flag campaigns limited by budget that convert below the account's average cost, where impression-share fields exist in `get_fields`.": "",
-    " Microsoft Ads `conversions_qualified` and `revenue`,": ""
+    " Microsoft Ads `conversions_qualified` and `revenue`,": "",
+    " Amazon Ads has no currency field: use `marketplace` to tell currencies apart. ChatGPT Ads (`openai_ads`) has no spend currency field: take it from `get_connectors` if it shows one, otherwise report its spend in a separate \"currency not stated\" group and never add it to another account's spend.": "",
+    "or `oneclickleads` for lead generation campaigns; check them in `get_fields`).": "or `oneclickleads` for lead generation campaigns (pick by `campaign_objective_type`), TikTok Ads results by `campaign_optimization_goal` (never add `conversions` across goals), and Pinterest Ads `clickthrough_paid` instead of `clicks`; check them in `get_fields`)."
   }
 }
