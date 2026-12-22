@@ -49,6 +49,7 @@
     "portfolio-analyst"
   ],
   "replacements": {
+    "- Google Ads `conversions`, Microsoft Ads `conversions_qualified` and `revenue`, and LinkedIn Ads `externalwebsiteconversions` add up every conversion goal. Label them": "- LinkedIn Ads `externalwebsiteconversions` adds up every conversion goal. Label it",
     "serves all connectors, so it is never implied.": "serves several ad platforms, so it is never implied.",
     "organic, which have their own connectors; route organic questions there.": "organic, which this plugin's server does not serve: for organic posts and\nPage or profile insights, point the user to the Windsor.ai for Social Media\nplugin.",
     "(that's the TikTok Organic connector — no ad or cost data there)": "(not served here; point the user to the Windsor.ai for Social Media plugin)",
@@ -68,6 +69,7 @@
     " Also flag campaigns limited by budget that convert below the account's average cost, where impression-share fields exist in `get_fields`.": "",
     " Microsoft Ads `conversions_qualified` and `revenue`,": "",
     " Amazon Ads has no currency field: use `marketplace` to tell currencies apart. ChatGPT Ads (`openai_ads`) has no spend currency field: take it from `get_connectors` if it shows one, otherwise report its spend in a separate \"currency not stated\" group and never add it to another account's spend.": "",
-    "or `oneclickleads` for lead generation campaigns; check them in `get_fields`).": "or `oneclickleads` for lead generation campaigns (pick by `campaign_objective_type`), TikTok Ads results by `campaign_optimization_goal` (never add `conversions` across goals), and Pinterest Ads `clickthrough_paid` instead of `clicks`; check them in `get_fields`)."
+    "or `oneclickleads` for lead generation campaigns; check them in `get_fields`).": "or `oneclickleads` for lead generation campaigns (pick by `campaign_objective_type`), TikTok Ads results by `campaign_optimization_goal` (never add `conversions` across goals), and Pinterest Ads `clickthrough_paid` instead of `clicks`; check them in `get_fields`).",
+    "(Google Ads `conversion_action_name`, LinkedIn Ads `conversion_name`, Microsoft Ads `goal`) and without spend": "(LinkedIn Ads `conversion_name`) and without spend"
   }
 }
