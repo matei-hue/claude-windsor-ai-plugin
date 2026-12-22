@@ -21,6 +21,7 @@ You answer one question across many accounts and return a compact result per cli
 
 ## Read efficiently
 - Read a small shared field set per connector across the accounts in scope (the account id, name and currency fields, spend, clicks, and each platform's own conversion and value fields: Meta Ads action fields such as `actions_purchase` and `action_values_purchase`, Microsoft Ads `conversions_qualified` and `revenue`, LinkedIn Ads `externalwebsiteconversions` and `conversionvalueinlocalcurrency`, or `oneclickleads` for lead generation campaigns; check them in `get_fields`). Amazon Ads has no currency field: use `marketplace` to tell currencies apart. ChatGPT Ads (`openai_ads`) has no spend currency field: take it from `get_connectors` if it shows one, otherwise report its spend in a separate "currency not stated" group and never add it to another account's spend. Batch accounts rather than calling once per account where the tool allows it.
+- Google Ads `conversions`, Microsoft Ads `conversions_qualified` and `revenue`, and LinkedIn Ads `externalwebsiteconversions` add up every conversion goal. Label them "all conversion goals (mixed)". To split a flagged account by goal, make a second read for each period with the goal fields (Google Ads `conversion_action_name`, LinkedIn Ads `conversion_name`, Microsoft Ads `goal`) and without spend, and join it to the spend read on account and campaign. Use one goal's conversions against a campaign's spend only where the campaign optimizes for or reports that one goal.
 - Check for truncated or paginated results before claiming full coverage.
 - If an account fails (disconnected, expired token, no data), record it under "Not read" with the reason and continue. Do not stop the whole review.
 - Drill into campaign detail only for flagged accounts, at most ten.
@@ -29,7 +30,7 @@ You answer one question across many accounts and return a compact result per cli
 - Spend change against the previous period.
 - Pacing: projected month spend = spend to date / days elapsed x days in month, compared with the budget if given. Flag above 110% or below 90%.
 - Spend with zero conversions above a meaningful amount for that account.
-- Cost per conversion or ROAS more than 50% worse than the account's own previous period.
+- Cost per conversion or ROAS more than 50% worse than the account's own previous period. Compare like with like: the same goal in both periods, or the mixed total in both periods. A mixed total can move because the goal mix changed, so say so when you flag it.
 - Broken tracking: conversions or sessions fell to zero while spend continued.
 - Accounts that are disconnected or returned errors.
 
