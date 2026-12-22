@@ -1,6 +1,6 @@
 # Windsor.ai for Social Ads
 
-Create, change and report on paid social campaigns in Meta Ads (Facebook and Instagram), TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads from Claude through [Windsor.ai](https://windsor.ai). The plugin connects only your paid social ad accounts. Its skills, commands and agents cover paid social work: reporting, pacing, wasted spend, creative fatigue, audiences and campaign changes.
+Create, change and report on paid social campaigns in Meta Ads (Facebook and Instagram), TikTok Ads, LinkedIn Ads, Snapchat Ads and Pinterest Ads from Claude through [Windsor.ai](https://windsor.ai). The plugin connects only your paid social ad accounts. Its skills, commands and agents cover paid social work: reporting, pacing, wasted spend, creative fatigue, audiences and campaign changes.
 
 For organic posts, comments and Page insights, use the [Windsor.ai for Social Media plugin](https://github.com/windsor-ai/claude-windsor-social-media-plugin). For Google Ads, Microsoft Ads, Amazon Ads and ChatGPT Ads, use the [Windsor.ai for Paid Media plugin](https://github.com/windsor-ai/claude-windsor-paid-media-plugin). For analytics, CRM, e-commerce and the other 350+ Windsor.ai sources, use the main [Windsor.ai plugin](https://github.com/windsor-ai/claude-windsor-ai-plugin). The Paid Media and main plugins' servers also read and change Meta, TikTok and LinkedIn Ads: install only one of the plugins that cover a platform, or Claude sees two copies of the same tools.
 
@@ -16,8 +16,8 @@ For organic posts, comments and Page insights, use the [Windsor.ai for Social Me
   - Meta Ads: create campaigns, ad sets, image and video ads and lead forms; create website, lookalike and customer list audiences and upload customer lists; send offline conversions through the Conversions API; duplicate ad sets; edit targeting, bids, ad copy and creative; set budgets and spend caps; boost posts; archive or delete
   - TikTok Ads: create campaigns, ad groups and ads from existing videos or TikTok posts; edit ad group targeting and bids and ad text, call to action, landing page and creative; set budgets
   - LinkedIn Ads: set campaign and campaign group budgets; set campaign schedules, targeting and audiences; upload company list audiences; create ads from existing posts
-  - Pinterest Ads: pause or enable campaigns, ad groups and ads; set campaign and ad group budgets
   - Snapchat Ads: pause or enable campaigns, ad squads and ads; set campaign and ad squad budgets
+  - Pinterest Ads: pause or enable campaigns, ad groups and ads; set campaign and ad group budgets
   - Every platform: pause or enable campaigns, ad sets or ad groups, and ads
 
 Changes to budgets and bids, Meta and TikTok targeting changes, and changes that turn on spend come back from Windsor.ai as a preview that you approve before anything runs. New campaigns, ad sets, ad groups and ads on Meta Ads and TikTok Ads are created paused, and new LinkedIn Ads campaign groups, campaigns and creatives as drafts. The current write actions per platform are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/mcp/write-actions/).
@@ -71,7 +71,7 @@ Claude loads these automatically when a request matches, or you can call them by
 
 ## Supported Platforms
 
-Meta Ads (Facebook and Instagram) · TikTok Ads · LinkedIn Ads · Pinterest Ads · Snapchat Ads
+Meta Ads (Facebook and Instagram) · TikTok Ads · LinkedIn Ads · Snapchat Ads · Pinterest Ads
 
 ## Examples
 
