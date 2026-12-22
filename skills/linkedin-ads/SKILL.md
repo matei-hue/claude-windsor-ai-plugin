@@ -1,11 +1,11 @@
 ---
 name: linkedin-ads
-description: Analyze and manage LinkedIn Ads through Windsor.ai. Use when the user asks about their LinkedIn Ads performance — spend, impressions, clicks, CTR, CPC, conversions, or leads at campaign, campaign-group, or creative level, with member demographic breakdowns — or wants to pause/enable a campaign, campaign group, or creative, or change a campaign or campaign-group budget. Do not use for LinkedIn organic company-page data (that's the LinkedIn Organic connector), other ad platforms, or GA4/web analytics.
+description: Analyze and manage LinkedIn Ads through Windsor.ai. Use when the user asks about their LinkedIn Ads performance — spend, impressions, clicks, CTR, CPC, conversions, or leads at campaign, campaign-group, or creative level, with member demographic breakdowns — or wants to pause/enable a campaign, campaign group, or creative, or change a campaign or campaign-group budget. Also use it to rename a campaign, change its schedule, targeting or audiences, upload a company list audience, or create an ad from an existing post. Do not use for LinkedIn organic company-page data (that's the LinkedIn Organic connector), other ad platforms, or GA4/web analytics.
 ---
 
 # LinkedIn Ads via Windsor.ai
 
-Windsor.ai exposes live LinkedIn Ads data (read) and campaign-management actions
+Windsor.ai exposes LinkedIn Ads data (read) and campaign-management actions
 (write) through MCP tools. The connector id is `linkedin`. Pass `linkedin` as the connector on every tool call; the Windsor.ai server
 serves all connectors, so it is never implied.
 
@@ -27,14 +27,14 @@ are connected and the request is ambiguous, ask which one.
 
 ## 2. Reading performance data
 
-1. Call `get_fields` for `linkedin` to get valid field ids — metrics (spend/cost,
+1. Call `get_fields` for `linkedin` to get valid field ids — metrics (spend,
    impressions, clicks, CTR, CPC, CPM, conversions, leads/form completions) and
    dimensions (campaign, campaign group, creative, date, plus `member_*`
    demographics like industry, job title, seniority, company size). Use the
    exact ids returned.
-2. Call `get_data` with `fields`, the target `account`(s), and a date range
-   (`date_from`/`date_to` or a `date_preset`; add `date` to the fields for a
-   daily breakdown, omit it for aggregated totals).
+2. Call `get_data` with `fields`, the target account ids in `accounts`, and a
+   date range (`date_from`/`date_to` or a `date_preset`; add `date` to the
+   fields for a daily breakdown, omit it for aggregated totals).
 
 LinkedIn report specifics:
 
@@ -62,9 +62,40 @@ below as guidance:
   have a schedule end date.
 - **`set_campaign_group_budget`** — params: `campaign_group_id`, `amount`
   (total budget only; the campaign group must have a schedule end date).
-- Newer actions such as `rename_campaign`, `set_campaign_schedule`,
-  `set_campaign_targeting`, and `create_creative` are also listed today; build
-  their params only from the schema `list_actions` returns, and confirm first.
+- Newer actions such as `create_campaign_group`, `create_campaign`,
+  `rename_campaign`, `set_campaign_schedule`, `set_campaign_targeting`, and
+  `create_creative` are also listed today. `create_campaign_group` and
+  `create_campaign` create drafts by default; ACTIVE starts spend and comes
+  back as a preview to approve.
+  `set_campaign_targeting` replaces the campaign's entire audience, requires
+  `interfaceLocales`, and the result must reach at least 300 members; say so
+  in the confirmation. `set_campaign_schedule` takes an exclusive end date:
+  the campaign stops at the start of that day, so send the day after the last
+  day the user wants it to run. `create_creative` builds an ad from an existing post
+  and creates it as a draft by default; `intended_status` ACTIVE starts
+  spend at once, so keep the default unless the user asks. Build their
+  params only from the schema `list_actions` returns, and confirm first.
+- **Audiences:** `create_company_list_audience` uploads a list of target
+  companies (`name` and 1 to 300,000 `companies`, each with at least a
+  `company_name`, `domain`, `website` or `linkedin_page_url`; LinkedIn
+  recommends at least 1,000). Matching takes up to 48 hours; check
+  `audience_status` and `audience_size` before using it.
+  `set_campaign_audiences` (needs `campaign_id`) sets the audiences a campaign
+  includes and excludes (`include_audience_ids`, `exclude_audience_ids`; leave
+  one out to keep it, pass `[]` to clear it) and keeps the rest of its
+  targeting; the result gives the ids that restore the previous audiences. LinkedIn
+  refuses a change to the included audiences of a campaign that has them in
+  several AND groups. `set_campaign_targeting` can change that campaign, but
+  it replaces the whole targeting, so first read the campaign's current
+  `targeting_include_*` and `targeting_exclude_*` fields (locations, locales,
+  industries, titles, audiences and the rest) and send every existing facet
+  and exclusion again together with the change. These fields do not show how
+  the facets are split into AND groups, so the rebuilt targeting can be
+  broader or narrower than before: show the user the full include and exclude
+  lists before and after, say this, and offer Campaign Manager as the safer
+  route.
+  `delete_audience` permanently deletes a list-upload audience of the account,
+  and LinkedIn refuses it while an active campaign uses the audience.
 
 Budget mechanics:
 

@@ -5,7 +5,7 @@ description: "Report, rank, compare, and trend organic social performance across
 
 # Social media insights
 
-Read live organic social data through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. The organic social connectors are Instagram (`instagram`), Facebook Pages (`facebook_organic`), LinkedIn Pages (`linkedin_organic`), Threads (`threads`), TikTok (`tiktok_organic`), YouTube (`youtube`) and Google Business Profile (`google_my_business`). Pass the slug as the connector on every data and action tool call.
+Read organic social data through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. The organic social connectors are Instagram (`instagram`), Facebook Pages (`facebook_organic`), LinkedIn Pages (`linkedin_organic`), Threads (`threads`), TikTok (`tiktok_organic`), YouTube (`youtube`) and Google Business Profile (`google_my_business`). Pass the slug as the connector on every data and action tool call.
 
 ## Resolve scope and time
 - Call get_connectors first. If the platform is not connected, hand off to /windsor-connect instead of guessing. If several accounts match, ask which one, unless the user asked about all accounts, all clients or every brand; then delegate to the social-media-analyst agent.

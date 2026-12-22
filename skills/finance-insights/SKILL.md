@@ -5,7 +5,7 @@ description: Report, rank, compare, and trend finance performance across Stripe,
 
 # Finance insights
 
-Read live finance data from Stripe, QuickBooks, PayPal, Xero, Chargebee, and Braintree through Windsor.ai and turn it
+Read finance data from Stripe, QuickBooks, PayPal, Xero, Chargebee, and Braintree through Windsor.ai and turn it
 into a clear report, ranking, comparison, or trend. The main connector ids for this area are stripe, quickbooks, paypal_transaction (PayPal), xero, chargebee, braintree. Other sources in the same category work the same way; find their ids with get_connectors.
 
 ## Stay in scope

@@ -1,0 +1,16 @@
+---
+name: compare-channels
+description: Compare spend, conversions, cost per conversion and ROAS by ad platform for this period against the previous one
+---
+
+# /compare-channels
+
+Compare paid channels side by side for the last 30 days against the 30 days before (or the periods the user gives).
+
+1. Call `get_connectors` and list the connected ad platforms and accounts. Include all of them unless the user named a subset.
+2. For each connector, call `get_fields`, then `get_data` twice (current period and previous period) with the fields from the field map in the paid-media-insights skill (account, currency, campaign, spend, clicks, impressions, and each platform's own conversion and value fields). Microsoft Ads conversions come from `conversions_qualified`, Meta Ads from the action field for the result that matters, and Amazon Ads from the Sponsored Products campaign report with one attribution window. For ChatGPT Ads with a country, device or platform breakdown, read conversions and sales in a separate call without it.
+3. Output one table: platform | account | currency | spend | change % | conversions | change % | cost per conversion | ROAS. Compute the ratios from the raw fields.
+4. Below the table, two or three sentences on what moved most and whether volume, rate or price drove it.
+5. State that each platform counts conversions with its own attribution window, so the platforms are not directly comparable, and never add amounts across currencies.
+
+This command is read-only. Offer /paid-media-manage once if the user wants to act on the result.
