@@ -5,7 +5,7 @@ description: Analyze and manage LinkedIn Ads through Windsor.ai. Use when the us
 
 # LinkedIn Ads via Windsor.ai
 
-Windsor.ai exposes live LinkedIn Ads data (read) and campaign-management actions
+Windsor.ai exposes LinkedIn Ads data (read) and campaign-management actions
 (write) through MCP tools. The connector id is `linkedin`. Pass `linkedin` as the connector on every tool call; the Windsor.ai server
 serves all connectors, so it is never implied.
 
@@ -62,8 +62,11 @@ below as guidance:
   have a schedule end date.
 - **`set_campaign_group_budget`** — params: `campaign_group_id`, `amount`
   (total budget only; the campaign group must have a schedule end date).
-- Newer actions such as `rename_campaign`, `set_campaign_schedule`,
-  `set_campaign_targeting`, and `create_creative` are also listed today.
+- Newer actions such as `create_campaign_group`, `create_campaign`,
+  `rename_campaign`, `set_campaign_schedule`, `set_campaign_targeting`, and
+  `create_creative` are also listed today. `create_campaign_group` and
+  `create_campaign` create drafts by default; ACTIVE starts spend and comes
+  back as a preview to approve.
   `set_campaign_targeting` replaces the campaign's entire audience, requires
   `interfaceLocales`, and the result must reach at least 300 members; say so
   in the confirmation. `set_campaign_schedule` takes an exclusive end date:
