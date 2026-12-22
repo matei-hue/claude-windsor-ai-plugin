@@ -1,11 +1,11 @@
 ---
 name: microsoft-ads
-description: Analyze and manage Microsoft Advertising (Bing Ads) through Windsor.ai. Use when the user asks about their Microsoft Ads performance — pulling live campaign, ad group, keyword, or ad metrics (spend, impressions, clicks, CTR, CPC, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns or ad groups — or when they want to pause or enable a campaign, ad group or ad, change a campaign's daily budget, add, pause, rebid or remove keywords, set an ad group's max CPC bid, add or remove negative keywords, create an ad group or responsive search ad, or build, target or exclude a customer list audience. Do not use for other ad platforms (Google Ads, Meta/Facebook Ads, TikTok Ads, LinkedIn Ads, Amazon Ads, ChatGPT Ads), organic Bing or web search rankings, or website analytics.
+description: Analyze and manage Microsoft Advertising (Bing Ads) through Windsor.ai. Use when the user asks about their Microsoft Ads performance — pulling campaign, ad group, keyword, or ad metrics (spend, impressions, clicks, CTR, CPC, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns or ad groups — or when they want to pause or enable a campaign, ad group or ad, change a campaign's daily budget, add, pause, rebid or remove keywords, set an ad group's max CPC bid, add or remove negative keywords, create an ad group or responsive search ad, or build, target or exclude a customer list audience. Do not use for other ad platforms (Google Ads, Meta/Facebook Ads, TikTok Ads, LinkedIn Ads, Amazon Ads, ChatGPT Ads), organic Bing or web search rankings, or website analytics.
 ---
 
 # Microsoft Ads (Bing) via Windsor.ai
 
-Windsor.ai exposes live Microsoft Advertising (Bing Ads) data (read) and
+Windsor.ai exposes Microsoft Advertising (Bing Ads) data (read) and
 campaign, ad group, ad, keyword, negative keyword, bid and audience actions
 (write) through MCP
 tools. The connector id is `bing`. Pass `bing` as the connector on every tool call; the Windsor.ai server

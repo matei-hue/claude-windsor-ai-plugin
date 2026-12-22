@@ -5,7 +5,7 @@ description: Report, rank, compare, and trend data from any of the 350+ sources 
 
 # Windsor.ai insights
 
-Read live data from any connected source through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. The Windsor.ai server is not scoped to one platform: every tool takes a `connector` slug (for example `google_ads`, `facebook` for Meta Ads, `googleanalytics4`, `shopify`, `stripe`), so discover the slug and the accounts before reading.
+Read data from any connected source through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. The Windsor.ai server is not scoped to one platform: every tool takes a `connector` slug (for example `google_ads`, `facebook` for Meta Ads, `googleanalytics4`, `shopify`, `stripe`), so discover the slug and the accounts before reading.
 
 ## Resolve scope and time
 - Call get_connectors first. It lists connected accounts per connector with their options and supported actions. If the source is not connected, hand off to /windsor-connect instead of guessing. If several accounts match, ask which one, unless the user asked about all accounts, all clients, every brand or location, or a named group of more than five accounts. In that case delegate to the portfolio-analyst agent.

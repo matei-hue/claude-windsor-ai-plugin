@@ -5,7 +5,7 @@ description: Report, rank, compare, and trend e-commerce performance across Shop
 
 # E-commerce insights
 
-Read live e-commerce data from Shopify, Amazon Seller Central, WooCommerce, BigCommerce, Klaviyo, and Google Merchant Center through Windsor.ai and turn it
+Read e-commerce data from Shopify, Amazon Seller Central, WooCommerce, BigCommerce, Klaviyo, and Google Merchant Center through Windsor.ai and turn it
 into a clear report, ranking, comparison, or trend. The main connector ids for this area are shopify, amazon_sp (Amazon Seller Central), woocommerce, bigcommerce, klaviyo, google_merchant. Other sources in the same category work the same way; find their ids with get_connectors.
 
 ## Stay in scope

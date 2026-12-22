@@ -5,7 +5,7 @@ description: Analyze GoHighLevel CRM data through Windsor.ai. Use when the user 
 
 # GoHighLevel via Windsor.ai
 
-Windsor.ai pulls live GoHighLevel CRM data — contacts, opportunities, pipeline
+Windsor.ai pulls GoHighLevel CRM data — contacts, opportunities, pipeline
 stages, deal value, appointments, campaigns, lead sources, and conversion
 rates. The connector id is `gohighlevel`. Pass `gohighlevel` as the connector on every tool call; the Windsor.ai server
 serves all connectors, so it is never implied.
@@ -20,7 +20,7 @@ Golden rules:
 
 - **Never guess field, account, or option names** — get them from `get_fields`,
   `get_connectors`, and `get_options`. Call those first.
-- **Writes change live CRM data.** Read first, show the exact proposed
+- **Writes change CRM data.** Read first, show the exact proposed
   change, and call `execute_action` only after an explicit yes.
 - Report what the user asked for, concisely.
 
