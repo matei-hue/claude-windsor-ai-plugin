@@ -5,7 +5,7 @@ description: Report, rank, compare, and trend website and search performance thr
 
 # Web analytics insights
 
-Read live website, search and product analytics data through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. This plugin connects Google Analytics 4 (`googleanalytics4`), Google Search Console (`searchconsole`), Google Business Profile (`google_my_business`), Bing Webmaster Tools (`bing_webmaster`), PageSpeed Insights (`google_pagespeed`), Microsoft Clarity (`microsoft_clarity`), Matomo (`matomo`), Plausible (`plausible`), Piwik PRO (`piwik_pro`), Yandex Metrica (`yandex_metrica`), Adobe Analytics (`adobe2`), Amplitude (`amplitude`), Mixpanel (`mixpanel`), Semrush (`semrush`), Ahrefs (`ahrefs`), SE Ranking (`seranking`) and Serpstat (`serpstat`).
+Read website, search and product analytics data through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. This plugin connects Google Analytics 4 (`googleanalytics4`), Google Search Console (`searchconsole`), Google Business Profile (`google_my_business`), Bing Webmaster Tools (`bing_webmaster`), PageSpeed Insights (`google_pagespeed`), Microsoft Clarity (`microsoft_clarity`), Matomo (`matomo`), Plausible (`plausible`), Piwik PRO (`piwik_pro`), Yandex Metrica (`yandex_metrica`), Adobe Analytics (`adobe2`), Amplitude (`amplitude`), Mixpanel (`mixpanel`), Semrush (`semrush`), Ahrefs (`ahrefs`), SE Ranking (`seranking`) and Serpstat (`serpstat`).
 
 ## Resolve scope and time
 - Call `get_connectors` first. If the source the question needs is not connected, hand off to /web-analytics-get-started. If several properties or sites match, ask which one.
