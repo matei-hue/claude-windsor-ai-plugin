@@ -16,7 +16,23 @@ For ads, social media, CRM, e-commerce and the other 350+ Windsor.ai sources, us
 
 ## Installation
 
-Installed from the plugin marketplace.
+In Claude Code:
+
+```
+/plugin marketplace add windsor-ai/claude-windsor-web-analytics-plugin
+/plugin install windsor-web-analytics@windsor-web-analytics
+```
+
+Or from the command line:
+
+```bash
+claude plugin marketplace add https://github.com/windsor-ai/claude-windsor-web-analytics-plugin
+claude plugin install windsor-web-analytics@windsor-web-analytics
+```
+
+## Setup
+
+After installing, run `/mcp`, select `windsor-web-analytics` and sign in with your Windsor.ai account. Sign-up happens in the same browser flow. Then ask Claude to "get started" or run `/traffic-report`.
 
 ## Slash Commands
 

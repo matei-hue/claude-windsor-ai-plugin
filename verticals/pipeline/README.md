@@ -23,7 +23,23 @@ Claude matches deals to campaigns by the source, UTM or campaign values the CRM 
 
 ## Installation
 
-Installed from the plugin marketplace.
+In Claude Code:
+
+```
+/plugin marketplace add windsor-ai/claude-windsor-pipeline-plugin
+/plugin install windsor-pipeline@windsor-pipeline
+```
+
+Or from the command line:
+
+```bash
+claude plugin marketplace add https://github.com/windsor-ai/claude-windsor-pipeline-plugin
+claude plugin install windsor-pipeline@windsor-pipeline
+```
+
+## Setup
+
+After installing, run `/mcp`, select `windsor-pipeline` and sign in with your Windsor.ai account. Sign-up happens in the same browser flow. Then ask Claude to "get started" or run `/pipeline-report`.
 
 ## Slash Commands
 

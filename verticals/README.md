@@ -52,3 +52,7 @@ not ship.
 | `finance` | `https://mcp.windsor.ai/finance/` | https://github.com/windsor-ai/claude-windsor-finance-plugin |
 | `search-ads` | `https://mcp.windsor.ai/search_ads/` | https://github.com/windsor-ai/claude-windsor-search-ads-plugin |
 | `video` | `https://mcp.windsor.ai/video/` | https://github.com/windsor-ai/claude-windsor-video-plugin |
+| `pipeline` | `https://mcp.windsor.ai/pipeline/` | https://github.com/windsor-ai/claude-windsor-pipeline-plugin |
+| `web-analytics` | `https://mcp.windsor.ai/web_analytics/` | https://github.com/windsor-ai/claude-windsor-web-analytics-plugin |
+| `shopping` | `https://mcp.windsor.ai/shopping/` | https://github.com/windsor-ai/claude-windsor-shopping-plugin |
+| `retail-ads` | `https://mcp.windsor.ai` (main server until a retail endpoint exists) | https://github.com/windsor-ai/claude-windsor-retail-ads-plugin |
