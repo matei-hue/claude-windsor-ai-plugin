@@ -190,11 +190,15 @@ Write workflow, every time:
 4. Only after an explicit yes, call `execute_action` and report the result,
    including any shared-budget side effects or skipped keywords it reports.
 
-Budget and bid changes, audience targets, and changes that turn spend on
-(enabling a campaign, ad group, ad or keyword, or creating an ad group, ad or
-keyword as enabled) can come back first as a preview
-with a `confirmation_token`. Show the preview, and only after the user approves
-it call `execute_action` again with that token.
+Any action can come back as a preview with a `confirmation_token` instead of
+running. The `affects_spend` flag in `list_actions` shows which ones can:
+budget and bid changes, audience targets, enabling or creating items, and
+others such as `upload_customer_list` and `update_keywords`. When a result
+carries a `confirmation_token`, nothing has changed yet. Show the preview and
+wait for an explicit yes to it. Then call `execute_action` again with the same
+connector, action, account and params plus the token. The token is valid for
+10 minutes and one call. Report the change as done only from the result of
+that second call.
 
 If the user says "pause the worst-performing ad group", first do the read +
 ranking, then name the specific ad group and confirm before pausing. Don't

@@ -122,10 +122,15 @@ Amounts and results:
 - Amazon applies the valid items in a list and rejects the others; report each
   rejected item with Amazon's message. Bid, state and placement results show the
   value before and after, so sending the old value again undoes the change.
-- Changes to budgets, bids and placements, and changes that turn spend on
-  (enabling a campaign, keyword or target, adding keywords), can come back
-  first as a preview with a `confirmation_token`. Show the preview, and only
-  after the user approves it call `execute_action` again with that token.
+- Any action can come back as a preview with a `confirmation_token` instead
+  of running. The `affects_spend` flag in `list_actions` shows which ones can:
+  budgets, bids, placements, enabling a campaign, adding keywords, and others
+  such as `set_keyword_state` and `remove_negative_keywords`. When a result
+  carries a `confirmation_token`, nothing has changed yet. Show the preview
+  and wait for an explicit yes to it. Then call `execute_action` again with
+  the same connector, action, account and params plus the token. The token is
+  valid for 10 minutes and one call. Report the change as done only from the
+  result of that second call.
 
 Write workflow, every time:
 
