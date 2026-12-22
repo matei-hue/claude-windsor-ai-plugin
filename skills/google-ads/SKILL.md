@@ -149,27 +149,27 @@ schemas, and treat the summary below as a guide. They cover:
 - **Display ads:** both need a Display ad group (type DISPLAY_STANDARD) and
   are created **paused** unless `status` is `enabled`.
   `create_image_ad` makes 1 to 20 fixed-size banner ads, one per image, with
-  one `final_url`: images come as `image_asset_ids` from `upload_image_asset`
-  or as JPEG or PNG files sent through `upload_files` (each file goes to the
-  asset library first), each at most 150 KB in one of Google's
+  one `final_url`: images come only as `image_asset_ids`, so upload a local
+  JPEG or PNG file with `upload_image_asset` first, each at most 150 KB in one of Google's
   fixed sizes (300x250, 728x90, 320x50, 160x600, 970x250 and others; the action
   description lists them all). The images are checked before anything is created, and an ad
   Google refuses is reported while the others are still created.
   `create_responsive_display_ad` needs `headlines` (1 to 5, 30 characters),
   `long_headline` (90), `descriptions` (1 to 5, 90), `business_name` (25),
   `final_url`, and at least one landscape (1.91:1, from 600x314) and one square
-  (1:1, from 300x300) image, at most 15 together, as asset ids from
-  `upload_image_asset` or as JPEG or PNG files sent through `upload_files`;
-  logos are optional, and square logos are taken as asset ids only.
+  (1:1, from 300x300) image, at most 15 together, as asset ids only: upload a
+  local JPEG or PNG file with `upload_image_asset` first; logos are optional
+  and also taken as asset ids.
 - **Device bid adjustments:** `set_device_bid_modifier` (needs `campaign_id`,
   `device` DESKTOP, MOBILE, TABLET or CONNECTED_TV, and `bid_modifier`).
   `bid_modifier` is a **multiplier, not a percent**: `1.2` bids 20% more, `0.7`
   30% less, the range is 0.1 to 10.0, `0` opts the campaign out of the device
   and `null` removes the adjustment. Search and Shopping campaigns have no
-  CONNECTED_TV. The effect depends on the bidding strategy: Manual CPC and
-  Maximize clicks apply them to bids, Target CPA applies them to the CPA
-  target, and Maximize conversions, Maximize conversion value and Target ROAS
-  accept only `0` (opt out); say so when the campaign uses one of those three.
+  CONNECTED_TV. The effect depends on the bidding strategy: under Manual CPC
+  they apply in full, while the Smart Bidding strategies (Maximize
+  conversions, Target CPA, Target ROAS and Maximize conversion value) ignore
+  every value except `0` (opt out). For those four, say that a value such as
+  `1.2` has no effect, and offer only the opt-out.
   Google may refuse adjustments on Performance Max and Smart
   campaigns.
 - **Shopping product groups** (Standard Shopping, not Performance Max; Manual
@@ -179,10 +179,13 @@ schemas, and treat the summary below as a guide. They cover:
   splitting a unit group recreates it with a **new id and no history**, so say
   so. `remove_product_group` removes a group (its products move to "Other") or
   collapses a subdivision into one new group. The new group is included, and
-  can spend, unless `excluded` is true: when the collapsed products were
-  excluded (for example an excluded "Other"), pass `excluded: true` unless the
-  user approves including them, and name the inclusion state in the
-  confirmation. The result of a split names the
+  can spend, unless `excluded` is true. Before collapsing, read every group
+  below the subdivision and its included or excluded state. The new group has
+  one state for all of them, so list the groups whose state would change: with
+  `excluded: false`, every excluded group starts to spend, and with
+  `excluded: true`, every included group stops. Name the chosen state and the
+  groups that change in the confirmation, and pass `excluded: false` only when
+  the user approves including each excluded group. The result of a split names the
   call that undoes it.
 - **Performance Max assets:** `list_asset_group_assets` (read-only, needs
   `asset_group_id`) lists an asset group's headlines, descriptions, images,

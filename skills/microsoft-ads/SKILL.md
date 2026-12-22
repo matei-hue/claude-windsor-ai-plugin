@@ -121,10 +121,14 @@ schemas, and treat the summary below as guidance, not gospel. They cover:
   (`name`, optional `membership_duration_days` 1 to 390, or -1 for no
   expiration; Microsoft's default is 30). `upload_customer_list` adds, removes
   or replaces its emails (`operation` `add`, `remove` or `replace`, at most
-  1,000 emails per call; `replace` swaps the whole audience for the emails of
-  that one call, so never split a replace into batches: for more than 1,000
-  emails, remove and add instead; raw emails are trimmed, lowercased and sent only as
-  SHA-256 hashes). Microsoft matches emails only, takes up to 48 hours, and
+  1,000 emails per call). `replace` swaps the whole audience for the emails of
+  that one call, so never split a replace into batches. For a new list of
+  more than 1,000 emails there is no one-call replace, and `add` keeps the old
+  members. If the user has the complete old list, remove all of it in calls of
+  at most 1,000, then add the new list the same way; otherwise create a new
+  customer list audience, add the new emails in batches, attach it, and
+  detach the old one (`detach_audience`). Raw emails are trimmed, lowercased and sent only as
+  SHA-256 hashes. Microsoft matches emails only, takes up to 48 hours, and
   targets an audience only from 300 matched people. Uploading needs the
   Microsoft Customer Match terms accepted in Microsoft Advertising; Windsor.ai
   never accepts them for the advertiser. `attach_audience` targets an audience

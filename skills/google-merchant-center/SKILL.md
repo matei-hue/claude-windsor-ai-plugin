@@ -89,9 +89,12 @@ Merchant Center specifics to respect:
   it varied over a historical date range.
 - Product status is returned as **counts** per reporting context (for
   example SHOPPING_ADS or FREE_LISTINGS) and country: active, disapproved,
-  pending and expiring. The Issues fields say which products are affected
-  and why. If the user names the product and the attribute to fix,
-  and `update_product` can change it, offer to make the change (section 3).
+  pending and expiring. The Product Issues fields (`product_issue_code`,
+  `product_issue_severity`, `product_issue_detail` and the others) say which
+  products are affected and why, one row per issue of one product with the
+  fix; read them with `product_id` and `product_title` to name the affected
+  products. If the user names the
+  product and the attribute to fix, and `update_product` can change it, offer to make the change (section 3).
 - Issue severity is DISAPPROVED, DEMOTED or PENDING per product, and
   DISAPPROVED, DEMOTED or NOT_IMPACTED (a warning) in the account summary.
   The resolution fields say who resolves an issue: MERCHANT_ACTION or
