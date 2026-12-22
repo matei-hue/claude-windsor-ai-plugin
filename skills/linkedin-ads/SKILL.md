@@ -66,7 +66,9 @@ below as guidance:
   `set_campaign_targeting`, and `create_creative` are also listed today.
   `set_campaign_targeting` replaces the campaign's entire audience, requires
   `interfaceLocales`, and the result must reach at least 300 members; say so
-  in the confirmation. `create_creative` builds an ad from an existing post
+  in the confirmation. `set_campaign_schedule` takes an exclusive end date:
+  the campaign stops at the start of that day, so send the day after the last
+  day the user wants it to run. `create_creative` builds an ad from an existing post
   and creates it as a draft by default; `intended_status` ACTIVE starts
   spend at once, so keep the default unless the user asks. Build their
   params only from the schema `list_actions` returns, and confirm first.
@@ -78,7 +80,10 @@ below as guidance:
   `set_campaign_audiences` (needs `campaign_id`) sets the audiences a campaign
   includes and excludes (`include_audience_ids`, `exclude_audience_ids`; leave
   one out to keep it, pass `[]` to clear it) and keeps the rest of its
-  targeting; the result gives the ids that restore the previous audiences.
+  targeting; the result gives the ids that restore the previous audiences. LinkedIn
+  refuses a change to the included audiences of a campaign that has them in
+  several AND groups; use `set_campaign_targeting` for that campaign, which
+  replaces its whole audience.
   `delete_audience` permanently deletes a list-upload audience of the account,
   and LinkedIn refuses it while an active campaign uses the audience.
 

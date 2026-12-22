@@ -9,8 +9,8 @@ Campaign performance for the last 30 days (or the range the user gives) across e
 
 ## Instructions
 
-1. Call `get_connectors` and list the connected ad accounts. If the user named a platform or account, report on that one only. If there are more than five accounts or several clients, delegate to the portfolio-analyst agent.
-2. For each connector, call `get_fields` and pick the campaign name and id, spend, clicks, impressions, conversions and conversion value fields (for Meta Ads, the action fields for the result that matters, such as `actions_purchase`; for Amazon Ads, the `sponsored_products_campaign__` fields with one attribution window).
+1. Call `get_connectors` and list the connected ad accounts. If the user named a platform or account, report on that one only. With many accounts, keep this report: pass all accounts of a connector in one `get_data` call and split by account only if the result is truncated. Do not delegate to portfolio-analyst, whose health review uses its own period and drills into campaigns only for flagged accounts.
+2. For each connector, call `get_fields` and pick the fields from the field map in the paid-media-insights skill (account, currency, campaign, spend, clicks, impressions, and each platform's own conversion and value fields): for Meta Ads the action fields for the result that matters, such as `actions_purchase`; for Microsoft Ads `conversions_qualified` and `revenue`; for Amazon Ads the `sponsored_products_campaign__` fields with one attribution window.
 3. Call `get_data` once per connector with those fields and the date range.
 4. Show one markdown table per account, sorted by spend descending: campaign, spend, clicks, conversions, cost per conversion, ROAS. Compute cost per conversion and ROAS from the raw fields.
 5. End with a totals line per currency. Never add amounts across currencies, and note that conversions are platform-reported with different attribution windows.
