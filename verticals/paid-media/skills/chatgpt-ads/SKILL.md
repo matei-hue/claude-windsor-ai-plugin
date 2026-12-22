@@ -5,7 +5,7 @@ description: Analyze and manage ChatGPT Ads (OpenAI Ads) through Windsor.ai. Use
 
 # ChatGPT Ads via Windsor.ai
 
-Windsor.ai exposes live ChatGPT Ads data (read) and campaign, ad group and ad
+Windsor.ai exposes ChatGPT Ads data (read) and campaign, ad group and ad
 creation, status and budget actions (write) through MCP tools. The connector id is
 `openai_ads`. Pass `openai_ads` as the connector on every tool call; the
 Windsor.ai server serves several ad platforms, so it is never implied.

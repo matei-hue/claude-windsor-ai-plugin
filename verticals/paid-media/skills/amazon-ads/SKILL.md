@@ -5,7 +5,7 @@ description: Analyze and manage Amazon Ads (Sponsored Products, Sponsored Brands
 
 # Amazon Ads via Windsor.ai
 
-Windsor.ai exposes live Amazon Ads data (read) and Sponsored Products
+Windsor.ai exposes Amazon Ads data (read) and Sponsored Products
 campaign, keyword, bid and placement actions (write) through MCP tools. The connector id is
 `amazon_ads`. Pass `amazon_ads` as the connector on every tool call.
 
