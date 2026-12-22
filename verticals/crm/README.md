@@ -46,7 +46,7 @@ Claude loads these automatically when a request matches, or you can call them by
 
 ## Supported CRMs
 
-HubSpot · Salesforce · Pipedrive · GoHighLevel · Zoho CRM · ActiveCampaign
+GoHighLevel · HubSpot · Salesforce · Pipedrive · Zoho CRM · ActiveCampaign
 
 ## Examples
 
