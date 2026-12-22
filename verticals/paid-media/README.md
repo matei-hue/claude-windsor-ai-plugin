@@ -1,6 +1,6 @@
 # Windsor.ai for Paid Media
 
-Create, change and report on ad campaigns in Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, LinkedIn Ads, Microsoft Ads (Bing), Amazon Ads and ChatGPT Ads from Claude through [Windsor.ai](https://windsor.ai). The plugin connects only your ad accounts. Its skills, commands and agents cover paid media work: reporting, pacing, wasted spend, search terms and campaign changes.
+Create, change and report on ad campaigns in Meta Ads (Facebook and Instagram), Google Ads, TikTok Ads, Amazon Ads, LinkedIn Ads, Microsoft Ads (Bing) and ChatGPT Ads from Claude through [Windsor.ai](https://windsor.ai). The plugin connects only your ad accounts. Its skills, commands and agents cover paid media work: reporting, pacing, wasted spend, search terms and campaign changes.
 
 For analytics, CRM, e-commerce and the other 350+ Windsor.ai sources, use the main [Windsor.ai plugin](https://github.com/windsor-ai/claude-windsor-ai-plugin). The main plugin's server also reads and changes these seven ad platforms. Install one or the other: with both, Claude sees two copies of the same tools.
 
@@ -22,7 +22,7 @@ For analytics, CRM, e-commerce and the other 350+ Windsor.ai sources, use the ma
   - ChatGPT Ads: create campaigns, ad groups and chat card ads; set campaign spend limits
   - Every platform: pause or enable campaigns, and ad groups or ad sets where the platform supports it
 
-Changes to budgets, bids, targets, targeting and ad schedules, and changes that turn on spend, come back from Windsor.ai as a preview that you approve before anything runs. New campaigns, ad sets, ad groups and ads on Google Ads, Meta Ads, TikTok Ads, Microsoft Ads and ChatGPT Ads are created paused, and new LinkedIn Ads creatives as drafts. Four exceptions: a new Google Ads asset group serves as soon as its campaign is enabled, a new Google Ads ad asset (sitelink, callout and so on) has no paused state, new Amazon Ads keywords start enabled, and a ChatGPT Ads ad must be created active to serve, because it cannot be activated later. The current write actions per platform are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/mcp/write-actions/).
+Spend changes come back from Windsor.ai as a preview that you approve before anything runs: enabling a campaign, ad group, ad set, ad or creative, setting a budget, and changing a bid, target CPA, target ROAS or bidding strategy. Changes to locations, languages, audiences or ad schedules need no preview unless they set a bid adjustment; Claude still asks you to approve them. New campaigns, ad sets, ad groups and ads on Google Ads, Meta Ads, TikTok Ads, Microsoft Ads and ChatGPT Ads are created paused, and new LinkedIn Ads creatives as drafts. Four exceptions: a new Google Ads asset group serves as soon as its campaign is enabled, a new Google Ads ad asset (sitelink, callout and so on) has no paused state, new Amazon Ads keywords start enabled, and a ChatGPT Ads ad must be created active to serve, because it cannot be activated later. The current write actions per platform are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/mcp/write-actions/).
 
 ## Installation
 
