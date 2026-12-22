@@ -3,8 +3,8 @@
   "displayName": "Windsor.ai for Retail Ads",
   "version": "0.1.0",
   "repository": "https://github.com/windsor-ai/claude-windsor-retail-ads-plugin",
-  "description": "Report on and manage retail media ads in Amazon Ads (Sponsored Products, Sponsored Brands and Sponsored Display), Amazon DSP, Walmart Connect and Criteo from Claude through Windsor.ai, next to your Amazon Seller Central, Amazon Vendor Central and Walmart Marketplace sales. Get ACoS, ROAS and TACoS by campaign, ASIN, search term and placement, compare Amazon, Walmart and Criteo side by side, and find search terms that spend without sales. On Amazon Sponsored Products, pause or enable campaigns, set daily budgets, keyword and product target bids and placement bid adjustments, add keywords and negative keywords, and pause keywords and targets. Create Amazon DSP campaigns and switch them on or off, and update Amazon Seller Central listings and prices. Walmart Connect, Criteo, Amazon Vendor Central and Walmart Marketplace are read-only. Each change runs after you approve it.",
-  "marketplaceDescription": "Windsor.ai for Retail Ads: report on and manage Amazon Ads, Amazon DSP, Walmart Connect and Criteo next to Amazon and Walmart sales, from Claude.",
+  "description": "Report on and manage retail media ads in Amazon Ads (Sponsored Products, Sponsored Brands and Sponsored Display), Criteo, Amazon DSP and Walmart Connect from Claude through Windsor.ai, next to your Amazon Seller Central, Amazon Vendor Central and Walmart Marketplace sales. Get ACoS, ROAS and TACoS by campaign, ASIN, search term and placement, compare Amazon, Criteo and Walmart side by side, and find search terms that spend without sales. On Amazon Sponsored Products, pause or enable campaigns, set daily budgets, keyword and product target bids and placement bid adjustments, add keywords and negative keywords, and pause keywords and targets. Create Amazon DSP campaigns and switch them on or off, and update Amazon Seller Central listings and prices. Amazon Vendor Central, Criteo, Walmart Marketplace and Walmart Connect are read-only. Each change runs after you approve it.",
+  "marketplaceDescription": "Windsor.ai for Retail Ads: report on and manage Amazon Ads, Criteo, Amazon DSP and Walmart Connect next to Amazon and Walmart sales, from Claude.",
   "keywords": [
     "retail-media",
     "retail-ads",
@@ -33,7 +33,7 @@
   "mcp": {
     "server": "windsor-retail-ads",
     "url": "https://mcp.windsor.ai",
-    "description": "Windsor.ai for Retail Ads: Amazon Ads, Amazon DSP, Walmart Connect and Criteo data and changes, with Amazon Seller Central, Amazon Vendor Central and Walmart Marketplace sales"
+    "description": "Windsor.ai for Retail Ads: Amazon Ads, Criteo, Amazon DSP and Walmart Connect data and changes, with Amazon Seller Central, Amazon Vendor Central and Walmart Marketplace sales"
   },
   "skills": [
     "amazon-seller-central"

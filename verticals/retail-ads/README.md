@@ -65,7 +65,7 @@ Claude loads these automatically when a request matches, or you can call them by
 
 ## Supported Platforms
 
-Amazon Ads (Sponsored Products, Sponsored Brands, Sponsored Display; changes on Sponsored Products only) · Amazon DSP · Walmart Connect · Criteo · Amazon Seller Central · Amazon Vendor Central · Walmart Marketplace
+Amazon Ads (Sponsored Products, Sponsored Brands, Sponsored Display; changes on Sponsored Products only) · Amazon Seller Central · Amazon Vendor Central · Criteo · Amazon DSP · Walmart Connect · Walmart Marketplace
 
 ## Examples
 

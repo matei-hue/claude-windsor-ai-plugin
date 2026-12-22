@@ -80,7 +80,7 @@ Claude loads these automatically when a request matches, or you can call them by
 
 ## Supported Platforms
 
-Google Merchant Center · Google Ads · Meta Ads (Facebook and Instagram) · Microsoft Ads (Bing Ads) · Google Analytics 4 (read-only) · Google Search Console (read-only) · Shopify · WooCommerce
+Meta Ads (Facebook and Instagram) · Google Ads · Google Analytics 4 (read-only) · Google Search Console (read-only) · Google Merchant Center · Shopify · Microsoft Ads (Bing Ads) · WooCommerce
 
 ## Examples
 
