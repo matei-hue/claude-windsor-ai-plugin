@@ -65,7 +65,7 @@ below as guidance:
 - Newer actions such as `create_campaign_group`, `create_campaign`,
   `rename_campaign`, `set_campaign_schedule`, `set_campaign_targeting`, and
   `create_creative` are also listed today. `create_campaign_group` and
-  `create_campaign` create drafts by default; ACTIVE starts spend and comes
+  `create_campaign` create drafts by default; ACTIVE starts spend and can come
   back as a preview to approve.
   `set_campaign_targeting` replaces the campaign's entire audience, requires
   `interfaceLocales`, and the result must reach at least 300 members; say so
@@ -114,12 +114,15 @@ Write workflow — every time:
    "Pause campaign 'Q3 Leads' (id 123…)?" or "Set daily budget for campaign X to
    €100.00?".
 4. Only after an explicit yes, call `execute_action`.
-5. Creating a campaign group or campaign with ACTIVE status, and budget
-   changes, can come back as a preview with a `confirmation_token` instead of
-   running. Nothing has changed yet. Show the preview, and only after the user approves it call
+5. Any action can come back as a preview with a `confirmation_token` instead
+   of running. The `affects_spend` flag in `list_actions` shows which ones
+   can: budget changes, enabling items, creating campaign groups and
+   campaigns, and others such as `enable_creative` and `create_creative`.
+   When a result carries a `confirmation_token`, nothing has changed yet.
+   Show the preview and wait for an explicit yes to it. Then call
    `execute_action` again with the same connector, action, account and params
-   plus the token. The token is valid for 10 minutes and one call. Report a
-   change as done only after the call that ran it.
+   plus the token. The token is valid for 10 minutes and one call. Report the
+   change as done only from the result of that second call.
 
 If the user says "pause the worst campaign", first do the read + ranking, then
 name the specific campaign and confirm before pausing.
