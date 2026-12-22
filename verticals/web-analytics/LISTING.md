@@ -110,15 +110,15 @@ SEO, local search and website traffic reports from Google Search Console, Google
 
 **Description**
 
-Ask Claude about your organic search, local search and website traffic in one chat. One question can show Google Search Console clicks next to GA4 sessions for each landing page. Use it for SEO reporting, local SEO, content audits and traffic drop checks.
+Ask Claude about your organic search, local search and website traffic. One question can show Google Search Console clicks next to GA4 sessions for each landing page. Use it for SEO reporting, local SEO, content audits and traffic drop checks.
 
 Data you can query:
-- Google Search Console: clicks, impressions, CTR and average position by query, page, country, device and date, for web, image, video and news search, plus branded and non-branded queries, sitemap status and URL inspection
+- Google Search Console: clicks, impressions, CTR and average position by query, page, country, device and date, for web, image, video and news search, Discover by page, branded and non-branded queries, sitemap status and URL inspection
 - Google Analytics 4 (GA4): sessions, users, engagement rate, conversions and revenue by channel, source, landing page, country and device
 - Google Business Profile: Search and Maps impressions, search keywords, calls, website clicks, direction requests and reviews by location
-- Bing Webmaster Tools: clicks, impressions and CTR by query
+- Bing Webmaster Tools: clicks, impressions and CTR; weekly top 100 queries and pages with position
 - PageSpeed Insights: mobile and desktop scores and Core Web Vitals (LCP, INP, CLS)
-- Microsoft Clarity: scroll depth, rage clicks, dead clicks and quick backs by page and device
+- Microsoft Clarity: scroll depth, rage, dead and quick back clicks by page and device
 - Matomo, Plausible, Piwik PRO and Yandex Metrica: visits and page views
 - Amplitude and Mixpanel: events, users and funnels; Adobe Analytics: report suite metrics
 - Semrush, Ahrefs, SE Ranking and Serpstat, each with your own API access: keyword rankings, backlinks and domain metrics
@@ -159,18 +159,18 @@ Resync the tool list from the server.
 |---|---|---|---|
 | Name | 100 | 34 | 34 |
 | One-liner | 200 | 168 | 197 |
-| Description | 2,000 | 1,322 | 1,960 |
+| Description | 2,000 | 1,322 | 1,992 |
 
 ## Facts checked on 11 November 2026
 
 | Claim | Source | Result |
 |---|---|---|
-| Search Console: query, country, device, date, position, search type (news, image, video, web), branded or non-branded, sitemaps | https://connectors.windsor.ai/searchconsole/fields | OK. No Discover, so it is not claimed |
+| Search Console: query, country, device, date, position, search type (news, image, video, web), branded or non-branded, sitemaps | https://connectors.windsor.ai/searchconsole/fields | OK. Discover is a `search_type` with clicks and impressions by page and date; Google returns no query or device data for it |
 | Search Console URL inspection and sitemap list (checked 22 December 2026) | `list_actions` for `searchconsole`: `inspect_url` and `list_sitemaps`, both read-only | OK |
 | GA4: sessions, engagement rate, landing page, source, source / medium, default channel group | `get_fields` for `googleanalytics4` | OK. Users, conversions, revenue, country and device are taken from the live listing text |
 | Google Business Profile reads: Search and Maps impressions, search keywords, call clicks, website clicks, direction requests, reviews, posts | https://connectors.windsor.ai/google_my_business/fields | OK. The search keyword value is a monthly figure |
 | Google Business Profile changes: posts, review replies, photos, description, website, phones, categories, services, service area, attributes, address, regular and special hours, open status | `list_actions` for `google_my_business` on 22 December 2026: 17 actions, 16 writes plus the read-only `list_attributes` | OK. Address and service area changes can trigger Google re-verification and require explicit approval |
-| Bing Webmaster Tools: query, clicks, impressions, CTR, date, site | `get_fields` for `bing_webmaster` | OK. One table. No page dimension and no Copilot or AI Performance data, so neither is claimed |
+| Bing Webmaster Tools: query, page, position, clicks, impressions, CTR, date, site (checked 22 December 2026) | https://connectors.windsor.ai/bing_webmaster/fields | OK. Daily site totals; `query`, `page` and `position` are weekly, for the top 100 of each week, about a week after it ends. No Copilot or AI Performance data, so none is claimed |
 | PageSpeed Insights: mobile and desktop scores, LCP, INP, CLS | https://connectors.windsor.ai/google_pagespeed/fields | OK |
 | Microsoft Clarity: scroll depth, rage, dead and quick back clicks, URL, device | https://connectors.windsor.ai/microsoft_clarity/fields | OK. No period is claimed |
 | Semrush, Ahrefs, SE Ranking, Serpstat: keyword, ranking and backlink tables | public field lists | OK at table level |
