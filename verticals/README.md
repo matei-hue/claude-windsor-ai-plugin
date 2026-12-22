@@ -50,3 +50,5 @@ not ship.
 | `crm` | `https://mcp.windsor.ai/crm/` | https://github.com/windsor-ai/claude-windsor-crm-plugin |
 | `ecommerce` | `https://mcp.windsor.ai/ecommerce/` | https://github.com/windsor-ai/claude-windsor-ecommerce-plugin |
 | `finance` | `https://mcp.windsor.ai/finance/` | https://github.com/windsor-ai/claude-windsor-finance-plugin |
+| `search-ads` | `https://mcp.windsor.ai/search_ads/` | https://github.com/windsor-ai/claude-windsor-search-ads-plugin |
+| `video` | `https://mcp.windsor.ai/video/` | https://github.com/windsor-ai/claude-windsor-video-plugin |

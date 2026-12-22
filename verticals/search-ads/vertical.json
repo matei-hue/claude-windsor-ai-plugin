@@ -1,0 +1,70 @@
+{
+  "name": "windsor-search-ads",
+  "displayName": "Windsor.ai for Search Ads",
+  "version": "0.1.0",
+  "repository": "https://github.com/windsor-ai/claude-windsor-search-ads-plugin",
+  "description": "Report on and manage search ads in Google Ads, Microsoft Ads (Bing Ads) and Yahoo! JAPAN Ads from Claude through Windsor.ai, with tools built for search ads: per-platform reports, a search terms report and a wasted spend report. Find search terms and ad groups that spend without converting, check Quality Score, impression share and budget pacing, and compare campaigns. In Google Ads and Microsoft Ads, add and remove keywords and negative keywords, set budgets, bids and bidding strategies, pause or enable campaigns, ad groups and ads, and create Search and Performance Max campaigns, ad groups and responsive search ads, after you approve each change.",
+  "marketplaceDescription": "Windsor.ai for Search Ads: report on and manage Google Ads, Microsoft Ads (Bing Ads) and Yahoo! JAPAN Ads from Claude.",
+  "keywords": [
+    "search-ads",
+    "ppc",
+    "sem",
+    "google-ads",
+    "microsoft-ads",
+    "bing-ads",
+    "yahoo-japan-ads",
+    "search-terms",
+    "negative-keywords",
+    "keywords",
+    "quality-score",
+    "impression-share",
+    "wasted-spend",
+    "performance-max",
+    "budget-pacing",
+    "cpa",
+    "roas",
+    "agency",
+    "mcp"
+  ],
+  "mcp": {
+    "server": "windsor-search-ads",
+    "url": "https://mcp.windsor.ai/search_ads/",
+    "description": "Windsor.ai for Search Ads: Google Ads, Microsoft Ads (Bing Ads) and Yahoo! JAPAN Ads reports and changes"
+  },
+  "skills": [
+    "google-ads",
+    "microsoft-ads"
+  ],
+  "commands": [
+    "pacing"
+  ],
+  "agents": [],
+  "replacements": {
+    "Pass `google_ads` as the connector on every tool call; the Windsor.ai server": "Pass `google_ads` as the connector to `get_fields`, `get_options` and\n`list_actions`; the `google_ads_*` tools already target it, and the Windsor.ai server",
+    "Pass `bing` as the connector on every tool call; the Windsor.ai server": "Pass `bing` as the connector to `get_fields`, `get_options` and\n`list_actions`; the `microsoft_ads_*` tools already target it, and the Windsor.ai server",
+    "(add positive keywords to an ad group; they are\n  created paused by default)": "(add positive keywords to an ad group; check the\n  status the action schema sets and say it in the confirmation)",
+    "from `upload_image_asset`\n  or as uploaded JPEG or PNG files, each at most 150 KB": "from `google_ads_upload_image_asset`\n  (on this server only as asset ids, not as files), each at most 150 KB",
+    "as asset ids or uploaded\n  JPEG or PNG files; logos are optional.": "as asset ids from\n  `google_ads_upload_image_asset`; logos are optional.",
+    "- **Image assets:** `upload_image_asset` uploads one or more JPEG or PNG\n  files": "- **Image assets:** `google_ads_upload_image_asset` opens an upload widget for one or more JPEG or PNG\n  files",
+    "It has `requires_files`, so it runs\n  through `upload_files`.": "On this server the widget returns an upload link.",
+    "Call `get_data` with:": "Call the report tool of this platform (`google_ads_report` for Google Ads,\n   `microsoft_ads_report` for Microsoft Ads) with:",
+    "`list_actions` /\n`execute_action`": "`list_actions` and this platform's\n`*_create`, `*_update` and `*_delete` tools (`google_ads_*` or `microsoft_ads_*`)",
+    "via a `get_data` read on": "via a `google_ads_report` read on",
+    "(via `get_data`)": "(via `microsoft_ads_report`)",
+    "the `get_data` field": "the report field",
+    "`get_data`": "the report tool of this platform (`google_ads_report` or `microsoft_ads_report`)",
+    "call `execute_action` again with that token": "call the same tool again with the same arguments and that token",
+    "`execute_action` reports": "the update tool reports",
+    "`execute_action`": "this platform's create, update or delete tool",
+    "Google Ads, Microsoft Ads, Meta Ads, TikTok Ads, LinkedIn Ads and Amazon Ads": "Google Ads, Microsoft Ads and Yahoo! JAPAN Ads",
+    "from a connected Google Sheet they name, ": "",
+    "3. For more than five accounts or several clients, delegate to the portfolio-analyst agent with the period set to month to date.\n": "3. For more than five accounts or several clients, delegate to the search-ads-analyst agent with the period set to month to date.\n",
+    "/windsor-manage": "/search-ads-manage",
+    "`windsor-manage`": "`search-ads-manage`",
+    "/windsor-connect": "/search-ads-get-started",
+    "/windsor-insights": "/search-ads-insights",
+    "/windsor-optimize": "/wasted-spend",
+    "serves all connectors, so it is never implied.": "serves three search ads platforms, so it is never implied.",
+    "`upload_image_asset`": "`google_ads_upload_image_asset`"
+  }
+}
