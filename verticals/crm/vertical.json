@@ -42,6 +42,8 @@
   "agents": [],
   "replacements": {
     "/windsor-connect": "/crm-get-started",
-    "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector."
+    "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector.",
+    "serves all connectors, so it is never implied.": "serves several CRMs, so it is never implied.",
+    "Other sources in the same category work the same way; find their ids with get_connectors.": "This plugin's server serves only these sources; for others, point the user to the main Windsor.ai plugin or connector."
   }
 }

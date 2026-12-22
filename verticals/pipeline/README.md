@@ -56,7 +56,7 @@ Claude loads these automatically when a request matches, or you can call them by
 
 ## Supported Platforms
 
-HubSpot · Salesforce · Pipedrive · GoHighLevel · Zoho CRM · ActiveCampaign · Meta Ads · Google Ads · TikTok Ads · LinkedIn Ads · Microsoft Ads (Bing) · Google Analytics 4
+Meta Ads · Google Ads · TikTok Ads · LinkedIn Ads · Microsoft Ads (Bing) · Google Analytics 4 · GoHighLevel · HubSpot · Salesforce · Pipedrive · Zoho CRM · ActiveCampaign
 
 ## Examples
 
