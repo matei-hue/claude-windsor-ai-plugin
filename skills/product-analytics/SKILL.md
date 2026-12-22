@@ -11,7 +11,7 @@ These connectors are read-only: Microsoft Clarity (`microsoft_clarity`), Matomo 
 - Call `get_connectors` for the connected sites or projects, then `get_fields`. Each tool names its metrics differently (visits, sessions, pageviews, events, unique users); never guess a field id or map one tool's metric onto another's without saying so.
 - Amplitude and Mixpanel are event-based: read event name with event count and unique users. For top events, rank by count and show the change against the previous period.
 - Microsoft Clarity reports behaviour signals such as rage clicks, dead clicks, quick backs and scroll depth by page; report them per page with the session count.
-- Plausible and Matomo report visits and visitors by source and page; they are not GA4 sessions, so never add them to GA4 numbers.
+- Matomo reports visits and visitors by source and page. Plausible returns only totals (`stats__visits`, `stats__visitors`, `stats__pageviews`, bounce rate, visit duration) and breakdowns by country, region and city, with no page or traffic-source breakdown: say so when asked. Neither counts GA4 sessions, so never add them to GA4 numbers.
 - Adobe Analytics report suites can hold many metrics and dimensions; keep the read to the few the question needs.
 
 ## Answer
