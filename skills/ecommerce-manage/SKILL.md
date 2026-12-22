@@ -22,7 +22,7 @@ Make confirmed changes on connected stores and feeds through Windsor.ai. Write a
 ## Rules that prevent wrong writes
 - Prices and stock are absolute values. To raise a price by 10 percent, read the current price, compute the new amount and set that.
 - Say when a change reaches customers: a fulfilled Shopify order can send a shipping email, a WooCommerce status change or customer note can email the customer, and a Klaviyo flow set to live starts sending.
-- Deleting a Google Merchant Center product removes it from Shopping ads and free listings; name the product and its id in the confirmation.
+- Deleting a Google Merchant Center product from a primary API data source removes the whole product from Shopping ads and free listings; from a supplemental source it removes only that source's values. Name the product, its id and the data source in the confirmation.
 - If `execute_action` reports that write actions are not enabled for the account, send the user to https://onboard.windsor.ai/app/settings/account to turn them on, then retry after they confirm.
 - If it reports a missing permission, hand off to /windsor-connect to reconnect the account.
 
