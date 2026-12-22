@@ -43,6 +43,7 @@
   "commands": [],
   "agents": [],
   "replacements": {
+    "serves all connectors, so it is never implied.": "serves several sources, so it is never implied.",
     "/windsor-connect": "/web-analytics-get-started",
     "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector.",
     "New posts follow the social-media-publish skill and review replies follow the social-media-engage skill.": "New posts and review replies are write actions like the others here: show the exact post or reply text and the location, and run it only after the user confirms."

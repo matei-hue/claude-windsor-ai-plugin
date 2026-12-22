@@ -13,8 +13,8 @@ the listing is not found for those searches.
 ## Order of work
 
 1. **Edit 1, now.** Paste the fields under "Edit 1". They describe the endpoint as it is today, so nothing else has to change first.
-2. **Endpoint.** Make `/web_analytics` expose exactly the 14 connectors under "Endpoint change".
-3. **Edit 2, when step 2 is live.** Paste the fields under "Edit 2" and resync the tool list.
+2. **Endpoint.** Done: `/web_analytics` exposes the 17 connectors under "Endpoint change" (live since 23 November 2026).
+3. **Edit 2.** Paste the fields under "Edit 2" and resync the tool list.
 4. **Verification.** When Edit 2 is approved, ask Anthropic to verify this listing, as was done for the Social Media and Paid Media listings.
 
 ## Edit 1 (apply now)
@@ -72,7 +72,7 @@ No change.
 
 ## Endpoint change
 
-`/web_analytics` exposes exactly these 14 connectors:
+`/web_analytics` exposes exactly these 17 connectors:
 
 ```
 googleanalytics4
@@ -89,12 +89,16 @@ semrush
 ahrefs
 seranking
 serpstat
+adobe2
+amplitude
+mixpanel
 ```
 
-The tool list stays as it is (18 tools). `execute_action` and `list_actions` are
-needed for the 13 Google Business Profile write actions.
+Resync the tool list from the server when Edit 2 goes in. `execute_action` and
+`list_actions` run the 16 Google Business Profile write actions and the read-only
+Search Console URL inspection and sitemap list.
 
-## Edit 2 (apply when the endpoint change is live)
+## Edit 2 (apply now: the endpoint change is live)
 
 **Name**
 
@@ -106,21 +110,22 @@ SEO, local search and website traffic reports from Google Search Console, Google
 
 **Description**
 
-Ask Claude about your organic search, local search and website traffic in one chat. One question can show Google Search Console clicks next to GA4 sessions for each landing page, or list the queries that bring clicks from Bing with their Google position. Use it for SEO reporting, local SEO, content audits and traffic drop checks.
+Ask Claude about your organic search, local search and website traffic in one chat. One question can show Google Search Console clicks next to GA4 sessions for each landing page. Use it for SEO reporting, local SEO, content audits and traffic drop checks.
 
 Data you can query:
-- Google Search Console: clicks, impressions, CTR and average position by query, page, country, device and date, for web, image, video and news search, plus branded and non-branded queries and sitemap status
+- Google Search Console: clicks, impressions, CTR and average position by query, page, country, device and date, for web, image, video and news search, plus branded and non-branded queries, sitemap status and URL inspection
 - Google Analytics 4 (GA4): sessions, users, engagement rate, conversions and revenue by channel, source, landing page, country and device
 - Google Business Profile: Search and Maps impressions, search keywords, calls, website clicks, direction requests and reviews by location
-- Bing Webmaster Tools: clicks, impressions and CTR by query and date
+- Bing Webmaster Tools: clicks, impressions and CTR by query
 - PageSpeed Insights: mobile and desktop scores and Core Web Vitals (LCP, INP, CLS)
 - Microsoft Clarity: scroll depth, rage clicks, dead clicks and quick backs by page and device
 - Matomo, Plausible, Piwik PRO and Yandex Metrica: visits and page views
+- Amplitude and Mixpanel: events, users and funnels; Adobe Analytics: report suite metrics
 - Semrush, Ahrefs, SE Ranking and Serpstat, each with your own API access: keyword rankings, backlinks and domain metrics
 
-AI assistant traffic: GA4 reports sessions by source, so you can ask for the visits that ChatGPT, Copilot, Perplexity and Gemini referred, by landing page.
+AI assistant traffic: ask for the GA4 sessions that ChatGPT, Copilot, Perplexity and Gemini referred, by landing page.
 
-Changes: on Google Business Profile, Claude can publish posts, reply to reviews and update hours, categories and listing details. Claude asks you to confirm each change first. Every other source here is read-only.
+Changes: on Google Business Profile, Claude can publish posts, reply to reviews and update hours, categories and listing details, after you confirm each change. Every other source is read-only.
 
 To add a source, ask Claude for the sign-in link. Free forever plan for 1 data source with the last 30 days of data, no credit card. More sources and longer history need a paid plan, from $19/month (billed annually) for 3 sources. Windsor.ai is an independent product and is not affiliated with or endorsed by the platforms it connects to.
 
@@ -154,20 +159,23 @@ Resync the tool list from the server.
 |---|---|---|---|
 | Name | 100 | 34 | 34 |
 | One-liner | 200 | 168 | 197 |
-| Description | 2,000 | 1,322 | 1,995 |
+| Description | 2,000 | 1,322 | 1,960 |
 
 ## Facts checked on 11 November 2026
 
 | Claim | Source | Result |
 |---|---|---|
-| Search Console: query, country, device, date, position, search type (news, image, video, web), branded or non-branded, sitemaps | https://connectors.windsor.ai/searchconsole/fields | OK. No Discover and no URL inspection, so neither is claimed |
+| Search Console: query, country, device, date, position, search type (news, image, video, web), branded or non-branded, sitemaps | https://connectors.windsor.ai/searchconsole/fields | OK. No Discover, so it is not claimed |
+| Search Console URL inspection and sitemap list (checked 22 December 2026) | `list_actions` for `searchconsole`: `inspect_url` and `list_sitemaps`, both read-only | OK |
 | GA4: sessions, engagement rate, landing page, source, source / medium, default channel group | `get_fields` for `googleanalytics4` | OK. Users, conversions, revenue, country and device are taken from the live listing text |
 | Google Business Profile reads: Search and Maps impressions, search keywords, call clicks, website clicks, direction requests, reviews, posts | https://connectors.windsor.ai/google_my_business/fields | OK. The search keyword value is a monthly figure |
-| Google Business Profile changes: posts, review replies, photos, description, website, phones, categories, services, service area, attributes, address, regular and special hours, open status | `list_actions` for `google_my_business` (13 actions) | OK. Address and service area changes can trigger Google re-verification and require explicit approval |
+| Google Business Profile changes: posts, review replies, photos, description, website, phones, categories, services, service area, attributes, address, regular and special hours, open status | `list_actions` for `google_my_business` on 22 December 2026: 17 actions, 16 writes plus the read-only `list_attributes` | OK. Address and service area changes can trigger Google re-verification and require explicit approval |
 | Bing Webmaster Tools: query, clicks, impressions, CTR, date, site | `get_fields` for `bing_webmaster` | OK. One table. No page dimension and no Copilot or AI Performance data, so neither is claimed |
 | PageSpeed Insights: mobile and desktop scores, LCP, INP, CLS | https://connectors.windsor.ai/google_pagespeed/fields | OK |
 | Microsoft Clarity: scroll depth, rage, dead and quick back clicks, URL, device | https://connectors.windsor.ai/microsoft_clarity/fields | OK. No period is claimed |
 | Semrush, Ahrefs, SE Ranking, Serpstat: keyword, ranking and backlink tables | public field lists | OK at table level |
-| Read-only sources: `searchconsole`, `googleanalytics4`, `bing_webmaster`, `google_pagespeed`, `microsoft_clarity`, `semrush`, `ahrefs`, `seranking`, `serpstat`, `matomo`, `plausible`, `piwik_pro`, `yandex_metrica` | `list_actions` returned an empty list for each | OK |
+| Read-only sources: `googleanalytics4`, `bing_webmaster`, `google_pagespeed`, `microsoft_clarity`, `semrush`, `ahrefs`, `seranking`, `serpstat`, `matomo`, `plausible`, `piwik_pro`, `yandex_metrica`, `adobe2`, `amplitude`, `mixpanel` | `list_actions` returned an empty list for each | OK. Search Console has only the two read-only actions above |
+| Endpoint sources: the 17 connectors under "Endpoint change" | `USE_CASES["web_analytics"]` in the server's `constants.py` (master, 22 December 2026) | OK |
+| Amplitude and Mixpanel events, users and funnels; Adobe Analytics report suites | https://connectors.windsor.ai/amplitude/fields, /mixpanel/fields, /adobe2/fields | OK. Adobe metrics depend on the report suite, so none are named |
 | Free plan: 1 source, last 30 days of data. Basic: $19/month billed annually, 3 sources | https://windsor.ai/pricing/ | OK |
 | Links | read from the live listing page | Documentation, support and privacy links are the ones the listing has today |
