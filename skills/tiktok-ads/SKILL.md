@@ -70,8 +70,9 @@ TikTok Ads exposes its write actions via `list_actions` /
 schemas — treat the summary below as guidance, not gospel. They cover:
 
 - **Status:** `pause_campaign` / `enable_campaign`, `pause_ad_group` /
-  `enable_ad_group`, `pause_ad` / `enable_ad` — each reversible via its
-  counterpart.
+  `enable_ad_group`, `pause_ad` / `enable_ad`. Each is reversible via its
+  counterpart, except for Upgraded Smart+ ads: they cannot be paused or
+  enabled through the API, so send the user to TikTok Ads Manager for those.
 - **Budget:** `set_campaign_budget` (needs `campaign_id` and `amount`) and
   `set_ad_group_budget` (needs `ad_group_id` and `amount`). There is no
   ad-level budget action.
