@@ -27,7 +27,7 @@ Call `list_actions` for `pinterest` and build params from the returned schema. T
 
 Amounts are in the ad account currency's major unit (100 means one hundred). Budgets are absolute: read the current value, compute the new amount and confirm it before calling `execute_action`. There are no create actions.
 
-Budget changes (cuts included) and enabling a campaign, ad group or ad can come back as a preview with a `confirmation_token` instead of running. Nothing has changed yet. Show the preview, and only after the user approves it call `execute_action` again with the same connector, action, account and params plus the token. The token is valid for 10 minutes and one call. Report a change as done only after the call that ran it, and report the result of that second call.
+Any action can come back as a preview with a `confirmation_token` instead of running; `affects_spend` in `list_actions` marks the ones that can, such as budget changes (cuts included) and enabling a campaign, ad group or ad. Whenever a result carries a token, nothing has changed yet. Show the preview, and only after the user approves it call `execute_action` again with the same connector, action, account and params plus the token. The token is valid for 10 minutes and one call. Report a change as done only after the call that ran it, and report the result of that second call.
 
 ## Hand-offs
 - Cross-platform reports -> /windsor-insights
