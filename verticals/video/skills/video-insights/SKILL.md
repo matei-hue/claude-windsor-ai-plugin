@@ -9,22 +9,23 @@ Read YouTube data through the Windsor.ai video server and turn it into a clear r
 
 ## The tools on this server
 - `get_channel_performance` (source `youtube`): one row per channel and day with views, minutes watched, average view duration in seconds, likes, comments, shares, subscribers gained and lost.
-- `get_top_videos`: the channel's videos ranked by `metric` = `views`, `watch_time` or `engagement` (likes + comments + shares), with `limit`.
-- `get_video_audience`: one `breakdown` per call: `age_gender` (viewer percentages), `country`, `device` or `subscribed_status` (views and minutes watched).
-- `get_video_traffic_sources`: views by traffic source (search, suggested videos, external and so on) for the channel, or for one video with `video_id`; without `video_id`, also the top details per source, such as YouTube search terms (at most 25 per source).
-- `get_video_retention`: the audience retention curve of one video (`video_id`) of the user's own channel.
-- `compare_youtube_channels`: public channels the user follows (`youtube_public` account ids, @handles or UC... channel ids): subscribers, videos, views and the videos they published in the range.
+- `get_top_videos` (source `youtube`): the channel's videos ranked by `metric` = `views`, `watch_time` or `engagement` (likes + comments + shares) earned in the range, with `limit` (1 to 50, default 10). It ranks; it does not filter by publication date, and without `account_id` it ranks the videos of all channels together.
+- `get_video_audience` (source `youtube`): one `breakdown` per call: `age_gender` (viewer percentages), `country`, `device` or `subscribed_status` (views and minutes watched).
+- `get_video_traffic_sources` (source `youtube`): views by traffic source (search, suggested videos, external and so on) for the channel, or for one video with `video_id`; without `video_id`, also the top details per source, such as YouTube search terms (at most 25 per source).
+- `get_video_retention` (no `source` argument): the audience retention curve of one video (`video_id`) of the user's own channel. An empty result means YouTube has no retention report for it (too few views yet, or not the user's video); say that, never report it as zero.
+- `compare_youtube_channels` (no `source` argument): `channels`, a required list of 1 to 10 followed channels (`youtube_public` account ids, @handles or UC... channel ids), and `videos_per_channel` (1 to 50, default 10): subscribers, videos, views and each channel's newest videos published in the range. Channels that are not followed or cannot be read are named in the summary; report them as missing, not as part of a complete answer.
 - `list_connected_accounts` and `get_connect_url`: what is connected, and the link to connect more (see /video-get-started).
 
 ## Resolve scope and time
-- Call `list_connected_accounts` first. Pass `account_id` from it to read one channel; omit it to read every connected channel of the source.
+- Call `list_connected_accounts` first. For the `youtube` tools, pass `account_id` from it to read one channel; omit it to read every connected channel. `compare_youtube_channels` takes `channels` instead.
+- `get_channel_performance` returns at most 1,000 rows. If its summary says only the first 1,000 rows are shown, read consecutive shorter ranges (or one channel per call) that together cover the whole range before adding up totals.
 - Use the date range the user gave. If none, the tools default to the last 30 days; say so. The range does not include today.
 
 ## Accuracy guardrails
 - Views, watch time and engagement are earned inside the date range, not lifetime totals. Say so when a video is older than the range.
 - Average view duration and viewer percentage must not be summed across rows. Compute totals from views and minutes watched.
 - Subscriber change = gained minus lost over the range; it is not the channel's subscriber total.
-- Public channel counts from `compare_youtube_channels` are current totals, not history, and come from public data, so they cannot be compared with the user's own watch time.
+- Public channel counts from `compare_youtube_channels` (subscribers, total videos and total views) are current totals, not history and not values for the range; only its list of videos is limited to the range. They come from public data, so they cannot be compared with the user's own watch time.
 - YouTube Analytics data for the last two or three days can still change. Mention it when the answer depends on them.
 - If "best" or "top" lacks a metric, ask whether views, watch time or engagement should define it.
 

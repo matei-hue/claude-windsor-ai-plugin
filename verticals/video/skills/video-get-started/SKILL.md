@@ -15,7 +15,7 @@ Get the user from a fresh install to a first real answer in as few steps as poss
 `list_connected_accounts` returns the accounts of five sources: the user's own YouTube channels (`youtube`), public YouTube channels they follow (`youtube_public`), and TikTok (`tiktok_organic`), Instagram (`instagram`) and Facebook Pages (`facebook_organic`). Name what is connected. The reports on this server read YouTube only; TikTok, Instagram and Facebook accounts can be listed and connected here, and their reports are in the Windsor.ai for Social Media plugin.
 
 ## 3. Connect a channel
-- Call `get_connect_url` with the source (`youtube` for the user's own channel, `youtube_public` to follow a public channel such as a competitor) and give the user the link it returns.
+- Call `get_connect_url` with the source (`youtube` for the user's own channel, `youtube_public` to follow a public channel such as a competitor) and give the user the link it returns together with any `notes` it returns, such as which Windsor.ai or Google (Brand) account to sign in with.
 - Never ask the user to paste API keys, tokens, or passwords into the chat.
 - After they confirm, call `list_connected_accounts` again and name the channel that appeared.
 
