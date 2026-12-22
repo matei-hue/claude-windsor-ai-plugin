@@ -65,7 +65,7 @@ Claude loads these automatically when a request matches, or you can call them by
 | `/paid-media-insights` | Reports, rankings, comparisons and trends across ad platforms |
 | `/paid-media-optimize` | Find and fix wasted ad spend, with approval |
 | `/paid-media-manage` | Confirmed changes on any connected ad account |
-| `/google-ads`, `/facebook-ads`, `/tiktok-ads`, `/linkedin-ads`, `/microsoft-ads`, `/amazon-ads`, `/chatgpt-ads` | Platform-specific fields, write actions and units |
+| `/facebook-ads`, `/google-ads`, `/tiktok-ads`, `/amazon-ads`, `/linkedin-ads`, `/microsoft-ads`, `/chatgpt-ads` | Platform-specific fields, write actions and units |
 
 ## Agents
 
@@ -74,7 +74,7 @@ Claude loads these automatically when a request matches, or you can call them by
 
 ## Supported Platforms
 
-Google Ads · Meta Ads (Facebook and Instagram) · TikTok Ads · LinkedIn Ads · Microsoft Ads (Bing) · Amazon Ads (Sponsored Products, Sponsored Brands, Sponsored Display; changes on Sponsored Products only) · ChatGPT Ads
+Meta Ads (Facebook and Instagram) · Google Ads · TikTok Ads · Amazon Ads (Sponsored Products, Sponsored Brands, Sponsored Display; changes on Sponsored Products only) · LinkedIn Ads · Microsoft Ads (Bing) · ChatGPT Ads
 
 ## Examples
 
