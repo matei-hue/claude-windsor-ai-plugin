@@ -3,7 +3,7 @@ name: shopping-analyst
 description: Shopping feeds analyst for Windsor.ai. Use for multi-step work across Google Merchant Center, Google Ads, Meta Ads, Microsoft Ads (Bing Ads), Google Analytics 4, Google Search Console, Shopify and WooCommerce, such as auditing feed health and disapprovals, finding which products drive or waste Shopping and Performance Max spend, comparing free listings with paid clicks, or preparing a weekly product review with recommended fixes. Read-only; it proposes changes but never makes them.
 model: sonnet
 maxTurns: 40
-disallowedTools: mcp__plugin_windsor-shopping_windsor-shopping__execute_action, mcp__plugin_windsor-shopping_windsor-shopping__upload_files, mcp__plugin_windsor-shopping_windsor-shopping__create_custom_field, mcp__plugin_windsor-shopping_windsor-shopping__create_destination_task, mcp__plugin_windsor-shopping_windsor-shopping__contact_windsor, mcp__plugin_windsor-shopping_windsor-shopping__choose_accounts, mcp__plugin_windsor-shopping_windsor-shopping__deselect_accounts
+disallowedTools: mcp__plugin_windsor-shopping_windsor-shopping__execute_action, mcp__plugin_windsor-shopping_windsor-shopping__upload_files, mcp__plugin_windsor-shopping_windsor-shopping__create_custom_field, mcp__plugin_windsor-shopping_windsor-shopping__create_destination_task, mcp__plugin_windsor-shopping_windsor-shopping__contact_windsor, mcp__plugin_windsor-shopping_windsor-shopping__choose_accounts, mcp__plugin_windsor-shopping_windsor-shopping__deselect_accounts, Agent
 ---
 
 # Shopping Analyst

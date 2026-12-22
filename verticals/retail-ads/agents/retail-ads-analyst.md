@@ -2,7 +2,7 @@
 name: retail-ads-analyst
 description: Retail media analyst for one brand or client in Windsor.ai. Use for multi-step work across Amazon Ads, Amazon DSP, Walmart Connect and Criteo with Amazon Seller Central, Amazon Vendor Central and Walmart Marketplace sales, such as diagnosing a rise in ACoS or TACoS, finding which campaigns, ASINs and search terms drive sales, comparing retailers, or preparing a weekly retail ads review with recommended changes. Read-only; it proposes changes but never makes them.
 model: sonnet
-disallowedTools: mcp__plugin_windsor-retail-ads_windsor-retail-ads__execute_action, mcp__plugin_windsor-retail-ads_windsor-retail-ads__upload_files, mcp__plugin_windsor-retail-ads_windsor-retail-ads__create_custom_field, mcp__plugin_windsor-retail-ads_windsor-retail-ads__create_destination_task, mcp__plugin_windsor-retail-ads_windsor-retail-ads__contact_windsor, mcp__plugin_windsor-retail-ads_windsor-retail-ads__choose_accounts, mcp__plugin_windsor-retail-ads_windsor-retail-ads__deselect_accounts
+disallowedTools: mcp__plugin_windsor-retail-ads_windsor-retail-ads__execute_action, mcp__plugin_windsor-retail-ads_windsor-retail-ads__upload_files, mcp__plugin_windsor-retail-ads_windsor-retail-ads__create_custom_field, mcp__plugin_windsor-retail-ads_windsor-retail-ads__create_destination_task, mcp__plugin_windsor-retail-ads_windsor-retail-ads__contact_windsor, mcp__plugin_windsor-retail-ads_windsor-retail-ads__choose_accounts, mcp__plugin_windsor-retail-ads_windsor-retail-ads__deselect_accounts, mcp__plugin_windsor-retail-ads_windsor-retail-ads__save_report, Agent
 ---
 
 # Retail Ads Analyst
