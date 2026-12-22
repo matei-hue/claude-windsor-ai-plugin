@@ -2,7 +2,7 @@
 
 YouTube channel analytics in Claude through [Windsor.ai](https://windsor.ai). The plugin's server has its own video tools, so Claude asks for a channel's performance, its top videos, its audience, its traffic sources or a video's retention curve directly, and compares your channel with public channels you follow.
 
-For posting, comment replies and TikTok, Instagram and Facebook reports, use the [Windsor.ai for Social Media plugin](https://github.com/windsor-ai/claude-windsor-social-media-plugin). For YouTube ads and the other 350+ Windsor.ai sources, use the main [Windsor.ai plugin](https://github.com/windsor-ai/claude-windsor-ai-plugin).
+For posting, comment replies and Instagram, TikTok and Facebook reports, use the [Windsor.ai for Social Media plugin](https://github.com/windsor-ai/claude-windsor-social-media-plugin). For YouTube ads and the other 350+ Windsor.ai sources, use the main [Windsor.ai plugin](https://github.com/windsor-ai/claude-windsor-ai-plugin).
 
 > This repository is generated from the main plugin repository by `scripts/build_vertical.py` there. Edit only the files under `verticals/video/` there.
 

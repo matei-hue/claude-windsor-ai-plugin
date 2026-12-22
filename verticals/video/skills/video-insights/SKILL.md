@@ -33,5 +33,5 @@ Read YouTube data through the Windsor.ai video server and turn it into a clear r
 Lead with the requested result, then the channel, the date range and the numbers behind it. Keep raw JSON out of the answer unless the user asks for it.
 
 ## Out of scope
-- TikTok, Instagram and Facebook reports, publishing or replying to comments: point the user to the Windsor.ai for Social Media plugin.
+- Instagram, TikTok and Facebook reports, publishing or replying to comments: point the user to the Windsor.ai for Social Media plugin.
 - YouTube ads: point the user to the Windsor.ai for Paid Media plugin or the main Windsor.ai plugin.

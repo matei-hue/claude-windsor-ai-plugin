@@ -3,7 +3,7 @@
   "displayName": "Windsor.ai for Search Ads",
   "version": "0.1.0",
   "repository": "https://github.com/windsor-ai/claude-windsor-search-ads-plugin",
-  "description": "Report on and manage search ads in Google Ads, Microsoft Ads (Bing Ads) and Yahoo! JAPAN Ads from Claude through Windsor.ai, with tools built for search ads: per-platform reports, a search terms report and a wasted spend report. Find search terms and ad groups that spend without converting, check Quality Score, impression share and budget pacing, and compare campaigns. In Google Ads and Microsoft Ads, add and remove keywords and negative keywords, set budgets, bids and bidding strategies, pause or enable campaigns, ad groups and ads, and create Search and Performance Max campaigns, ad groups and responsive search ads, after you approve each change.",
+  "description": "Report on and manage search ads in Google Ads, Microsoft Ads (Bing Ads) and Yahoo! JAPAN Ads from Claude through Windsor.ai, with tools built for search ads: per-platform reports, a search terms report and a wasted spend report. Find search terms and ad groups that spend without converting, check Quality Score, impression share and budget pacing, and compare campaigns. In Google Ads and Microsoft Ads, add and remove keywords and negative keywords, set budgets and bids, pause or enable campaigns, ad groups and ads, and create ad groups and responsive search ads; in Google Ads, also set bidding strategies and create Search and Performance Max campaigns. Each change runs after you approve it.",
   "marketplaceDescription": "Windsor.ai for Search Ads: report on and manage Google Ads, Microsoft Ads (Bing Ads) and Yahoo! JAPAN Ads from Claude.",
   "keywords": [
     "search-ads",
@@ -43,8 +43,8 @@
     "Pass `google_ads` as the connector on every tool call; the Windsor.ai server": "Pass `google_ads` as the connector to `get_fields`, `get_options` and\n`list_actions`; the `google_ads_*` tools already target it, and the Windsor.ai server",
     "Pass `bing` as the connector on every tool call; the Windsor.ai server": "Pass `bing` as the connector to `get_fields`, `get_options` and\n`list_actions`; the `microsoft_ads_*` tools already target it, and the Windsor.ai server",
     "(add positive keywords to an ad group; they are\n  created paused by default)": "(add positive keywords to an ad group; check the\n  status the action schema sets and say it in the confirmation)",
-    "from `upload_image_asset`\n  or as uploaded JPEG or PNG files, each at most 150 KB": "from `google_ads_upload_image_asset`\n  (on this server only as asset ids, not as files), each at most 150 KB",
-    "as asset ids or uploaded\n  JPEG or PNG files; logos are optional.": "as asset ids from\n  `google_ads_upload_image_asset`; logos are optional.",
+    "from `upload_image_asset`\n  or as JPEG or PNG files sent through `upload_files` (each file goes to the\n  asset library first), each at most 150 KB": "from `google_ads_upload_image_asset`\n  (on this server only as asset ids, not as files), each at most 150 KB",
+    "as asset ids from\n  `upload_image_asset` or as JPEG or PNG files sent through `upload_files`;\n  logos are optional,": "as asset ids from\n  `google_ads_upload_image_asset` (not as files);\n  logos are optional,",
     "- **Image assets:** `upload_image_asset` uploads one or more JPEG or PNG\n  files": "- **Image assets:** `google_ads_upload_image_asset` opens an upload widget for one or more JPEG or PNG\n  files",
     "It has `requires_files`, so it runs\n  through `upload_files`.": "On this server the widget returns an upload link.",
     "Call `get_data` with:": "Call the report tool of this platform (`google_ads_report` for Google Ads,\n   `microsoft_ads_report` for Microsoft Ads) with:",
@@ -65,6 +65,12 @@
     "/windsor-insights": "/search-ads-insights",
     "/windsor-optimize": "/wasted-spend",
     "serves all connectors, so it is never implied.": "serves three search ads platforms, so it is never implied.",
-    "`upload_image_asset`": "`google_ads_upload_image_asset`"
+    "`upload_image_asset`": "`google_ads_upload_image_asset`",
+    "`rename_campaign`, `rename_ad_group`, `update_ad_group`,\n  `create_responsive_search_ad`": "`create_responsive_search_ad`",
+    "(3 to 15 headlines, 2 to 4 descriptions, a final URL; created paused).": "(3 to 15 headlines, 2 to 4 descriptions, a final URL; created paused).\n  `rename_campaign`, `rename_ad_group` and `update_ad_group` change existing\n  items, so they run through `google_ads_update`.",
+    "- **Performance Max assets:** `list_asset_group_assets` (read-only, needs": "- **Performance Max assets:** `list_asset_group_assets` (read-only, run it\n  with `google_ads_lookup`; needs",
+    "poll `get_customer_match_upload_status`)": "poll `get_customer_match_upload_status` with `google_ads_lookup`)",
+    "`list_ad_assets` lists assets and their links": "`list_ad_assets` (run it with `google_ads_lookup`) lists assets and their links",
+    "poll `get_offline_conversion_upload_status` with\n  the returned": "poll `get_offline_conversion_upload_status` (with\n  `google_ads_lookup`) with the returned"
   }
 }
