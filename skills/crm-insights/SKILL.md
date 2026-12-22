@@ -5,7 +5,7 @@ description: Report, rank, compare, and trend crm performance across HubSpot, Sa
 
 # CRM insights
 
-Read live crm data from HubSpot, Salesforce, Pipedrive, GoHighLevel, Zoho CRM, and ActiveCampaign through Windsor.ai and turn it
+Read crm data from HubSpot, Salesforce, Pipedrive, GoHighLevel, Zoho CRM, and ActiveCampaign through Windsor.ai and turn it
 into a clear report, ranking, comparison, or trend. The main connector ids for this area are hubspot, salesforce, pipedrive, gohighlevel, zoho, activecampaign. Other sources in the same category work the same way; find their ids with get_connectors.
 
 ## Stay in scope
