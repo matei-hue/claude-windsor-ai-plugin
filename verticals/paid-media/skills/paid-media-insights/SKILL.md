@@ -5,7 +5,7 @@ description: "Report, rank, compare, and trend paid media performance across Met
 
 # Paid media insights
 
-Read ad platform data through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. This plugin connects only ad platforms: Google Ads (`google_ads`), Meta Ads (`facebook`), TikTok Ads (`tiktok`), LinkedIn Ads (`linkedin`), Microsoft Ads (`bing`), Amazon Ads (`amazon_ads`) and ChatGPT Ads (`openai_ads`). Every data and action tool takes one of these connector slugs.
+Read ad platform data through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. This plugin connects only ad platforms: Meta Ads (`facebook`), Google Ads (`google_ads`), TikTok Ads (`tiktok`), Amazon Ads (`amazon_ads`), LinkedIn Ads (`linkedin`), Microsoft Ads (`bing`) and ChatGPT Ads (`openai_ads`). Every data and action tool takes one of these connector slugs.
 
 ## Resolve scope and time
 - Call get_connectors first. It lists connected ad accounts per connector with their options and supported actions. If the platform is not connected, hand off to /paid-media-get-started instead of guessing. If several accounts match, ask which one, unless the user asked about all accounts, all clients, every brand, or more than five accounts. In that case delegate to the portfolio-analyst agent.
