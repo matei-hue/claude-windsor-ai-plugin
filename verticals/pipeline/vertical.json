@@ -3,12 +3,12 @@
   "displayName": "Windsor.ai for CRM & Pipeline",
   "version": "0.1.0",
   "repository": "https://github.com/windsor-ai/windsor-ai-crm-pipeline-cursor-plugin",
-  "description": "Connect your CRM, your ad accounts and Google Analytics 4 from Claude through Windsor.ai, and see which campaigns your deals came from. Report cost per lead, cost per opportunity and cost per won deal by campaign, closed-won revenue against ad spend per channel, the funnel from impressions to won deals, pipeline by stage and win rate by source. Works with HubSpot, Salesforce, Pipedrive, GoHighLevel, Zoho CRM and ActiveCampaign, Meta Ads, Google Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads and GA4. Update CRM records in HubSpot, Salesforce, Pipedrive and GoHighLevel, and pause campaigns or set budgets on the ad platforms.",
-  "marketplaceDescription": "Windsor.ai for CRM & Pipeline: match ad spend to CRM leads, deals and won revenue across HubSpot, Salesforce, Pipedrive, GoHighLevel, Meta Ads, Google Ads, LinkedIn Ads and GA4.",
+  "description": "Connect your CRM, your ad accounts and Google Analytics 4 from Claude through Windsor.ai, and see which campaigns your deals came from. Report cost per lead, cost per opportunity and cost per won deal by campaign, closed-won revenue against ad spend per channel, the funnel from impressions to won deals, pipeline by stage and win rate by source. Works with Meta Ads, Google Ads, TikTok Ads, LinkedIn Ads and Microsoft Ads, GA4, and GoHighLevel, HubSpot, Salesforce, Pipedrive, Zoho CRM and ActiveCampaign. Pause campaigns or set budgets on the ad platforms, and update CRM records in GoHighLevel, HubSpot, Salesforce and Pipedrive.",
+  "marketplaceDescription": "Windsor.ai for CRM & Pipeline: match Meta Ads, Google Ads, TikTok Ads and LinkedIn Ads spend and GA4 sessions to leads, deals and won revenue in GoHighLevel, HubSpot, Salesforce and Pipedrive.",
   "keywords": [
     "crm",
     "pipeline",
-    "revenue-attribution",
+    "blended-reporting",
     "cost-per-lead",
     "roas",
     "full-funnel",
@@ -53,6 +53,11 @@
   "agents": [],
   "replacements": {
     "/windsor-connect": "/pipeline-get-started",
-    "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector."
+    "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector.",
+    "serves all connectors, so it is never implied.": "serves several CRMs, ad platforms and GA4, so it is never implied.",
+    "Other sources in the same category work the same way; find their ids with get_connectors.": "This plugin's server serves only these sources; for others, point the user to the main Windsor.ai plugin or connector.",
+    "organic, which have their own connectors; route organic questions there.": "organic, which this plugin's server does not serve: for organic posts and\nPage or profile insights, point the user to the Windsor.ai for Social Media\nplugin.",
+    "(that's the TikTok Organic connector — no ad or cost data there)": "(not served here; point the user to the Windsor.ai for Social Media plugin)",
+    "(that's the LinkedIn Organic connector), other ad platforms, or GA4/web analytics.": "(not served here; point the user to the Windsor.ai for Social Media plugin), other ad platforms, or web analytics."
   }
 }

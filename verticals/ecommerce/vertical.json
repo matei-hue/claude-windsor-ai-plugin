@@ -3,8 +3,8 @@
   "displayName": "Windsor.ai for E-commerce",
   "version": "0.1.0",
   "repository": "https://github.com/windsor-ai/windsor-ai-ecommerce-cursor-plugin",
-  "description": "Report on and update your stores, marketplaces and shopping feeds from Claude through Windsor.ai: Shopify, Amazon Seller Central, WooCommerce, BigCommerce, Klaviyo and Google Merchant Center. Ask about sales, orders, average order value, top products, stock, Amazon sales by ASIN, Merchant Center product issues and Klaviyo revenue. Update Shopify products and inventory and fulfill orders, update Amazon listings, update WooCommerce products and orders and create coupons, create Klaviyo flows and change their status, and add, update and delete Google Merchant Center products.",
-  "marketplaceDescription": "Windsor.ai for E-commerce: report on and update Shopify, Amazon Seller Central, WooCommerce, BigCommerce, Klaviyo and Google Merchant Center from Claude.",
+  "description": "Report on and update your shopping feeds, marketplaces and stores from Claude through Windsor.ai: Google Merchant Center, Amazon Seller Central, Shopify, WooCommerce, Klaviyo and BigCommerce. Ask about Merchant Center product issues, Amazon sales by ASIN, sales, orders, average order value, top products, stock and Klaviyo revenue. Add, update and delete Google Merchant Center products, update Amazon listings, update Shopify products and inventory and fulfill orders, update WooCommerce products and orders and create coupons, and create Klaviyo flows and change their status.",
+  "marketplaceDescription": "Windsor.ai for E-commerce: report on and update Google Merchant Center, Amazon Seller Central, Shopify, WooCommerce, Klaviyo and BigCommerce from Claude.",
   "keywords": [
     "ecommerce",
     "online-store",
@@ -26,7 +26,7 @@
   "mcp": {
     "server": "windsor-ecommerce",
     "url": "https://mcp.windsor.ai/ecommerce/",
-    "description": "Windsor.ai for E-commerce: Shopify, Amazon Seller Central, WooCommerce, BigCommerce, Klaviyo and Google Merchant Center data and write actions"
+    "description": "Windsor.ai for E-commerce: Google Merchant Center, Amazon Seller Central, Shopify, WooCommerce, Klaviyo and BigCommerce data and write actions"
   },
   "skills": [
     "ecommerce-insights",
@@ -41,6 +41,11 @@
   "agents": [],
   "replacements": {
     "/windsor-connect": "/ecommerce-get-started",
-    "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector."
+    "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector.",
+    "serves all connectors, so it is never implied.": "serves several stores and feeds, so it is never implied.",
+    "Other sources in the same category work the same way; find their ids with get_connectors.": "This plugin's server serves only these sources; for others, point the user to the main Windsor.ai plugin or connector.",
+    "(those are on the `amazon_ads` connector; use /windsor-insights)": "(not served by this plugin; point the user to the Windsor.ai for Paid Media plugin or the main Windsor.ai plugin)",
+    "(those are in the Google Ads connector)": "(not served by this plugin; point the user to the Windsor.ai for Paid Media plugin or the main Windsor.ai plugin)",
+    "(spend and ROAS\nare in the Google Ads connector, so route those questions there)": "(spend and ROAS\nare not served by this plugin; point the user to the Windsor.ai for Paid Media\nplugin or the main Windsor.ai plugin)"
   }
 }

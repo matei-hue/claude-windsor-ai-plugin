@@ -5,7 +5,7 @@ description: Report, rank, compare, and trend website and search performance thr
 
 # Web analytics insights
 
-Read live website, search and product analytics data through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. This plugin connects Google Analytics 4 (`googleanalytics4`), Google Search Console (`searchconsole`), Google Business Profile (`google_my_business`), Bing Webmaster Tools (`bing_webmaster`), PageSpeed Insights (`google_pagespeed`), Microsoft Clarity (`microsoft_clarity`), Matomo (`matomo`), Plausible (`plausible`), Piwik PRO (`piwik_pro`), Yandex Metrica (`yandex_metrica`), Adobe Analytics (`adobe2`), Amplitude (`amplitude`), Mixpanel (`mixpanel`), Semrush (`semrush`), Ahrefs (`ahrefs`), SE Ranking (`seranking`) and Serpstat (`serpstat`).
+Read website, search and product analytics data through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. This plugin connects Google Analytics 4 (`googleanalytics4`), Google Search Console (`searchconsole`), Google Business Profile (`google_my_business`), Bing Webmaster Tools (`bing_webmaster`), PageSpeed Insights (`google_pagespeed`), Microsoft Clarity (`microsoft_clarity`), Matomo (`matomo`), Plausible (`plausible`), Piwik PRO (`piwik_pro`), Yandex Metrica (`yandex_metrica`), Adobe Analytics (`adobe2`), Amplitude (`amplitude`), Mixpanel (`mixpanel`), Semrush (`semrush`), Ahrefs (`ahrefs`), SE Ranking (`seranking`) and Serpstat (`serpstat`).
 
 ## Resolve scope and time
 - Call `get_connectors` first. If the source the question needs is not connected, hand off to /windsor-connect. If several properties or sites match, ask which one.
@@ -18,11 +18,12 @@ Read live website, search and product analytics data through Windsor.ai and turn
 - Landing pages -> GA4 landing page with sessions, engagement rate and key events; add Search Console clicks for the same pages when the user asks about organic traffic.
 - Traffic drop -> the last 7 days against the 7 before, by channel, then source, then landing page; name the step that explains most of the drop.
 - AI assistant traffic -> GA4 sessions by session source for chatgpt.com, copilot, perplexity and gemini; say these are referrals GA4 recorded, not all visits from those assistants.
-- Page speed -> the pagespeed or seo-tools skill; Core Web Vitals per URL and strategy (mobile or desktop).
+- Page speed -> the seo-tools skill (PageSpeed Insights, `google_pagespeed`); Core Web Vitals per URL and strategy (mobile or desktop).
 - Product events -> the product-analytics skill.
 - Keep field sets small and request only the accounts you need. Check for truncated or paginated results before claiming complete coverage.
 
 ## Accuracy guardrails
+- If "best", "top" or "worst" lacks a metric, ask which metric should define the ranking.
 - GA4 counts sessions, Search Console counts clicks, Plausible and Matomo count visits; never add them together.
 - Search Console data lags about two days, and average position is an average of averages; say so when precision matters.
 - Compute rates (CTR, engagement rate, conversion rate) from summed totals, never by averaging rates across rows.
