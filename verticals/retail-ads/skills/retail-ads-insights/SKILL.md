@@ -25,7 +25,7 @@ Each connector reports in its own way. Keep one report family per get_data call.
 
 ## Metrics
 Compute from summed raw fields, never by averaging a rate across rows. Say when a denominator is zero.
-- **ACoS** = ad spend / ad sales. **ROAS** = ad sales / ad spend. Criteo calls ACoS `ecos` (effective cost of sale).
+- **ACoS** = ad spend / ad sales. **ROAS** = ad sales / ad spend. Compute them per ad report (Sponsored Products, Sponsored Brands, Sponsored Display, DSP) and attribution window, from that report's own spend and sales. Amazon ad reports attribute overlapping orders over different windows, so never add their ad sales into one total or compute one ACoS or ROAS across them. Criteo calls ACoS `ecos` (effective cost of sale).
 - **TACoS** = ad spend / total sales for the same marketplace, currency and dates. Total sales come from the sales connector, not from ad sales.
 - Name the window for ad sales (for example 7-day click on Amazon Sponsored Products, 14-day on Walmart Connect, 30-day post-click on Criteo) and use one window per retailer.
 
@@ -33,7 +33,7 @@ Compute from summed raw fields, never by averaging a rate across rows. Say when 
 1. Pick the marketplace and period. Match the Amazon Ads profile (`marketplace`) to the Seller Central or Vendor Central account (`marketplace_country`); if the values do not obviously match, ask.
 2. Read ad spend per day from each Amazon ad report the account uses (Sponsored Products, Sponsored Brands, Sponsored Display, and Amazon DSP if the user wants it included), one get_data call per report. Say which ones are included.
 3. Read total sales per day from `amazon_sp` (`__salesbydate_orderedproductsales_amount`) or `amazon_vendor` (`vendor_sales_report__orderedrevenue_amount`; say whether you used ordered or shipped revenue).
-4. TACoS = summed ad spend / summed total sales, per day or for the period. Report ACoS next to it so the user sees both.
+4. TACoS = summed ad spend / summed total sales, per day or for the period. Spend can be added across ad reports, since each is a real cost; ad sales cannot. Report ACoS next to it per ad report and window, so the user sees both.
 5. For TACoS per ASIN, use Sponsored Products advertised product spend (plus Sponsored Display `sponsored_display_advertised_product__promoted_asin` with `__cost`) against Seller Central sales by `sales_and_traffic_report_by_date__childasin`. Sponsored Brands and DSP spend has no ASIN here: say it is left out of the per-ASIN view.
 6. For Walmart, use `walmart_ads` `spend` against `walmart` order totals for the same days, by `order_date`. Leave out cancelled lines (`line_item__status`).
 
@@ -43,7 +43,7 @@ One get_data call per connector with the field map above, then one table: retail
 ## Accuracy guardrails
 - Money fields are in the account or marketplace currency; state it. Walmart Connect reports USD. Keep currencies separate.
 - Amazon Sponsored Products campaign rows have no currency field: use `marketplace` to tell currencies apart. Search term and advertised product rows have `__campaign_budget_currency_code`.
-- Ad sales are reported by each ad platform and overlap: do not add Sponsored Products, Sponsored Brands and DSP sales together as if they were separate orders.
+- Ad sales are reported by each ad report with its own window and overlap: do not add Sponsored Products, Sponsored Brands, Sponsored Display and DSP sales together, and keep each report's ad sales, ACoS and ROAS on their own rows with the window named.
 - If a field the user wants is not in get_fields, say so rather than substituting a different metric.
 - Keep field sets small and check for truncated results before claiming full coverage.
 
