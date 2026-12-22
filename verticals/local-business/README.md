@@ -14,7 +14,7 @@ For ads, Search Console, analytics, call tracking and the other 350+ Windsor.ai 
 - **Answer reviews after you approve:** find Google reviews without an owner reply, draft replies and publish the ones you approve
 - **Keep the listing current:** opening hours, holiday hours, temporary closure, description, website, phone numbers, categories, attributes, services, service area and photos
 - **Posts:** local posts with a call-to-action button on Google Business Profile, posts and Reels on Instagram and Facebook Pages, video posts on TikTok and video uploads on YouTube
-- **Answer comments after you approve:** reply to, hide or delete Instagram and TikTok comments, and reply to or moderate YouTube comments
+- **Answer comments after you approve:** reply to, hide or delete Instagram and TikTok comments, reply to or hide Facebook Page comments, and reply to or moderate YouTube comments
 - **Social results:** reach, views, engagement, follower change and the best posts of the business's Instagram, TikTok, Facebook Page and YouTube accounts, next to the location's Google Business Profile numbers
 
 Claude shows every review reply, post and listing change and waits for your yes before it runs. Replies and posts are public as soon as they run. Some listing changes, such as a new address, can send a location back into Google's verification; Claude says so before it asks. The current write actions per platform are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/windsor-mcp/write-actions/).
@@ -47,7 +47,7 @@ After installing, run `/mcp`, select `windsor-local-business` and sign in with y
 | `/review-replies` | Google reviews without an owner reply, with drafted replies, published after you approve |
 | `/social-report` | Reach, engagement, follower change and the three best posts per platform for the last 30 days |
 | `/publish-post` | Draft one post, adapt it per platform and publish it after you approve every version |
-| `/comment-inbox` | Instagram comments with no answer from the account, with drafted replies, posted or hidden after you approve |
+| `/comment-inbox` | Instagram, TikTok, YouTube and Facebook Page comments with no answer from the account, with drafted replies, posted or hidden after you approve |
 
 ## Skills
 
@@ -59,7 +59,7 @@ Claude loads these automatically when a request matches, or you can call them by
 | `/local-business-insights` | Location reports, comparisons, search keywords, reviews and ratings |
 | `/google-business-profile` | Google Business Profile fields, listing changes and their limits |
 | `/social-media-publish` | Local posts and social posts |
-| `/social-media-engage` | Google reviews and Instagram, TikTok and YouTube comments |
+| `/social-media-engage` | Google reviews and Instagram, TikTok, YouTube and Facebook Page comments |
 | `/social-media-insights` | Social reports across platforms |
 | `/instagram`, `/tiktok-organic`, `/facebook-organic`, `/youtube` | Platform-specific fields, actions and limits |
 
