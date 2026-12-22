@@ -113,7 +113,13 @@ Write workflow — every time:
 3. **Show the user the concrete change and ask them to confirm** — e.g.
    "Pause campaign 'Q3 Leads' (id 123…)?" or "Set daily budget for campaign X to
    €100.00?".
-4. Only after an explicit yes, call `execute_action` and report the result.
+4. Only after an explicit yes, call `execute_action`.
+5. Creating a campaign group or campaign with ACTIVE status, and budget
+   changes, can come back as a preview with a `confirmation_token` instead of
+   running. Nothing has changed yet. Show the preview, and only after the user approves it call
+   `execute_action` again with the same connector, action, account and params
+   plus the token. The token is valid for 10 minutes and one call. Report a
+   change as done only after the call that ran it.
 
 If the user says "pause the worst campaign", first do the read + ranking, then
 name the specific campaign and confirm before pausing.
