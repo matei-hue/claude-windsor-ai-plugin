@@ -88,7 +88,9 @@ schemas — treat the summary below as guidance, not gospel. They cover:
 - **Edit:** `update_campaign` renames a campaign; `update_ad_group` changes the
   name, `location_ids`, `age_groups`, `languages`, gender or bid
   (`bid_price` for CPC/CPM, `conversion_bid_price` for OCPM); `update_ad`
-  changes the name, text, call to action, landing page or creative.
+  changes the name, text, call to action, landing page or creative. Upgraded
+  Smart+ ads cannot be changed with `update_ad`; send the user to TikTok Ads
+  Manager for those.
 
 Create and edit rules:
 

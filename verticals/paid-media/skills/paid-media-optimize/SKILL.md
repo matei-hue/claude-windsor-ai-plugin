@@ -12,7 +12,7 @@ Find spend that is not paying off, show the evidence, and apply the fixes the us
 - Use the last 30 days unless the user gives a range. State the currency per account and never sum across currencies.
 
 ## 2. Find waste, per platform
-For each ad connector, read field ids from `get_fields` first, then call `get_data` with campaign (and ad set or ad group) name and id, spend, clicks, impressions and conversions. For Meta Ads pick the action field for the result that matters (for example `actions_purchase`) and name it.
+For each ad connector, read field ids from `get_fields` first, then call `get_data` with the account id, name and currency fields, campaign (and ad set or ad group) name and id, spend, clicks, impressions, and the platform's own conversion field from the field map in the paid-media-insights skill: Microsoft Ads `conversions_qualified` (its `conversions` is deprecated and reads zero), LinkedIn Ads `externalwebsiteconversions`, Amazon Ads the Sponsored Products conversions of one attribution window. For Meta Ads pick the action field for the result that matters (for example `actions_purchase`) and name it. Keep each item with its account, so every proposed change names the account it applies to.
 - **Zero-conversion spend:** items with spend above zero and no conversions, sorted by spend.
 - **Expensive conversions:** items whose cost per conversion (spend / conversions) is more than twice the account average; show both numbers.
 - **Search terms (Google Ads):** hand off to `/search-terms` for the negative keyword flow.
@@ -26,7 +26,7 @@ Present one table per account: item, spend, conversions, cost per conversion, su
 ## 4. Apply only what is approved
 - Wait for an explicit yes to the exact list. Partial approval is fine.
 - Call `list_actions` for each connector and build params from the returned schema (`pause_campaign`, `pause_adset`, `set_campaign_budget` and similar; the live set is what `list_actions` returns). Units differ: Google Ads uses micros, Meta Ads the currency's minor unit (whole units for currencies without cents), and TikTok, LinkedIn, Microsoft, Amazon and ChatGPT Ads the major unit (TikTok budget changes take whole numbers only); show the user's amount and the value sent. Check the schema for required params such as `budget_type`.
-- Call `execute_action` once per approved change and report what changed, before and after, and anything the platform rejected.
+- Call `execute_action` once per approved change. A spend change (a budget, a bid, a target, a bidding strategy, or enabling an item) comes back as a preview with a `confirmation_token` instead of running: show the preview, and only after the user approves it call `execute_action` again with that token. A pause runs on the first call. Report a change as done only after the call that ran it: what changed, before and after, and anything the platform rejected.
 - If write actions are not enabled for the account, send the user to https://onboard.windsor.ai/app/settings/account and retry after they confirm.
 
 ## Hand-offs

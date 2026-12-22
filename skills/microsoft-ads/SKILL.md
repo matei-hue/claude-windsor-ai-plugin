@@ -94,7 +94,8 @@ schemas — treat the summary below as guidance, not gospel. They cover:
   not touch shared negative keyword lists.
 - **Create:** `create_ad_group` in an existing Search campaign (by
   `campaign_id` or `campaign_name`), with an optional default `cpc_bid` in the
-  major unit; and `create_responsive_search_ad` in an ad group: 3 to 15
+  major unit, and `language` (for example `English`) when the campaign sets no
+  languages; and `create_responsive_search_ad` in an ad group: 3 to 15
   headlines (30 characters each), 2 to 4 descriptions (90 characters each),
   optional pins (`Headline1`-`3`, `Description1`-`2`), `final_url`, optional
   `path1`/`path2` (15 characters, no slash) and `final_url_suffix` for UTM
@@ -120,7 +121,9 @@ schemas — treat the summary below as guidance, not gospel. They cover:
   (`name`, optional `membership_duration_days` 1 to 390, or -1 for no
   expiration; Microsoft's default is 30). `upload_customer_list` adds, removes
   or replaces its emails (`operation` `add`, `remove` or `replace`, at most
-  1,000 emails per call; raw emails are trimmed, lowercased and sent only as
+  1,000 emails per call; `replace` swaps the whole audience for the emails of
+  that one call, so never split a replace into batches: for more than 1,000
+  emails, remove and add instead; raw emails are trimmed, lowercased and sent only as
   SHA-256 hashes). Microsoft matches emails only, takes up to 48 hours, and
   targets an audience only from 300 matched people. Uploading needs the
   Microsoft Customer Match terms accepted in Microsoft Advertising; Windsor.ai
@@ -141,8 +144,8 @@ enabling it.
 Campaign and ad group status, budget, `set_max_cpc` and `create_ad_group`
 accept an id or a name (the action resolves `campaign_name` / `ad_group_name`
 at execution time); ad, keyword, negative keyword, audience list and targeting, and ad creation
-actions need numeric ids, so a separate
-lookup call usually isn't needed — but if the target is ambiguous (e.g. "the
+actions need numeric ids: read them with `get_data` first when the user names
+the item instead of giving its id. If the target is ambiguous (e.g. "the
 underperforming ad group"), read and rank first, then confirm the specific one.
 
 Budget mechanics:

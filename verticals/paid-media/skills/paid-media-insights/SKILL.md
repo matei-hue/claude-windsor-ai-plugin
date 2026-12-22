@@ -5,15 +5,25 @@ description: "Report, rank, compare, and trend paid media performance across Goo
 
 # Paid media insights
 
-Read live ad platform data through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. This plugin connects only ad platforms: Google Ads (`google_ads`), Meta Ads (`facebook`), TikTok Ads (`tiktok`), LinkedIn Ads (`linkedin`), Microsoft Ads (`bing`), Amazon Ads (`amazon_ads`) and ChatGPT Ads (`openai_ads`). Every data and action tool takes one of these connector slugs.
+Read ad platform data through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. This plugin connects only ad platforms: Google Ads (`google_ads`), Meta Ads (`facebook`), TikTok Ads (`tiktok`), LinkedIn Ads (`linkedin`), Microsoft Ads (`bing`), Amazon Ads (`amazon_ads`) and ChatGPT Ads (`openai_ads`). Every data and action tool takes one of these connector slugs.
 
 ## Resolve scope and time
 - Call get_connectors first. It lists connected ad accounts per connector with their options and supported actions. If the platform is not connected, hand off to /paid-media-get-started instead of guessing. If several accounts match, ask which one, unless the user asked about all accounts, all clients, every brand, or more than five accounts. In that case delegate to the portfolio-analyst agent.
 - Read field ids from get_fields for the chosen connector, and get_options for connector options such as attribution windows. Never guess connector slugs, account ids, field ids, or option ids.
 - Use the date range the user gave. If none, use a sensible preset (last_30d, this_month, last_7d) and state which one you used. To include today, use a preset ending in T (last_7dT, this_monthT, this_yearT, last_yearT, last_2yearsT), except on ChatGPT Ads, which only returns data up to yesterday.
 
+## Field map for cross-channel reads
+Platforms name conversions differently, so use these ids (confirm each in get_fields). Every read that covers more than one account includes the account and currency fields, so each row keeps its account and currency.
+- Google Ads (`google_ads`): `account_id`, `account_name`, `currency_code`; `campaign`, `campaign_id`; `spend`, `clicks`, `impressions`, `conversions`, `conversions_value`.
+- Meta Ads (`facebook`): `account_id`, `account_name`, `account_currency`; `campaign`, `campaign_id`; `spend`, `clicks`, `impressions`. There is no generic conversions field: use the action pair for the result the user means, such as `actions_purchase` and `action_values_purchase` (or `actions_lead` for leads), and name it.
+- TikTok Ads (`tiktok`): `account_id`, `account_name`, `currency`; `campaign`, `campaign_id`; `spend`, `clicks`, `impressions`, `conversions` (the optimization event), `total_complete_payment_rate` (purchase value).
+- LinkedIn Ads (`linkedin`): `account_id`, `account_name`, `currency`; `campaign`, `campaign_id`; `spend`, `clicks`, `impressions`, `externalwebsiteconversions`, `conversionvalueinlocalcurrency`. Its `conversions` field counts post-view conversions only.
+- Microsoft Ads (`bing`): `account_id`, `account_name`, `currency_code`; `campaign`, `campaign_id`; `spend`, `clicks`, `impressions`, `conversions_qualified`, `revenue`. `conversions` is deprecated and can return zero.
+- Amazon Ads (`amazon_ads`): `account_id`, `account_name`, `marketplace` (money is in the profile's currency); from the Sponsored Products campaign report `sponsored_products_campaign__campaign`, `sponsored_products_campaign__campaignid`, `sponsored_products_campaign__cost`, `sponsored_products_campaign__clicks`, `sponsored_products_campaign__impressions`, and one attribution window, such as `sponsored_products_campaign__attributedconversions7d` and `sponsored_products_campaign__attributedsales7d`.
+- ChatGPT Ads (`openai_ads`): `account_id`, `account_name`; `campaign`, `campaign_id`; `spend`, `clicks`, `impressions`, `conversions`, `order_created_attributed_sales` and `order_created_attributed_sales_currency`. No field returns the spend currency: take it from get_connectors if it shows one, otherwise ask. A `country`, `device` or `platform` breakdown takes two reads: one with the breakdown and spend, impressions and clicks, one without it for conversions and sales.
+
 ## Choose the smallest useful read
-- Channel comparison -> one get_data call per connector with a small shared field set (date or campaign plus spend, clicks, conversions, conversion value), then compare in the answer and say the numbers are platform-reported.
+- Channel comparison -> one get_data call per connector (two for a ChatGPT Ads breakdown) with the field map above, then compare in the answer and say the numbers are platform-reported.
 - Best or worst item -> the entity field (campaign, ad set, ad group, ad, keyword, search term) plus the ranking metric; name the metric used. If "best" or "worst" has no metric, ask which one.
 - Trend -> date plus the metric over the preset; report direction and magnitude.
 - Efficiency -> compute from the raw fields (CPA = spend / conversions; ROAS = conversion value / spend; ACoS = spend / ad-attributed sales; CTR = clicks / impressions); never average a rate across rows, compute it from summed totals and say when a denominator is zero.
