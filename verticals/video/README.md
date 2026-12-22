@@ -11,7 +11,7 @@ For posting, comment replies and TikTok, Instagram and Facebook reports, use the
 - **Channel performance:** daily views, minutes watched, average view duration, likes, comments, shares, subscribers gained and lost
 - **Top videos:** ranked by views, watch time or engagement in any date range
 - **Audience:** age and gender, country, device and subscribed status
-- **Traffic sources:** search, suggested videos, external sites and more, with the YouTube search terms and sites behind them, for the channel or one video
+- **Traffic sources:** views by source (search, suggested videos, external sites and more) for the channel or one video, and for the whole channel the YouTube search terms and sites behind each source
 - **Retention:** where viewers drop off in a video
 - **Competitors:** subscribers, total views and recent videos of up to 10 public YouTube channels you follow in Windsor.ai
 
@@ -64,7 +64,7 @@ After installing, run `/mcp`, select `windsor-video` and sign in with your Winds
 
 > Which 10 videos brought the most watch time this quarter?
 
-> Where do the views of my newest video come from, and which search terms found it?
+> Where do the views of my newest video come from?
 
 > Where do viewers drop off in my last tutorial?
 
