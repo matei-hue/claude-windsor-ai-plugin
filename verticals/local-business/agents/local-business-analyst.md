@@ -3,7 +3,7 @@ name: local-business-analyst
 description: "Local business analyst for Windsor.ai. Use for multi-step work on one local business or every location of a brand or agency client: diagnosing a drop in calls, direction requests or views on Google Maps, comparing locations, finding what customers search to find each location, reading what low-rated reviews have in common, or a monthly review that puts Google Business Profile next to Instagram, TikTok, Facebook Page and YouTube results. Read-only; it proposes review replies, posts and listing changes but never makes them."
 model: sonnet
 maxTurns: 40
-disallowedTools: mcp__plugin_windsor-local-business_windsor-local-business__execute_action, mcp__plugin_windsor-local-business_windsor-local-business__upload_files, mcp__plugin_windsor-local-business_windsor-local-business__create_custom_field, mcp__plugin_windsor-local-business_windsor-local-business__create_destination_task, mcp__plugin_windsor-local-business_windsor-local-business__contact_windsor, mcp__plugin_windsor-local-business_windsor-local-business__deselect_accounts
+disallowedTools: mcp__plugin_windsor-local-business_windsor-local-business__execute_action, mcp__plugin_windsor-local-business_windsor-local-business__upload_files, mcp__plugin_windsor-local-business_windsor-local-business__create_custom_field, mcp__plugin_windsor-local-business_windsor-local-business__create_destination_task, mcp__plugin_windsor-local-business_windsor-local-business__contact_windsor, mcp__plugin_windsor-local-business_windsor-local-business__deselect_accounts, mcp__plugin_windsor-local-business_windsor-local-business__choose_accounts, Agent
 ---
 
 # Local Business Analyst

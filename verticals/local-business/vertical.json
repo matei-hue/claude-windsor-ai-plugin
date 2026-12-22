@@ -35,7 +35,9 @@
     "youtube",
     "social-media-insights",
     "social-media-publish",
-    "social-media-engage"
+    "social-media-engage",
+    "linkedin-pages",
+    "threads"
   ],
   "commands": [
     "review-replies",
@@ -46,6 +48,7 @@
   "agents": [],
   "replacements": {
     "/windsor-connect": "/local-business-get-started",
-    "use /windsor-insights.": "use the main Windsor.ai plugin or connector."
+    "use /windsor-insights.": "use the main Windsor.ai plugin or connector.",
+    "social-media-analyst": "local-business-analyst"
   }
 }

@@ -17,7 +17,7 @@ For ads, Search Console, analytics, call tracking and the other 350+ Windsor.ai 
 - **Answer comments after you approve:** reply to, hide or delete Instagram and TikTok comments, reply to or hide Facebook Page comments, and reply to or moderate YouTube comments
 - **Social results:** reach, views, engagement, follower change and the best posts of the business's Instagram, TikTok, Facebook Page and YouTube accounts, next to the location's Google Business Profile numbers
 
-Claude shows every review reply, post and listing change and waits for your yes before it runs. Replies and posts are public as soon as they run. Some listing changes, such as a new address, can send a location back into Google's verification; Claude says so before it asks. The current write actions per platform are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/windsor-mcp/write-actions/).
+Claude shows every review reply, post and listing change and waits for your yes before it runs. Replies and posts are public as soon as they run, except a scheduled Facebook Page post and a YouTube video, which gets the privacy status you choose (private by default) and an optional publish time. Some listing changes, such as a new address, can send a location back into Google's verification; Claude says so before it asks. The current write actions per platform are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/windsor-mcp/write-actions/).
 
 ## Installation
 
@@ -62,6 +62,7 @@ Claude loads these automatically when a request matches, or you can call them by
 | `/social-media-engage` | Google reviews and Instagram, TikTok, YouTube and Facebook Page comments |
 | `/social-media-insights` | Social reports across platforms |
 | `/instagram`, `/tiktok-organic`, `/facebook-organic`, `/youtube` | Platform-specific fields, actions and limits |
+| `/linkedin-pages`, `/threads` | LinkedIn Page and Threads fields, posts, comments and replies, for businesses that also post there |
 
 ## Agent
 
