@@ -5,7 +5,7 @@ description: Report, rank, compare, and trend organic search and website traffic
 
 # Organic traffic insights
 
-Read live organic search and website data through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. This plugin connects Google Search Console (`searchconsole`), Google Analytics 4 (`googleanalytics4`), Google Business Profile (`google_my_business`), Bing Webmaster Tools (`bing_webmaster`), PageSpeed Insights (`google_pagespeed`), Semrush (`semrush`), Ahrefs (`ahrefs`), SE Ranking (`seranking`) and Serpstat (`serpstat`). Every data and action tool takes one of these connector slugs.
+Read organic search and website data through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. This plugin connects Google Search Console (`searchconsole`), Google Analytics 4 (`googleanalytics4`), Google Business Profile (`google_my_business`), Bing Webmaster Tools (`bing_webmaster`), PageSpeed Insights (`google_pagespeed`), Semrush (`semrush`), Ahrefs (`ahrefs`), SE Ranking (`seranking`) and Serpstat (`serpstat`). Every data and action tool takes one of these connector slugs.
 
 ## Resolve scope and time
 - Call `get_connectors` first. If the source the question needs is not connected, hand off to /organic-traffic-get-started. If several sites, properties or locations match, ask which one.

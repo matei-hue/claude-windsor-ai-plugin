@@ -47,7 +47,7 @@
     " Other sources in the same category work the same way; find their ids with get_connectors.": " This server serves only these six CRMs.",
     "If the user asks to pause, enable, change a budget or bid, or update a record, use /crm-manage instead.": "If the user asks to create, update, move, tag or delete a record, use /crm-manage instead.",
     "trend crm performance": "trend CRM performance",
-    "Read live crm data": "Read live CRM data",
+    "Read crm data": "Read CRM data",
     "to connect an account, or to schedule exports - route those to the sibling skills.": "to connect an account (crm-get-started), or to schedule exports (main Windsor.ai plugin).",
     "invoices are issued to a customer, so never create\n   one with placeholder amounts.": "an invoice is created as a draft and not sent to\n   the contact (send it from GoHighLevel), and never with placeholder amounts.",
     "say it can be restored from the Recycle Bin for 15 days.": "say it can be restored from the Recycle Bin for 15 days, in Salesforce itself, not from here.",
