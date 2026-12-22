@@ -18,7 +18,8 @@ Make confirmed changes on connected accounts through Windsor.ai. Write actions c
 2. Resolve the target with a get_data read (name plus id fields) so the change points at an id, not a name.
 3. Call list_actions for the connector and build the params from the returned JSON schema.
 4. Show the concrete change, for example "Pause campaign 'Summer Sale' (id ...) on account ...?" or "Set daily budget for campaign X to 50.00 (50000000 micros)?", and ask for confirmation.
-5. After an explicit yes, call execute_action once and report the result, including anything the platform returned.
+5. After an explicit yes, call execute_action and report the result, including anything the platform returned.
+6. Budget, bid and target changes (cuts included) and changes that turn spend on (enabling an item, or creating one with an active or enabled status) can come back as a preview with a `confirmation_token` instead of running. Nothing has changed yet. Show the preview, and only after the user approves it call execute_action again with the same connector, action, account and params plus the token. The token is valid for 10 minutes and one call. Report a change as done only after the call that ran it.
 
 ## Rules that prevent wrong writes
 - Deletes (an Instagram comment, a Google Ads Customer Match list, a QuickBooks transaction) cannot be undone, and a deleted Salesforce record stays in its Recycle Bin for 15 days; name the item and its id in the confirmation, and prefer hiding over deleting a comment unless the user asks to delete.

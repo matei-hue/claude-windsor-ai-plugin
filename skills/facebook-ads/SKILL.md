@@ -206,7 +206,14 @@ Write workflow, every time:
 3. **Show the user the concrete change and ask them to confirm**, e.g.
    "Pause campaign 'Summer Sale' (id 123…) on account 456…?" or "Set daily
    budget for ad set X to €50.00 (5000 in minor units)?".
-4. Only after an explicit yes, call `execute_action` and report the result.
+4. Only after an explicit yes, call `execute_action` and report the result,
+   including anything the platform returned.
+5. Budget, bid and target changes (cuts included) and changes that turn spend
+   on (enabling an item, or creating one with an active or enabled status) can
+   come back as a preview with a `confirmation_token` instead of running.
+   Nothing has changed yet. Show the preview, and only after the user approves
+   it call `execute_action` again with the same arguments plus the token.
+   Report a change as done only after the call that ran it.
 
 If the user says "pause the worst campaign", first do the read + ranking, then
 name the specific campaign and confirm before pausing; don't pause on the

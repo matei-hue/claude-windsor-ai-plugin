@@ -77,8 +77,10 @@ substituting a different one.
    the full invoice draft with amount, currency, and customer) and wait for an
    explicit yes.
 4. Call `execute_action` once and report the result. Updates overwrite the
-   existing field values; invoices are issued to a customer, so never create
-   one with placeholder amounts.
+   existing field values. `create_invoice` creates a draft invoice for an
+   existing contact and does not send it; the user sends it from GoHighLevel.
+   Report it as an unsent draft, never as issued or sent, and never create one
+   with placeholder amounts.
 5. If the action is refused because write actions are not enabled for the
    account, send the user to https://onboard.windsor.ai/app/settings/account
    and retry after they confirm.

@@ -14,9 +14,9 @@ Make confirmed changes on connected stores and feeds through Windsor.ai. Write a
 
 ## Workflow
 1. Call `get_connectors` to find the store or feed; ask if several match.
-2. Resolve the target with a `get_data` read (name plus id fields) so the change points at an id, not a name.
+2. Resolve the target with a `get_data` read (name plus id fields) so the change points at an id, not a name. If several items match, for example the same title or SKU in two stores or two listings, list them and ask which one.
 3. Call `list_actions` for the connector and build the params from the returned JSON schema.
-4. Show the item, its id, the old and new values, and ask for confirmation.
+4. Show the store or account, the item, its id, the old and new values, and ask for confirmation.
 5. After an explicit yes, call `execute_action` once and report the result.
 
 ## Rules that prevent wrong writes
