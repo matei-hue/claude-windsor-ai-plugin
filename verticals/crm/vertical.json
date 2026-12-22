@@ -3,7 +3,7 @@
   "displayName": "Windsor.ai for CRM",
   "version": "0.1.0",
   "repository": "https://github.com/windsor-ai/windsor-ai-crm-cursor-plugin",
-  "description": "Report on and update your CRM from Claude through Windsor.ai: GoHighLevel, HubSpot, Salesforce, Pipedrive, Zoho CRM and ActiveCampaign. Ask about new leads, leads by source, pipeline by stage, won and lost deals, a sales team leaderboard, leads without follow-up, recent appointments and duplicate contacts. Create and update GoHighLevel contacts, tags, workflows, notes and draft invoices; create and update HubSpot contacts, companies, deals, tasks and notes; create, update and delete Salesforce records, update or upsert them in bulk and convert leads; and create Pipedrive people, deals and activities and move deals between stages.",
+  "description": "Report on and update your CRM from Claude through Windsor.ai: GoHighLevel, HubSpot, Salesforce, Pipedrive, Zoho CRM and ActiveCampaign. Ask about new leads, leads by source, pipeline by stage, won and lost deals, a sales team leaderboard, leads without follow-up, recent appointments and duplicate contacts. Create and update GoHighLevel contacts, add or remove tags, add contacts to workflows or remove them, add or delete notes and create draft invoices; create and update HubSpot contacts and deals and create companies, tasks and notes; create, update and delete Salesforce records, update or upsert them in bulk and convert leads; and create and update Pipedrive people, create deals and activities and move deals between stages.",
   "marketplaceDescription": "Windsor.ai for CRM: report on and update GoHighLevel, HubSpot, Salesforce, Pipedrive, Zoho CRM and ActiveCampaign from Claude.",
   "keywords": [
     "crm",

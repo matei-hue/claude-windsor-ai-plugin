@@ -15,7 +15,7 @@ For e-commerce, finance, organic social, SEO and the other 350+ Windsor.ai sourc
   - HubSpot: create contacts, companies, deals and tasks; update contacts and deals; log notes; associate records; manage list membership
   - Salesforce: create, update and delete records of any object; update or upsert records in bulk; add campaign members; convert leads
   - Pipedrive: create people, deals and activities; update people; move deals between stages; add notes and labels
-  - GoHighLevel: create and update contacts, tags, workflows and notes; create draft invoices
+  - GoHighLevel: create and update contacts; add and remove tags; add contacts to workflows or remove them; add and delete contact notes; create draft invoices
   - Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads and Microsoft Ads: pause and enable campaigns, set budgets, and the other write actions each platform's skill lists
   - Zoho CRM, ActiveCampaign and GA4 are read-only
 
