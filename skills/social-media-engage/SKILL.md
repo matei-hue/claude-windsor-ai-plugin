@@ -1,11 +1,11 @@
 ---
 name: social-media-engage
-description: "Handle comments, replies and reviews through Windsor.ai: read Instagram comments and reply to, comment on, hide, unhide or delete them; read the replies on the account's Threads posts and answer them; read YouTube comments and reply to, hold, reject or delete them; read TikTok comments and reply to, hide, unhide or delete them; reply to Facebook Page messages in Messenger; and read Google Business Profile reviews and publish or replace the owner's reply. Use when the user asks to answer comments, moderate spam, find unanswered comments, replies or reviews, or reply to a review. Read first, draft each reply, act only after an explicit yes. Facebook Page comments can be read but not answered here."
+description: "Handle comments, replies and reviews through Windsor.ai: read Instagram comments and reply to, comment on, hide, unhide or delete them; read the replies on the account's Threads posts and answer them; read YouTube comments and reply to, hold, reject or delete them; read TikTok comments and reply to, hide, unhide or delete them; reply to, hide or unhide Facebook Page comments; reply to Facebook Page messages in Messenger; and read Google Business Profile reviews and publish or replace the owner's reply. Use when the user asks to answer comments, moderate spam, find unanswered comments, replies or reviews, or reply to a review. Read first, draft each reply, act only after an explicit yes."
 ---
 
 # Comments, replies and reviews
 
-Read and answer comments, replies and reviews on connected accounts through Windsor.ai. Write actions exist for Instagram comments (`instagram`), Threads replies (`threads`), YouTube comments (`youtube`), TikTok comments (`tiktok_organic`), Facebook Page messages (`facebook_organic`) and Google Business Profile reviews (`google_my_business`). Facebook Page comments can be read but not answered, and LinkedIn Pages (`linkedin_organic`) reports comment counts only. Say so if asked to reply there. The exact set is whatever list_actions returns; never assume an action exists.
+Read and answer comments, replies and reviews on connected accounts through Windsor.ai. Write actions exist for Instagram comments (`instagram`), Threads replies (`threads`), YouTube comments (`youtube`), TikTok comments (`tiktok_organic`), Facebook Page comments and messages (`facebook_organic`) and Google Business Profile reviews (`google_my_business`). LinkedIn Pages (`linkedin_organic`) reports comment counts only; say so if asked to reply there. The exact set is whatever list_actions returns; never assume an action exists.
 
 ## Non-negotiable contract
 - Replies and comments are public and attributed to the account. Show the original comment, reply or review next to the exact reply text, and act only after an explicit yes.
@@ -33,6 +33,10 @@ Read and answer comments, replies and reviews on connected accounts through Wind
 1. Read comments with get_data on `tiktok_organic`: `comment_id`, `comment_video_id`, `comment_text`, `comment_username`, `comment_parent_id` and `comment_visibility`. The date range selects comments by the date their video was created, so use a range that covers the videos in question.
 2. Actions (check list_actions for the current schema): `reply_to_comment` (video_id, comment_id, message up to 1,200 characters; public, posted as the account), `hide_comment` and `unhide_comment` (video_id, comment_id; any comment, reversible) and `delete_comment` (comment_id; only the account's own comments and replies, permanent).
 3. Prefer hiding over deleting. TikTok can keep a comment hidden after its own moderation; `comment_visibility` shows the result.
+
+## Facebook Page comments
+1. Read comments with get_data on `facebook_organic`: `comment_id`, `comment_text`, `comment_timestamp`, `comment_parent_id`, `comment_reply_count`, `comment_is_hidden` and `post_id`. The read has no author field, so it cannot show whether a reply came from the Page or from someone else.
+2. Actions (check list_actions for the current schema): `reply_to_comment` (comment_id, message; public, posted as the Page), `hide_comment` (the comment stays visible only to its author and the author's friends) and `unhide_comment` (comment_id; reverses a hide). There is no action to delete someone else's comment; hide it instead.
 
 ## Facebook Page messages
 1. Read messages with get_data on `facebook_organic`: `message_id`, `message_text`, `message_from_id`, `message_from_name` and `message_timestamp`.
