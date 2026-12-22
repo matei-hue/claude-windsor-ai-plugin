@@ -5,7 +5,7 @@ description: Report, rank, compare, and trend web analytics performance across G
 
 # Web Analytics insights
 
-Read live web analytics data from Google Analytics 4 and Google Search Console through Windsor.ai and turn it
+Read web analytics data from Google Analytics 4 and Google Search Console through Windsor.ai and turn it
 into a clear report, ranking, comparison, or trend. The main connector ids for this area are googleanalytics4 (GA4), searchconsole (Google Search Console). Other sources in the same category work the same way; find their ids with get_connectors.
 
 ## Stay in scope
