@@ -17,7 +17,7 @@ For analytics, CRM, e-commerce and the other 350+ Windsor.ai sources, use the ma
   - Meta Ads: create campaigns, ad sets, image and video ads, lead forms, and website or lookalike audiences; duplicate ad sets; edit targeting, bids, ad copy and creative; set budgets and spend caps; boost posts; archive or delete
   - TikTok Ads: create campaigns, ad groups and ads from existing videos or TikTok posts; edit ad group targeting and bids and ad text, call to action, landing page and creative; set budgets
   - LinkedIn Ads: create campaign groups and campaigns (as drafts); set campaign and campaign group budgets, schedules and targeting; create ads from existing posts
-  - Microsoft Ads: create ad groups and responsive search ads; add, pause, rebid or remove keywords; set ad group bids; add or remove negative keywords; set daily budgets; build customer list audiences from emails and target or exclude them
+  - Microsoft Ads: create Search campaigns (paused), ad groups and responsive search ads; change bid strategies; add, pause, rebid or remove keywords; set ad group bids; add or remove negative keywords; set daily budgets; build customer list audiences from emails and target or exclude them
   - Amazon Ads (Sponsored Products): set daily budgets, keyword and product target bids and placement adjustments; add keywords and negative keywords; pause or archive keywords and targets
   - ChatGPT Ads: create campaigns, ad groups and chat card ads; set campaign spend limits
   - Every platform: pause or enable campaigns, and ad groups or ad sets where the platform supports it

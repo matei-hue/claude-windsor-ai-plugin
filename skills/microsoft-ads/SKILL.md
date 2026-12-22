@@ -1,6 +1,6 @@
 ---
 name: microsoft-ads
-description: Analyze and manage Microsoft Advertising (Bing Ads) through Windsor.ai. Use when the user asks about their Microsoft Ads performance, such as pulling campaign, ad group, keyword, or ad metrics (spend, impressions, clicks, CTR, CPC, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns or ad groups, or when they want to pause or enable a campaign, ad group or ad, change a campaign's daily budget, add, pause, rebid or remove keywords, set an ad group's max CPC bid, add or remove negative keywords, create an ad group or responsive search ad, or build, target or exclude a customer list audience. Do not use for other ad platforms (Google Ads, Meta/Facebook Ads, TikTok Ads, LinkedIn Ads, Amazon Ads, ChatGPT Ads), organic Bing or web search rankings, or website analytics.
+description: Analyze and manage Microsoft Advertising (Bing Ads) through Windsor.ai. Use when the user asks about their Microsoft Ads performance, such as pulling campaign, ad group, keyword, or ad metrics (spend, impressions, clicks, CTR, CPC, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns or ad groups, or when they want to pause or enable a campaign, ad group or ad, create a Search campaign, change a campaign's daily budget or bid strategy, add, pause, rebid or remove keywords, set an ad group's max CPC bid, add or remove negative keywords, create an ad group or responsive search ad, or build, target or exclude a customer list audience. Do not use for other ad platforms (Google Ads, Meta/Facebook Ads, TikTok Ads, LinkedIn Ads, Amazon Ads, ChatGPT Ads), organic Bing or web search rankings, or website analytics.
 ---
 
 # Microsoft Ads (Bing) via Windsor.ai
@@ -92,6 +92,21 @@ schemas, and treat the summary below as guidance, not gospel. They cover:
   PHRASE (default PHRASE); Microsoft Ads has no broad match negatives.
   Rejected keywords, such as duplicates, are skipped and listed. Removal does
   not touch shared negative keyword lists.
+- **Campaigns:** `create_campaign` creates a Search campaign with its own
+  daily budget (`name`, `budget_amount` in the major unit, `languages` such as
+  `["English"]` or `["All"]`). It is created **paused** unless `status` is
+  `enabled`. `bidding_strategy` defaults to `enhanced_cpc`; the others are
+  `maximize_clicks`, `maximize_conversions`, `target_cpa` (with `target_cpa`),
+  `target_roas` (with `target_roas` as a ratio, 4.0 = 400%) and
+  `maximize_conversion_value`, and all but `enhanced_cpc` and
+  `maximize_clicks` need an active conversion goal. It sets no locations, and
+  Microsoft serves a campaign without locations everywhere: keep it paused,
+  say so, and have the user add locations in Microsoft Advertising before it is
+  enabled. `set_campaign_bidding_strategy` switches a campaign's strategy or
+  changes its target; on a portfolio strategy it detaches the campaign, and a
+  switch removes an existing Max CPC ceiling. Both can return a spend preview:
+  show it and call again with its `confirmation_token` only after the user
+  approves it.
 - **Create:** `create_ad_group` in an existing Search campaign (by
   `campaign_id` or `campaign_name`), with an optional default `cpc_bid` in the
   major unit, and `language` (for example `English`) when the campaign sets no
@@ -141,8 +156,8 @@ schemas, and treat the summary below as guidance, not gospel. They cover:
   come from the `audience_id` field of the Audiences
   table. Performance Max campaigns take audiences only as exclusions.
 
-There are no campaign creation or ad editing actions on Microsoft Ads. A new
-ad group starts with no keywords: add them with `push_keywords` before
+There are no ad editing actions on Microsoft Ads: create a new ad and pause
+the old one. A new ad group starts with no keywords: add them with `push_keywords` before
 enabling it.
 
 Campaign and ad group status, budget, `set_max_cpc` and `create_ad_group`

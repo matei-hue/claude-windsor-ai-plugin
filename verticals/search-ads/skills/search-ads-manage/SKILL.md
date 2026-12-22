@@ -11,7 +11,7 @@ Make confirmed changes on Google Ads (`google_ads`) and Microsoft Ads (`bing`) t
 - `google_ads_create`, `google_ads_update`, `google_ads_delete`: run one Google Ads action each, named in `action`. Each tool's description lists its actions.
 - `microsoft_ads_create`, `microsoft_ads_update`, `microsoft_ads_delete`: the same for Microsoft Ads.
 - `google_ads_lookup`: read-only look-ups (`list_asset_group_assets`, `list_ad_assets`, `get_customer_match_upload_status`, `get_offline_conversion_upload_status`).
-- Each tool's description lists the actions it runs. Call an action with the tool that lists it, for example `rename_campaign`, `rename_ad_group` and `update_ad_group` with `google_ads_update`. Microsoft Ads has no campaign creation here: it creates ad groups and responsive search ads in existing campaigns.
+- Each tool's description lists the actions it runs. Call an action with the tool that lists it, for example `rename_campaign`, `rename_ad_group` and `update_ad_group` with `google_ads_update`. Microsoft Ads creates Search campaigns (`create_campaign`, paused by default and with no locations, so keep it paused until the user adds locations in Microsoft Advertising), ad groups and responsive search ads, and `set_campaign_bidding_strategy` changes a campaign's bid strategy.
 - `google_ads_upload_image_asset`: uploads JPEG or PNG images to the Google Ads asset library (see below).
 - `list_actions` with the connector gives the JSON schema of every action's `params`. Read it before building params; never guess them. The exact set of actions changes over time, so never assume an action exists.
 
