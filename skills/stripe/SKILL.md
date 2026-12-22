@@ -10,7 +10,7 @@ Stripe data and write actions are on the `stripe` connector.
 ## Reading
 - Call `get_connectors` for the connected account, then `get_fields` for field ids. Never guess field ids.
 - Fields come in tables: transaction (balance transactions; `reporting_category` tells charges, refunds, payouts and others apart, with amount, fee and net), balance, invoice, payout, refund, subscription, subscription_item and product. Keep one table per call. There is no customers or disputes table: disputes and dispute reversals are transaction rows (`reporting_category` dispute and dispute_reversal, with amount, fee and net), without the dispute reason or status.
-- Amounts may be in the minor unit (cents) depending on the field; check the field description in `get_fields` and convert before showing. Zero-decimal currencies such as JPY and KRW have no minor unit, so their amounts are whole units. Keep currencies separate.
+- Amounts may be in the minor unit (cents) depending on the field; check the field description in `get_fields` and convert before showing. Zero-decimal currencies such as JPY and KRW have no minor unit, so their amounts are whole units. UGX is the exception: Stripe sends and takes UGX with two decimal digits, so divide by 100 (500 is UGX 5). Keep currencies separate.
 - Say whether revenue is gross or net of fees and refunds.
 
 ## Write actions
