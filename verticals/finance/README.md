@@ -10,7 +10,7 @@ For ads, analytics, CRM, e-commerce and the other 350+ Windsor.ai sources, use t
 - **Make changes:**
   - Stripe: create customers, and start recurring subscriptions for existing customers
   - QuickBooks Online: create transactions and accounts, import up to 30 transactions at once, update transactions, change an expense's category, void invoices, payments, sales receipts and bill payments, delete transactions
-  - PayPal, Xero, Chargebee and Braintree are read-only
+  - Xero, PayPal, Chargebee and Braintree are read-only
 
 The current write actions per tool are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/mcp/write-actions/).
 
@@ -59,7 +59,7 @@ Claude loads these automatically when a request matches, or you can call them by
 
 ## Supported Tools
 
-Stripe · QuickBooks Online · PayPal · Xero · Chargebee · Braintree
+QuickBooks Online · Xero · Stripe · PayPal · Chargebee · Braintree
 
 ## Examples
 
