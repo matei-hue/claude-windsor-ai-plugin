@@ -1,11 +1,11 @@
 ---
 name: tiktok-ads
-description: Analyze and manage TikTok Ads through Windsor.ai. Use when the user asks about their TikTok Ads performance — pulling live campaign, ad group, or ad metrics (spend, impressions, clicks, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns — or when they want to pause or enable a campaign, ad group, or ad, change a campaign or ad group budget, create a campaign, ad group or ad from an existing video or TikTok post, rename a campaign, or change an ad group's targeting or bid or an ad's text, call to action, landing page or creative. Do not use for TikTok organic (that's the TikTok Organic connector — no ad or cost data there), or other ad platforms (Meta/Facebook, Google, LinkedIn, Microsoft Ads, Amazon Ads, ChatGPT Ads).
+description: Analyze and manage TikTok Ads through Windsor.ai. Use when the user asks about their TikTok Ads performance — pulling campaign, ad group, or ad metrics (spend, impressions, clicks, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns — or when they want to pause or enable a campaign, ad group, or ad, change a campaign or ad group budget, create a campaign, ad group or ad from an existing video or TikTok post, rename a campaign, or change an ad group's targeting or bid or an ad's text, call to action, landing page or creative. Do not use for TikTok organic (that's the TikTok Organic connector — no ad or cost data there), or other ad platforms (Meta/Facebook, Google, LinkedIn, Microsoft Ads, Amazon Ads, ChatGPT Ads).
 ---
 
 # TikTok Ads via Windsor.ai
 
-Windsor.ai exposes live TikTok Ads data (read) and campaign, ad group and ad
+Windsor.ai exposes TikTok Ads data (read) and campaign, ad group and ad
 management actions (write) through MCP tools. The connector id is `tiktok`.
 Pass `tiktok` as the connector on every tool call; the Windsor.ai server
 serves all connectors, so it is never implied.
@@ -134,7 +134,7 @@ Budget mechanics:
   daily budget, are updated through TikTok's Smart+ endpoints by the same
   `set_campaign_budget` and `set_ad_group_budget` actions, and a Smart+ ad
   group budget change takes effect immediately.
-- Budget, bid and targeting changes, and changes that turn spend on (enabling
+- Budget and bid changes, and changes that turn spend on (enabling
   a campaign, ad group or ad), can come back first as a preview with a
   `confirmation_token`. Show the preview, and only after the user approves it
   call `execute_action` again with that token.
