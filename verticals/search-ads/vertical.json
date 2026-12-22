@@ -51,7 +51,6 @@
     "(via `get_data`)": "(via `microsoft_ads_report`)",
     "the `get_data` field": "the report field",
     "`get_data`": "the report tool of this platform (`google_ads_report` or `microsoft_ads_report`)",
-    "call `execute_action` again with that token": "call the same tool again with the same arguments and that token",
     "`execute_action` reports": "the update tool reports",
     "`execute_action`": "this platform's create, update or delete tool",
     "Google Ads, Microsoft Ads, Meta Ads, TikTok Ads, LinkedIn Ads and Amazon Ads": "Google Ads, Microsoft Ads and Yahoo! JAPAN Ads",
