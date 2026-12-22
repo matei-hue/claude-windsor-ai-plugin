@@ -41,8 +41,8 @@
   "commands": [],
   "agents": [],
   "replacements": {
-    "Do not use for Amazon Ads (not served here) or other stores.": "Do not use for Amazon Ads (use amazon-ads), Amazon Vendor Central or other stores.",
     "- Reports across stores -> /ecommerce-insights": "- Ad spend against sales, ACoS and TACoS -> /retail-ads-insights",
-    "/windsor-connect": "/retail-ads-get-started"
+    "/windsor-connect": "/retail-ads-get-started",
+    "Do not use for Amazon Ads spend and campaigns (those are on the `amazon_ads` connector; use /windsor-insights) or other stores.": "Do not use for Amazon Ads spend and campaigns (those are on the `amazon_ads` connector; use the amazon-ads skill or /retail-ads-insights) or other stores."
   }
 }

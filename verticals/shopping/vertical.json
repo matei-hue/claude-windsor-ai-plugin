@@ -54,11 +54,6 @@
     "organic, which have their own connectors; route organic questions there.": "organic, which this plugin's server does not serve: for organic posts and\nPage or profile insights, point the user to the main Windsor.ai plugin.",
     "/ecommerce-insights": "/shopping-insights",
     "/ecommerce-manage": "/shopping-manage",
-    "/windsor-manage": "/shopping-manage",
-    "`windsor-manage`": "`shopping-manage`",
-    "/windsor-insights": "/shopping-insights",
-    "/windsor-optimize": "/wasted-product-spend",
-    "/windsor-connect": "/shopping-get-started",
-    "from a connected Google Sheet they name, ": ""
+    "/windsor-connect": "/shopping-get-started"
   }
 }
