@@ -31,7 +31,7 @@ The set changes over time. Call `list_actions` for the connector before every ch
 
 ## Rules that prevent wrong writes
 - Budgets and bids are absolute values in the currency's major unit (`0.75` is 0.75, not cents). To raise by 20 percent, read the current value, compute each new amount and list them.
-- Actions that start or raise spend can come back as a preview with a `confirmation_token` first: on Amazon Ads `enable_campaign`, `set_campaign_budget`, `set_keyword_bid`, `set_target_bid`, `add_keywords`, `remove_negative_keywords`, `set_keyword_state` and `set_placement_bid_adjustments`, and on Amazon DSP `update_campaign`. Never treat the preview as the change.
+- Any action can come back as a preview with a `confirmation_token` instead of running; `affects_spend` in `list_actions` marks the ones that can, for example on Amazon Ads `enable_campaign`, `set_campaign_budget`, `set_keyword_bid`, `set_target_bid`, `add_keywords`, `remove_negative_keywords`, `set_keyword_state` and `set_placement_bid_adjustments`, and on Amazon DSP `update_campaign`. Never treat the preview as the change.
 - New Amazon keywords from `add_keywords` start enabled and spend at once. Say this in the confirmation.
 - Archiving an Amazon keyword or target with `set_keyword_state` cannot be undone. Use `paused` unless the user asks to archive, and say this in the confirmation.
 - Removing a negative keyword lets the term match again and can raise spend.
