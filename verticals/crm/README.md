@@ -66,7 +66,7 @@ Claude loads these automatically when a request matches, or you can call them by
 |-------|------------|
 | `/crm-get-started` | Sign in, connect or reconnect a CRM, first report |
 | `/crm-insights` | Reports, comparisons and trends across CRMs |
-| `/crm-manage` | Confirmed changes in HubSpot, Salesforce, Pipedrive and GoHighLevel |
+| `/crm-manage` | Confirmed changes in GoHighLevel, HubSpot, Salesforce and Pipedrive |
 | `/hubspot`, `/salesforce`, `/pipedrive`, `/gohighlevel` | CRM-specific fields and write actions |
 
 ## Agent

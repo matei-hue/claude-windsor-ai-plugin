@@ -50,7 +50,7 @@ Claude loads these automatically when a request matches, or you can call them by
 |-------|------------|
 | `/finance-get-started` | Sign in, connect a payment or accounting tool, first report |
 | `/finance-insights` | Reports, rankings, comparisons and trends across finance sources |
-| `/finance-manage` | Confirmed changes in Stripe and QuickBooks |
+| `/finance-manage` | Confirmed changes in QuickBooks and Stripe |
 | `/stripe`, `/quickbooks` | Tool-specific fields and write actions |
 
 ## Agent
