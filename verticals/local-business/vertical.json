@@ -1,0 +1,51 @@
+{
+  "name": "windsor-local-business",
+  "displayName": "Windsor.ai for Local Business",
+  "version": "0.1.0",
+  "repository": "https://github.com/windsor-ai/claude-windsor-local-business-plugin",
+  "description": "Run the online presence of a local business, or of every location an agency manages, from Claude through Windsor.ai. Report on Google Business Profile views on Search and Maps, calls, direction requests, website clicks, bookings and the search keywords that find each location, with reviews, ratings and reply rates. Answer Google reviews, publish local posts and keep hours, holiday hours, services and photos current after you approve. Add Instagram, TikTok, Facebook Pages and YouTube results to the same location report, and publish to Instagram and Facebook Pages.",
+  "marketplaceDescription": "Windsor.ai for Local Business: Google Business Profile calls, directions, reviews and listing updates, with Instagram, TikTok, Facebook Pages and YouTube, per location in Claude.",
+  "keywords": [
+    "local-business",
+    "local-seo",
+    "google-business-profile",
+    "google-maps",
+    "google-reviews",
+    "review-replies",
+    "reputation-management",
+    "multi-location",
+    "local-posts",
+    "instagram",
+    "tiktok",
+    "facebook-pages",
+    "youtube",
+    "agency",
+    "mcp"
+  ],
+  "mcp": {
+    "server": "windsor-local-business",
+    "url": "https://mcp.windsor.ai/social_media/",
+    "description": "Windsor.ai for Local Business: Google Business Profile, Instagram, TikTok, Facebook Pages and YouTube data, review replies, local posts and listing updates"
+  },
+  "skills": [
+    "google-business-profile",
+    "instagram",
+    "tiktok-organic",
+    "facebook-organic",
+    "youtube",
+    "social-media-insights",
+    "social-media-publish",
+    "social-media-engage"
+  ],
+  "commands": [
+    "review-replies",
+    "social-report",
+    "publish-post",
+    "comment-inbox"
+  ],
+  "agents": [],
+  "replacements": {
+    "/windsor-connect": "/local-business-get-started",
+    "use /windsor-insights.": "use the main Windsor.ai plugin or connector."
+  }
+}
