@@ -3,7 +3,7 @@
   "displayName": "Windsor.ai for CRM & Pipeline",
   "version": "0.1.0",
   "repository": "https://github.com/windsor-ai/windsor-ai-crm-pipeline-cursor-plugin",
-  "description": "Connect your CRM, your ad accounts and Google Analytics 4 from Claude through Windsor.ai, and see which campaigns your deals came from. Report cost per lead, cost per opportunity and cost per won deal by campaign, closed-won revenue against ad spend per channel, the funnel from impressions to won deals, pipeline by stage and win rate by source. Works with Meta Ads, Google Ads, GA4, TikTok Ads, LinkedIn Ads, Microsoft Ads, GoHighLevel, HubSpot, Salesforce, Pipedrive, Zoho CRM and ActiveCampaign. Pause campaigns or set budgets on the ad platforms, and update CRM records in GoHighLevel, HubSpot, Salesforce and Pipedrive.",
+  "description": "Connect your CRM, your ad accounts and Google Analytics 4 from Claude through Windsor.ai, and see which campaigns your deals came from. Report cost per lead, cost per opportunity and cost per won deal by campaign, closed-won revenue against ad spend per channel, the funnel from impressions to won deals, pipeline by stage and win rate by source. Works with Meta Ads, GA4, Google Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads, GoHighLevel, HubSpot, Salesforce, Pipedrive, Zoho CRM and ActiveCampaign. Pause campaigns or set budgets on the ad platforms, and update CRM records in GoHighLevel, HubSpot, Salesforce and Pipedrive.",
   "marketplaceDescription": "Windsor.ai for CRM & Pipeline: match Meta Ads, Google Ads, TikTok Ads and LinkedIn Ads spend and GA4 sessions to leads, deals and won revenue in GoHighLevel, HubSpot, Salesforce and Pipedrive.",
   "keywords": [
     "crm",
