@@ -5,12 +5,12 @@ description: Report, rank, compare, and trend organic search and website traffic
 
 # Organic traffic insights
 
-Read organic search and website data through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. This plugin connects Google Search Console (`searchconsole`), Google Analytics 4 (`googleanalytics4`), Google Business Profile (`google_my_business`), Bing Webmaster Tools (`bing_webmaster`), PageSpeed Insights (`google_pagespeed`), Semrush (`semrush`), Ahrefs (`ahrefs`), SE Ranking (`seranking`) and Serpstat (`serpstat`). Every data and action tool takes one of these connector slugs.
+Read organic search and website data through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. This plugin connects Google Analytics 4 (`googleanalytics4`), Google Search Console (`searchconsole`), Google Business Profile (`google_my_business`), Bing Webmaster Tools (`bing_webmaster`), PageSpeed Insights (`google_pagespeed`), Semrush (`semrush`), Ahrefs (`ahrefs`), SE Ranking (`seranking`) and Serpstat (`serpstat`). Every data and action tool takes one of these connector slugs.
 
 ## Resolve scope and time
 - Call `get_connectors` first. If the source the question needs is not connected, hand off to /organic-traffic-get-started. If several sites, properties or locations match, ask which one.
 - Read field ids from `get_fields` for the chosen connector, and `get_options` for date-filter columns and connector options. Never guess ids or field names.
-- Use the date range the user gave. If none, use last_28d for Search Console (it matches the Search Console UI) and last_30d otherwise, and state which one you used.
+- Use the date range the user gave. If none, use last_28d (it matches the Search Console UI) and state it. When one answer combines Search Console and GA4, or compares two sources, use the same dates for both.
 
 ## Choose the smallest useful read
 - Top queries or pages -> Search Console `query` or `page` with `clicks`, `impressions`, `ctr` and `position`, ranked by clicks unless told otherwise.
