@@ -165,11 +165,12 @@ schemas, and treat the summary below as a guide. They cover:
   `bid_modifier` is a **multiplier, not a percent**: `1.2` bids 20% more, `0.7`
   30% less, the range is 0.1 to 10.0, `0` opts the campaign out of the device
   and `null` removes the adjustment. Search and Shopping campaigns have no
-  CONNECTED_TV. The effect depends on the bidding strategy: under Manual CPC
-  they apply in full, while the Smart Bidding strategies (Maximize
-  conversions, Target CPA, Target ROAS and Maximize conversion value) ignore
-  every value except `0` (opt out). For those four, say that a value such as
-  `1.2` has no effect, and offer only the opt-out.
+  CONNECTED_TV. The effect depends on the bidding strategy. Under Manual CPC
+  and Maximize clicks they apply to the bids. Under Target CPA they change the
+  CPA target for that device: `1.2` sets a target 20% higher on that device,
+  not a 20% higher bid. Target ROAS, Maximize conversions and Maximize
+  conversion value accept only `0` (opt out of the device). For those three,
+  say that a value such as `1.2` has no effect, and offer only the opt-out.
   Google may refuse adjustments on Performance Max and Smart
   campaigns.
 - **Shopping product groups** (Standard Shopping, not Performance Max; Manual

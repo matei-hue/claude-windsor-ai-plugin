@@ -13,7 +13,7 @@ Read paid social data through Windsor.ai and turn it into a clear report, rankin
 - Use the date range the user gave. If none, use a sensible preset (last_30d, this_month, last_7d) and state which one you used. To include today, use a preset ending in T (last_7dT, this_monthT).
 
 ## Choose the smallest useful read
-- Platform comparison -> one get_data call per connector with a small shared field set (date or campaign plus spend, impressions, clicks, conversions, conversion value), then compare in the answer and say the numbers are platform-reported.
+- Platform comparison -> one get_data call per connector with a small shared field set (date or campaign plus spend, impressions, clicks, and each platform's own conversion and value fields from the platform notes below), then compare in the answer and say the numbers are platform-reported.
 - Best or worst item -> the entity field (campaign, ad set or ad group, ad) plus the ranking metric; name the metric used. If "best" or "worst" has no metric, ask which one.
 - Trend -> date plus the metric over the preset; report direction and magnitude.
 - Efficiency -> compute from the raw fields (CPA = spend / conversions; ROAS = conversion value / spend; CTR = clicks / impressions; CPM = spend / impressions x 1,000); never average a rate across rows, compute it from summed totals and say when a denominator is zero.
@@ -28,7 +28,8 @@ Read paid social data through Windsor.ai and turn it into a clear report, rankin
 
 ## Platform notes
 - Meta Ads: there is no single conversions field. Pick the action field for the result the user means (for example `actions_purchase` and `action_values_purchase`, or `actions_lead`) and name it.
-- LinkedIn Ads: conversions depend on the Insight Tag or Conversions API setup; zero conversions with steady spend can mean tracking, not performance.
+- LinkedIn Ads: read `campaign_objective_type` and pick the result by objective: `oneclickleads` for lead generation, `externalwebsiteconversions` and `conversionvalueinlocalcurrency` for website conversions. `externalwebsiteconversions` counts post-click and post-view conversions; the generic `conversions` counts only post-view conversions, so do not use it. Website conversions depend on the Insight Tag or Conversions API setup; zero conversions with steady spend can mean tracking, not performance.
+- TikTok Ads: `conversions` counts each ad group's own optimization event. Read `campaign_optimization_goal`, group results by it and never add conversions across goals. Use the goal's own metric where there is one: `complete_payment` and `total_complete_payment_rate` for purchases, `form` for website leads, `onsite_form` for instant form leads.
 - Pinterest Ads: the ad level is the promoted pin: its name is `pin_promotion_name` and its status `pin_promotion_status` (there is no `ad_name`). `impressions`, `clicks`, `ctr` and `cpm` count paid and earned activity together; use the paid-only fields such as `impressions_paid` (confirm them in get_fields) for paid rates, and say which you used. `roas` is a percent field.
 - Snapchat Ads: the ad set level is the ad squad. Budgets are readable only per ad squad (`ad_squad_daily_budget`, `ad_squad_lifetime_budget`), not per campaign.
 
