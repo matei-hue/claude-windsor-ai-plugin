@@ -1,12 +1,12 @@
 ---
 name: finance-insights
-description: Report, rank, compare, and trend finance performance across Stripe, QuickBooks, PayPal, Xero, Chargebee, and Braintree through Windsor.ai. Use when the user asks about revenue, charges, refunds, payouts, fees, subscriptions and MRR, invoices, and balances. Do not use to change anything, to connect an account, or to schedule exports - route those to the sibling skills.
+description: Report, rank, compare, and trend finance performance across QuickBooks, Xero, Stripe, PayPal, Chargebee, and Braintree through Windsor.ai. Use when the user asks about revenue, charges, refunds, payouts, fees, subscriptions and MRR, invoices, and balances. Do not use to change anything, to connect an account, or to schedule exports - route those to the sibling skills.
 ---
 
 # Finance insights
 
-Read finance data from Stripe, QuickBooks, PayPal, Xero, Chargebee, and Braintree through Windsor.ai and turn it
-into a clear report, ranking, comparison, or trend. The main connector ids for this area are stripe, quickbooks, paypal_transaction (PayPal), xero, chargebee, braintree. Other sources in the same category work the same way; find their ids with get_connectors.
+Read finance data from QuickBooks, Xero, Stripe, PayPal, Chargebee, and Braintree through Windsor.ai and turn it
+into a clear report, ranking, comparison, or trend. The main connector ids for this area are quickbooks, xero, stripe, paypal_transaction (PayPal), chargebee, braintree. Other sources in the same category work the same way; find their ids with get_connectors.
 
 ## Stay in scope
 - Use this skill for metrics, rankings, comparisons, trends, and breakdowns of revenue, charges, refunds, payouts, fees, subscriptions and MRR, invoices, and balances across account, charge or transaction, subscription, and invoice.
@@ -28,7 +28,7 @@ into a clear report, ranking, comparison, or trend. The main connector ids for t
 ## Accuracy guardrails
 - State the currency and whether amounts are gross or net of fees and refunds.
 - Accounting periods (Xero, QuickBooks) and payment timestamps (Stripe, PayPal, Braintree) do not line up exactly; say so when reconciling.
-- This skill is read-only. Stripe and QuickBooks have write actions; route any change to /finance-manage.
+- This skill is read-only. QuickBooks and Stripe have write actions; route any change to /finance-manage.
 - If a field the user wants is not in get_fields, say so rather than substituting a different metric.
 - If "best", "top", or "worst" lacks a metric, ask which metric should define the ranking.
 
