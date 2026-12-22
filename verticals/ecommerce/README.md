@@ -1,6 +1,6 @@
 # Windsor.ai for E-commerce
 
-Report on and update your stores, marketplaces and shopping feeds from Claude through [Windsor.ai](https://windsor.ai): Shopify, Amazon Seller Central, WooCommerce, BigCommerce, Klaviyo and Google Merchant Center. The plugin connects only these sources, so its skills, commands and agent stay on e-commerce work.
+Report on and update your shopping feeds, marketplaces and stores from Claude through [Windsor.ai](https://windsor.ai): Google Merchant Center, Amazon Seller Central, Shopify, WooCommerce, Klaviyo and BigCommerce. The plugin connects only these sources, so its skills, commands and agent stay on e-commerce work.
 
 For ads, analytics, CRM, finance and the other 350+ Windsor.ai sources, use the main [Windsor.ai plugin](https://github.com/windsor-ai/claude-windsor-ai-plugin). The main plugin also covers these sources, so install one or the other: with both, Claude sees two copies of the same tools.
 
@@ -63,7 +63,7 @@ Claude loads these automatically when a request matches, or you can call them by
 
 ## Supported Platforms
 
-Shopify · Amazon Seller Central · WooCommerce · BigCommerce · Klaviyo · Google Merchant Center
+Google Merchant Center · Amazon Seller Central · Shopify · WooCommerce · Klaviyo · BigCommerce
 
 ## Examples
 

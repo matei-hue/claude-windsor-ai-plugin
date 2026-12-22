@@ -9,10 +9,15 @@ Campaign performance for the last 30 days (or the range the user gives) across e
 
 ## Instructions
 
-1. Call `get_connectors` and list the connected ad accounts. If the user named a platform or account, report on that one only. If there are more than five accounts or several clients, delegate to the portfolio-analyst agent.
-2. For each connector, call `get_fields` and pick the campaign name and id, spend, impressions, reach (where the platform has it), clicks, conversions and conversion value fields (for Meta Ads, the action fields for the result that matters, such as `actions_purchase` or `actions_lead`).
+1. Call `get_connectors` and list the connected ad accounts. If the user named a platform or account, report on that one only. With many accounts, keep this report: pass all accounts of a connector in one `get_data` call and split by account only if the result is truncated. Do not delegate to portfolio-analyst, whose health review uses its own period and drills into campaigns only for flagged accounts.
+2. For each connector, call `get_fields` and pick the account id, account name and currency fields, the campaign name and id, spend, impressions, reach (where the platform has it), clicks, and each platform's own conversion and value fields:
+   - Meta Ads: the action fields for the result that matters, such as `actions_purchase` and `action_values_purchase`, or `actions_lead`. Name them in the report.
+   - LinkedIn Ads: `externalwebsiteconversions` and `conversionvalueinlocalcurrency`. Its generic `conversions` counts only post-view conversions.
+   - Pinterest Ads: `impressions_paid` and `clickthrough_paid` instead of `impressions` and `clicks`, which also count earned activity, plus `total_conversions` and `total_conversions_value`.
+   - TikTok Ads: `conversions` counts each ad group's own optimization event, which can differ between campaigns. For purchases use `complete_payment` and `total_complete_payment_rate` (website purchase value).
+   - Snapchat Ads: `conversion_purchases` and `conversion_purchases_value`.
 3. Call `get_data` once per connector with those fields and the date range.
-4. Show one markdown table per account, sorted by spend descending: campaign, spend, impressions, clicks, CTR, conversions, cost per conversion, ROAS. Compute the ratios from the raw fields.
-5. End with a totals line per currency. Never add amounts across currencies, and note that conversions are platform-reported with different attribution windows.
+4. Show one markdown table per account, sorted by spend descending: campaign, spend, impressions, reach (where the platform returns it), clicks, CTR, conversions, cost per conversion, ROAS. Compute CTR, cost per conversion and ROAS from the raw fields, never from a platform's ratio field, and show ROAS as a ratio (2.5x). Read reach over the whole period, not by day.
+5. End with a totals line per currency. Never add amounts across currencies, and note that conversions are platform-reported with different attribution windows. Leave reach out of the totals: it is not additive across campaigns or rows, because the same person can be reached by several.
 
 If a connector does not return one of these fields, leave that column out for it and say so.

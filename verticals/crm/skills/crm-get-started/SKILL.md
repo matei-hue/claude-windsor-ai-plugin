@@ -1,6 +1,6 @@
 ---
 name: crm-get-started
-description: "Set up Windsor.ai for CRM and get to a first answer: sign in to the Windsor.ai CRM MCP server, connect or reconnect HubSpot, Salesforce, Pipedrive, GoHighLevel, Zoho CRM or ActiveCampaign, resolve which account a request means, and run a first pipeline report. Use when the user has just installed the plugin, says \"set up\", \"get started\" or \"connect my CRM\", sees no data, or hits a sign-in or permission error."
+description: "Set up Windsor.ai for CRM and get to a first answer: sign in to the Windsor.ai CRM MCP server, connect or reconnect GoHighLevel, HubSpot, Salesforce, Pipedrive, Zoho CRM or ActiveCampaign, resolve which account a request means, and run a first pipeline report. Use when the user has just installed the plugin, says \"set up\", \"get started\" or \"connect my CRM\", sees no data, or hits a sign-in or permission error."
 ---
 
 # Get started with Windsor.ai for CRM

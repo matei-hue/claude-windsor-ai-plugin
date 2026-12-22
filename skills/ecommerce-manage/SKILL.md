@@ -14,9 +14,10 @@ Make confirmed changes on connected stores and feeds through Windsor.ai. Write a
 
 ## Workflow
 1. Call `get_connectors` to find the store or feed; ask if several match.
-2. Resolve the target with a `get_data` read (name plus id fields) so the change points at an id, not a name.
+2. Resolve the target with a `get_data` read (name plus id fields) so the change points at an id, not a name. If several items match, for example the same title or SKU in two stores or two listings, list them and ask which one.
+   When the user names the target by performance ("pause the worst product", "discount the slowest sellers"), first read the metric for every candidate in the same store and period, rank them, show the ranking, and let the user confirm which items it names. If the metric is not given, ask which one defines worst or best.
 3. Call `list_actions` for the connector and build the params from the returned JSON schema.
-4. Show the item, its id, the old and new values, and ask for confirmation.
+4. Show the store or account, the item, its id, the old and new values, and ask for confirmation.
 5. After an explicit yes, call `execute_action` once and report the result.
 
 ## Rules that prevent wrong writes
@@ -28,7 +29,7 @@ Make confirmed changes on connected stores and feeds through Windsor.ai. Write a
 - A WooCommerce coupon from `create_coupon` works at checkout as soon as it exists, and can be changed or deleted only in the store admin.
 - WooCommerce order status refunded records a full refund but returns no money through the payment gateway, and a later status change does not undo it (delete the refund in the store admin).
 - Amazon `update_listing` can change the price, business price and quantity discounts; `bullet_points` replaces the whole list; success means Amazon accepted the update for processing, not that it is live.
-- Deleting a Google Merchant Center product from a primary API data source removes the whole product from Shopping ads and free listings; from a supplemental source it removes only that source's values. Name the product, its id and the data source in the confirmation.
+- Deleting a Google Merchant Center product from a primary API data source removes the whole product from Shopping ads and free listings; from a supplemental source it removes only that source's values and the product stays live. Name the product, its id, the data source and whether it is primary or supplemental in the confirmation, and state that exact outcome. After the call, report the outcome for that source type, never "product deleted" for a supplemental source.
 - Price, stock and status changes on Shopify and WooCommerce are live in the store at once; Shopify DRAFT or ARCHIVED and WooCommerce draft or private hide the product from shoppers.
 - If `execute_action` reports that write actions are not enabled for the account, send the user to https://onboard.windsor.ai/app/settings/account to turn them on, then retry after they confirm.
 - If it reports a missing permission, hand off to /windsor-connect to reconnect the account. For Shopify, every write needs a write scope that only a store connected with its own Shopify app can grant, so the store must be connected through its own Shopify app.

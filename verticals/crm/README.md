@@ -1,6 +1,6 @@
 # Windsor.ai for CRM
 
-Report on and update your CRM from Claude through [Windsor.ai](https://windsor.ai): HubSpot, Salesforce, Pipedrive, GoHighLevel, Zoho CRM and ActiveCampaign. The plugin connects only your CRM accounts, so its skills, commands and agent stay on sales and pipeline work.
+Report on and update your CRM from Claude through [Windsor.ai](https://windsor.ai): GoHighLevel, HubSpot, Salesforce, Pipedrive, Zoho CRM and ActiveCampaign. The plugin connects only your CRM accounts, so its skills, commands and agent stay on sales and pipeline work.
 
 For ads, analytics, e-commerce and the other 350+ Windsor.ai sources, use the main [Windsor.ai plugin](https://github.com/windsor-ai/claude-windsor-ai-plugin). The main plugin also covers these CRMs, so install one or the other: with both, Claude sees two copies of the same tools.
 
@@ -66,7 +66,7 @@ Claude loads these automatically when a request matches, or you can call them by
 |-------|------------|
 | `/crm-get-started` | Sign in, connect or reconnect a CRM, first report |
 | `/crm-insights` | Reports, comparisons and trends across CRMs |
-| `/crm-manage` | Confirmed changes in HubSpot, Salesforce, Pipedrive and GoHighLevel |
+| `/crm-manage` | Confirmed changes in GoHighLevel, HubSpot, Salesforce and Pipedrive |
 | `/hubspot`, `/salesforce`, `/pipedrive`, `/gohighlevel` | CRM-specific fields and write actions |
 
 ## Agent

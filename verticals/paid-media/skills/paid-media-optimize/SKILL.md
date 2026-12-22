@@ -8,11 +8,12 @@ description: "Find and fix wasted ad spend across Meta Ads, Google Ads, TikTok A
 Find spend that is not paying off, show the evidence, and apply the fixes the user approves.
 
 ## 1. Scope
-- Call `get_connectors` and list the connected ad accounts. Ask which accounts to include if there are several; default to all. If there are more than five accounts or several clients, delegate the read to the portfolio-analyst agent instead of reading them all here.
+- Call `get_connectors` and list the connected ad accounts. Ask which accounts to include if there are several; default to all. With many accounts, keep the read here: pass all accounts of a connector in one `get_data` call and split by account only if the result is truncated. Do not delegate to portfolio-analyst, whose review drills into campaigns only for flagged accounts, so it would miss zero-conversion items.
 - Use the last 30 days unless the user gives a range. State the currency per account and never sum across currencies.
 
 ## 2. Find waste, per platform
-For each ad connector, read field ids from `get_fields` first, then call `get_data` with the account id, name and currency fields, campaign (and ad set or ad group) name and id, spend, clicks, impressions, and the platform's own conversion field from the field map in the paid-media-insights skill: Microsoft Ads `conversions_qualified` (its `conversions` is deprecated and reads zero), LinkedIn Ads `externalwebsiteconversions`, Amazon Ads the Sponsored Products conversions of one attribution window. For Meta Ads pick the action field for the result that matters (for example `actions_purchase`) and name it. Keep each item with its account, so every proposed change names the account it applies to.
+For each ad connector, read field ids from `get_fields` first, then call `get_data` with the account id, name and currency fields, campaign (and ad set or ad group) name and id, spend, clicks, impressions, and the platform's own conversion field from the field map in the paid-media-insights skill: Microsoft Ads `conversions_qualified` (its `conversions` is deprecated and reads zero), LinkedIn Ads by campaign objective (`campaign_objective_type`): `oneclickleads` for lead generation campaigns, `externalwebsiteconversions` for website conversion campaigns, TikTok Ads `conversions` with `campaign_optimization_goal`, comparing cost per conversion only between campaigns with the same goal, Amazon Ads the Sponsored Products conversions of one attribution window. For Meta Ads pick the action field for the result that matters (for example `actions_purchase`) and name it. For ChatGPT Ads (`openai_ads`), `conversions` follows the `attribution_window` option, and its default, `legacy`, leaves out view-through conversions. Set it (for example `options={"attribution_window": "30d_click_1d_view"}`, which matches OpenAI Ads Manager) and name the window before you treat zero conversions as waste. Keep each item with its account, so every proposed change names the account it applies to.
+- **Tracking check first:** if every item on an account, or on a whole platform, shows zero conversions while spend continued, suspect broken tracking (a removed pixel, a changed conversion action or a disconnected lead form) and report that instead of proposing cuts. Compare with the previous period to see when conversions stopped.
 - **Zero-conversion spend:** items with spend above zero and no conversions, sorted by spend.
 - **Expensive conversions:** items whose cost per conversion (spend / conversions) is more than twice the account average; show both numbers.
 - **Search terms (Google Ads):** hand off to `/search-terms` for the negative keyword flow.
@@ -32,4 +33,4 @@ Present one table per account: item, spend, conversions, cost per conversion, su
 ## Hand-offs
 - Reporting only -> /paid-media-insights
 - Other changes (new campaigns, bids, targeting) -> /paid-media-manage
-- More than five accounts or several clients at once -> portfolio-analyst agent
+- A health review across many clients or brands (not a list of fixes) -> portfolio-analyst agent

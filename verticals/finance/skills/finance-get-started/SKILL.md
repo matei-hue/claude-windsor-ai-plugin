@@ -1,6 +1,6 @@
 ---
 name: finance-get-started
-description: "Set up Windsor.ai for Finance and get to a first answer: sign in to the Windsor.ai finance MCP server, connect or reconnect Stripe, QuickBooks, PayPal, Xero, Chargebee or Braintree, resolve which account a request means, and run a first revenue report. Use when the user has just installed the plugin, says \"set up\", \"get started\" or \"connect Stripe\", sees no data, or hits a sign-in or permission error."
+description: "Set up Windsor.ai for Finance and get to a first answer: sign in to the Windsor.ai finance MCP server, connect or reconnect QuickBooks, Xero, Stripe, PayPal, Chargebee or Braintree, resolve which account a request means, and run a first revenue report. Use when the user has just installed the plugin, says \"set up\", \"get started\" or \"connect Stripe\", sees no data, or hits a sign-in or permission error."
 ---
 
 # Get started with Windsor.ai for Finance
