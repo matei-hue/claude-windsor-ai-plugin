@@ -60,8 +60,8 @@ Common requests → recipe:
 
 Watch out: most Google Ads money fields (spend, cost, `budget_amount`) are in
 the account currency (state it if known); fields ending in `_micros`, and
-`recommended_budget_amount`, `keyword_average_cpc` and `top_of_page_bid_*`,
-are in micros. Check the field description. Conversions can be fractional. If a field the user wants isn't in
+`recommended_budget_amount`, `total_amount`, `keyword_average_cpc` and
+`top_of_page_bid_*`, are in micros. Check the field description. Conversions can be fractional. If a field the user wants isn't in
 `get_fields`, say so rather than substituting a different metric.
 
 ## 3. Managing campaigns (write actions)
@@ -150,8 +150,8 @@ schemas, and treat the summary below as a guide. They cover:
   are created **paused** unless `status` is `enabled`.
   `create_image_ad` makes 1 to 20 fixed-size banner ads, one per image, with
   one `final_url`: images come as `image_asset_ids` from `upload_image_asset`
-  (for a local file, upload it with `upload_image_asset` first; neither Display
-  action takes a file from the chat), each at most 150 KB in one of Google's
+  or as JPEG or PNG files sent through `upload_files` (each file goes to the
+  asset library first), each at most 150 KB in one of Google's
   fixed sizes (300x250, 728x90, 320x50, 160x600, 970x250 and others; the action
   description lists them all). The images are checked before anything is created, and an ad
   Google refuses is reported while the others are still created.
@@ -159,7 +159,8 @@ schemas, and treat the summary below as a guide. They cover:
   `long_headline` (90), `descriptions` (1 to 5, 90), `business_name` (25),
   `final_url`, and at least one landscape (1.91:1, from 600x314) and one square
   (1:1, from 300x300) image, at most 15 together, as asset ids from
-  `upload_image_asset`; logos are optional.
+  `upload_image_asset` or as JPEG or PNG files sent through `upload_files`;
+  logos are optional, and square logos are taken as asset ids only.
 - **Device bid adjustments:** `set_device_bid_modifier` (needs `campaign_id`,
   `device` DESKTOP, MOBILE, TABLET or CONNECTED_TV, and `bid_modifier`).
   `bid_modifier` is a **multiplier, not a percent**: `1.2` bids 20% more, `0.7`
@@ -235,7 +236,7 @@ Budget mechanics:
   instead (`4.0` means 400%). Reported
   fields such as `spend`, `cost`, `cpc` and `cost_per_conversion` are already
   in currency units. Fields whose id ends in `_micros`, and
-  `recommended_budget_amount`, `keyword_average_cpc` and
+  `recommended_budget_amount`, `total_amount`, `keyword_average_cpc` and
   `top_of_page_bid_low` / `top_of_page_bid_high`, are in micros.
 - `set_campaign_budget` / targets set an **absolute** value, not a delta. To
   "raise by 20%", read the current value first, compute the new absolute
