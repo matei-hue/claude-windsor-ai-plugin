@@ -10,7 +10,7 @@ Manage and analyze Google Ads, Meta Ads, Instagram, TikTok Ads, LinkedIn Ads and
 - **Combine sources:** ad spend next to GA4 sessions, CRM deals or Shopify orders
 - **Use the data in code:** seed dashboards, generate fixtures and TypeScript types, build data pipelines
 
-Claude shows every change and waits for your yes before it runs. New Google Ads and Meta Ads campaigns, ad groups, ad sets and ads are created paused by default, and new LinkedIn Ads creatives are created as drafts.
+Claude shows every change and waits for your yes before it runs. New Google Ads and Meta Ads campaigns, ad groups, ad sets and ads are created paused by default, and new LinkedIn Ads campaign groups, campaigns and creatives are created as drafts unless you ask for an active status.
 
 ## Installation
 
