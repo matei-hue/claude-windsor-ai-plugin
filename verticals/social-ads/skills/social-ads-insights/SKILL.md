@@ -5,7 +5,7 @@ description: "Report, rank, compare, and trend paid social performance across Me
 
 # Social ads insights
 
-Read live paid social data through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. This plugin connects only paid social platforms: Meta Ads (`facebook`), TikTok Ads (`tiktok`), LinkedIn Ads (`linkedin`), Pinterest Ads (`pinterest`) and Snapchat Ads (`snapchat`). Every data and action tool takes one of these connector slugs.
+Read paid social data through Windsor.ai and turn it into a clear report, ranking, comparison, or trend. This plugin connects only paid social platforms: Meta Ads (`facebook`), TikTok Ads (`tiktok`), LinkedIn Ads (`linkedin`), Pinterest Ads (`pinterest`) and Snapchat Ads (`snapchat`). Every data and action tool takes one of these connector slugs.
 
 ## Resolve scope and time
 - Call get_connectors first. It lists connected ad accounts per connector with their options and supported actions. If the platform is not connected, hand off to /social-ads-get-started instead of guessing. If several accounts match, ask which one, unless the user asked about all accounts, all clients, every brand, or more than five accounts. In that case delegate to the portfolio-analyst agent.
