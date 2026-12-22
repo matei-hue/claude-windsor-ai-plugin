@@ -7,7 +7,7 @@ description: Contacts that share an email or a phone number, and contacts with n
 
 1. Call `get_connectors` and pick the connected CRM. Ask if several are connected.
 2. Read field ids with `get_fields` (contact id, name, email, phone, created date, owner) and call `get_data` for all contacts, or the segment the user names. Check for truncated or paginated results before claiming full coverage.
-3. Group contacts by lowercased email and by phone number with spaces and symbols removed. List each group with two or more contacts, oldest first.
+3. Group contacts by lowercased email and by phone number with spaces and symbols removed. Skip empty or missing emails and phones when grouping, so contacts without a value never form a group. List each group with two or more contacts, oldest first.
 4. List contacts with no email separately.
 
 This command never merges or deletes anything. If the user wants to update a contact, hand off to the crm-manage skill.
