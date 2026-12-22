@@ -116,10 +116,14 @@ status and the campaign spend limit), to pause or delete an ad, or to change
 ad group bids or targeting after creation. If the user asks for one, say so and
 offer the read that supports the decision instead.
 
-Budget changes, creates, and changes that turn spend on (enabling a campaign or
-ad group) can come back first as a preview with a `confirmation_token`. Show the
-preview, and only after the user approves it call `execute_action` again with
-that token.
+Any action can come back as a preview with a `confirmation_token` instead of
+running. The `affects_spend` flag in `list_actions` shows which ones can, such
+as budget changes, creates, and enabling a campaign or ad group. When a result
+carries a `confirmation_token`, nothing has changed yet. Show the preview and
+wait for an explicit yes to it. Then call `execute_action` again with the same
+connector, action, account and params plus the token. The token is valid for
+10 minutes and one call. Report the change as done only from the result of
+that second call.
 
 Write workflow, every time:
 

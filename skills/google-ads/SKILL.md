@@ -260,12 +260,16 @@ Write workflow, every time:
    budget for campaign X to €50.00 (50000000 micros)?".
 4. Only after an explicit yes, call `execute_action` and report the result,
    including anything the platform returned.
-5. Budget, bid and target changes (cuts included) and changes that turn spend
-   on (enabling an item, or creating one with an active or enabled status) can
-   come back as a preview with a `confirmation_token` instead of running.
-   Nothing has changed yet. Show the preview, and only after the user approves
-   it call `execute_action` again with the same arguments plus the token.
-   Report a change as done only after the call that ran it.
+5. Any action can come back as a preview with a `confirmation_token` instead
+   of running. The `affects_spend` flag in `list_actions` shows which ones
+   can: budget, bid and target changes (cuts included), enabling or creating
+   items, and others such as `update_campaign_settings`,
+   `set_ad_schedule` and `create_conversion_action`. When a result carries a
+   `confirmation_token`, nothing has changed yet. Show the preview and wait
+   for an explicit yes to it. Then call `execute_action` again with the same
+   connector, action, account and params plus the token. The token is valid
+   for 10 minutes and one call. Report the change as done only from the
+   result of that second call.
 
 If the user says "pause the worst campaign", first do the read + ranking, then
 name the specific campaign and confirm before pausing; don't pause based on the totals alone.
