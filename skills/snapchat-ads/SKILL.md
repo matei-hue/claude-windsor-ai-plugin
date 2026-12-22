@@ -19,10 +19,10 @@ Swipes are Snapchat's clicks. Purchases come from the Snap Pixel or Conversions 
 ## Write actions
 Call `list_actions` for `snapchat` and build params from the returned schema. Today it offers:
 - `pause_campaign`, `enable_campaign`, `pause_ad_squad`, `enable_ad_squad`, `pause_ad`, `enable_ad`
-- `set_campaign_budget`: sets the campaign's daily budget
+- `set_campaign_budget`: sets the campaign's daily budget; Snapchat requires at least 20 and at least a quarter of the sum of the campaign's ad squad budgets
 - `set_ad_squad_budget`: keeps the ad squad's budget type, daily or lifetime; Snapchat requires a daily budget of at least 5
 
-Amounts are in the account currency's major unit (50.00 means fifty, not micros). Budgets are absolute: read the current value, compute the new amount and confirm it before calling `execute_action`. There are no create actions.
+Amounts are in the account currency's major unit (50.00 means fifty, not micros). Budgets are absolute: compute the new amount and confirm it before calling `execute_action`. Ad squad budgets can be read (`ad_squad_daily_budget`, `ad_squad_lifetime_budget`), but no field returns a campaign's budget: for a relative campaign change such as "raise it by 20%", ask the user for the current campaign budget. There are no create actions.
 
 ## Hand-offs
 - Cross-platform reports -> /windsor-insights

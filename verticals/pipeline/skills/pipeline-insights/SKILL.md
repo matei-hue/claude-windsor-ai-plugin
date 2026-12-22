@@ -23,7 +23,7 @@ Windsor.ai moves data; it does not model attribution. Match records yourself and
 ## Metrics
 - Cost per lead = spend / leads; cost per opportunity = spend / deals created; cost per won deal = spend / deals won; ROAS = won revenue / spend. Compute from summed totals, and say when a denominator is zero.
 - Use the CRM's closed-won amount as revenue, in the period of the close date. Do not add platform-reported conversions to CRM outcomes; their attribution windows differ.
-- Keep currencies separate. Ad accounts and the CRM may use different currencies; never add across them.
+- Keep currencies separate. Ad accounts and the CRM may use different currencies; never add across them. Compute ROAS and the cost ratios only when the ad spend and the CRM amounts are in the same currency. Otherwise show spend and revenue side by side in their own currencies and leave the ratio out, saying why.
 - For a full funnel, read impressions and clicks from the ad platforms, sessions and key events from GA4 by source and campaign, and leads, deals and won deals from the CRM. Show the rate between each step.
 
 ## For a larger join

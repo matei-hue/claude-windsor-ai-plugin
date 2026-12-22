@@ -1,6 +1,6 @@
 # Windsor.ai for Finance
 
-Report on payments, subscriptions and accounting from Claude through [Windsor.ai](https://windsor.ai): Stripe, QuickBooks, PayPal, Xero, Chargebee and Braintree. The plugin connects only these sources, so its skills, commands and agent stay on finance work.
+Report on payments, subscriptions and accounting from Claude through [Windsor.ai](https://windsor.ai): QuickBooks, Xero, Stripe, PayPal, Chargebee and Braintree. The plugin connects only these sources, so its skills, commands and agent stay on finance work.
 
 For ads, analytics, CRM, e-commerce and the other 350+ Windsor.ai sources, use the main [Windsor.ai plugin](https://github.com/windsor-ai/claude-windsor-ai-plugin). The main plugin also covers these sources, so install one or the other: with both, Claude sees two copies of the same tools.
 
