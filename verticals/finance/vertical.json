@@ -36,7 +36,6 @@
   "commands": [],
   "agents": [],
   "replacements": {
-    "/windsor-connect": "/finance-get-started",
-    "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector."
+    "/windsor-connect": "/finance-get-started"
   }
 }
