@@ -6,8 +6,8 @@ description: Products in Google Ads, Microsoft Ads and Meta Ads catalog ads that
 # /wasted-product-spend
 
 1. Run the reads of `/product-performance` steps 1 and 2 for the last 30 days, or the range the user gives.
-2. List the products with spend and zero conversions, highest spend first, then the products whose cost per conversion is more than twice their account's average, with both numbers.
-3. Mark as "check first" instead: products with fewer clicks than the account needs on average for one conversion (its total clicks divided by its total conversions), and products the user calls new or seasonal.
+2. List the products with spend and zero purchase conversions, highest spend first, then the products whose cost per purchase is more than twice their account's average cost per purchase, with both numbers. Compare only the same result type: a product's figures labelled "all conversion goals (mixed)" are compared only with the account's mixed average, and say so.
+3. Mark as "check first" instead: products with fewer clicks than the account needs on average for one conversion (its total clicks divided by its total purchase conversions), and products the user calls new or seasonal.
 4. For the other products, check the feed in Merchant Center (`product_id`, `product_price`, `product_benchmark_price`, `product_availability`, `product_aggregated_status`): a price above the benchmark or a product that is out of stock explains the spend better than the ad.
 5. Propose fixes as a numbered list with platform, account, product, id and the exact change, using only what the platform can do here:
    - Google Ads Standard Shopping: exclude the product or lower its bid in the product group (`subdivide_product_group` to exclude it, `update_product_group_bids` to lower its bid; bids need Manual CPC and are in micros).
