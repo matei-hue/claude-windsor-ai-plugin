@@ -5,7 +5,7 @@ description: Analyze HubSpot CRM and marketing data through Windsor.ai. Use when
 
 # HubSpot via Windsor.ai
 
-Windsor.ai exposes live HubSpot CRM and marketing data (read only) through MCP
+Windsor.ai exposes HubSpot CRM and marketing data (read only) through MCP
 tools. The connector id is `hubspot`. Pass `hubspot` as the connector on every tool call; the Windsor.ai server
 serves all connectors, so it is never implied.
 

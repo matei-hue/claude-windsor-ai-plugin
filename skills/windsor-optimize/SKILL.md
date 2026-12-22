@@ -24,7 +24,7 @@ Present one table per account: item, spend, conversions, cost per conversion, su
 ## 4. Apply only what is approved
 - Wait for an explicit yes to the exact list. Partial approval is fine.
 - Call `list_actions` for each connector and build params from the returned schema (`pause_campaign`, `pause_adset`, `set_campaign_budget` and similar; the live set is what `list_actions` returns). Google Ads budgets are in micros; show both values.
-- Call `execute_action` once per approved change and report what changed, before and after, and anything the platform rejected.
+- Call `execute_action` once per approved change. Budget, bid and target changes (cuts included) and changes that turn on spend can come back as a preview with a `confirmation_token` instead of running: nothing has changed yet. The user already approved this exact change, so call `execute_action` again with the same arguments plus the token. Report a change as done only after the call that ran it, with the values before and after and anything the platform rejected.
 - If write actions are not enabled for the account, send the user to https://onboard.windsor.ai/app/settings/account and retry after they confirm.
 
 ## Hand-offs

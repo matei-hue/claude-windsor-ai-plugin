@@ -13,7 +13,7 @@ For ads, analytics, CRM, e-commerce and the other 350+ Windsor.ai sources, use t
 - **Manage a Google Business Profile listing:** opening hours, holiday hours, temporary closure, description, website, phone numbers, categories, attributes, services, service area, address and photos
 - **Report:** reach, views, engagement, saves, shares, reposts, follower growth and watch time by account, post or video; Reels watch time and skip rate on Instagram, Reels plays on Facebook, Shorts on YouTube; best posts per platform; Google Business Profile views, calls, direction requests and ratings
 
-Claude shows every post, reply and listing change and waits for your yes before it runs. Posts and replies are public as soon as they run. TikTok has no scheduled posts, photo posts or stories. The current write actions per platform are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/windsor-mcp/write-actions/).
+Claude shows every post, reply and listing change and waits for your yes before it runs. Posts and replies are public as soon as they run, except a scheduled Facebook Page post and a YouTube video, which gets the privacy status you choose (private by default) and an optional publish time. TikTok has no scheduled posts, photo posts or stories. The current write actions per platform are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/windsor-mcp/write-actions/).
 
 ## Installation
 

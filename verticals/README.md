@@ -18,6 +18,7 @@ verticals/<vertical>/
   README.md            the vertical's README, copied as is
   LISTING.md           the Claude directory listing copy for its connector
   skills/<name>/       skills that exist only in this vertical
+  commands/, agents/   commands and agents that exist only in this vertical
 ```
 
 `replacements` in `vertical.json` map hand-offs that only make sense in the
@@ -43,3 +44,4 @@ not ship.
 | Vertical | Endpoint | Repository |
 |----------|----------|------------|
 | `social-media` | `https://mcp.windsor.ai/social_media` | https://github.com/windsor-ai/claude-windsor-social-media-plugin |
+| `paid-media` | `https://mcp.windsor.ai/paid_media` | https://github.com/windsor-ai/claude-windsor-paid-media-plugin |
