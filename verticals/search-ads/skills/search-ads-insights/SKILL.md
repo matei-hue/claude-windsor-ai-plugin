@@ -5,7 +5,7 @@ description: Report, rank, compare and trend search ads performance in Google Ad
 
 # Search ads insights
 
-Read live search ads data through Windsor.ai and turn it into a clear report, ranking, comparison or trend.
+Read search ads data through Windsor.ai and turn it into a clear report, ranking, comparison or trend.
 
 ## The tools on this server
 - `google_ads_report`, `microsoft_ads_report`, `yahoo_japan_ads_report`: read any fields of one platform. Call `get_fields` with the connector (`google_ads`, `bing`, `yahoo_japan`) first; field ids must come from it.
