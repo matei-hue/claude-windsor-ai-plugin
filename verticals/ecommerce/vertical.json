@@ -3,8 +3,8 @@
   "displayName": "Windsor.ai for E-commerce",
   "version": "0.1.0",
   "repository": "https://github.com/windsor-ai/claude-windsor-ecommerce-plugin",
-  "description": "Report on and update your stores, marketplaces and shopping feeds from Claude through Windsor.ai: Shopify, Amazon Seller Central, WooCommerce, BigCommerce, Klaviyo and Google Merchant Center. Ask about sales, orders, average order value, top products, stock, Amazon sales by ASIN, Merchant Center product issues and Klaviyo revenue. Update Shopify products and inventory, fulfill orders, create and end discounts, manage collections and tags, update Amazon listings and prices, update WooCommerce products and orders and create coupons, create Klaviyo flows and change their status, and add, update and delete Google Merchant Center products.",
-  "marketplaceDescription": "Windsor.ai for E-commerce: report on and update Shopify, Amazon Seller Central, WooCommerce, BigCommerce, Klaviyo and Google Merchant Center from Claude.",
+  "description": "Report on and update your shopping feeds, marketplaces and stores from Claude through Windsor.ai: Google Merchant Center, Amazon Seller Central, Shopify, WooCommerce, Klaviyo and BigCommerce. Ask about Merchant Center product issues, Amazon sales by ASIN, sales, orders, average order value, top products, stock and Klaviyo revenue. Add, update and delete Google Merchant Center products, update Amazon listings and prices, update Shopify products, inventory, discounts, collections and tags and fulfill orders, update WooCommerce products and orders and create coupons, and create Klaviyo flows and change their status.",
+  "marketplaceDescription": "Windsor.ai for E-commerce: report on and update Google Merchant Center, Amazon Seller Central, Shopify, WooCommerce, Klaviyo and BigCommerce from Claude.",
   "keywords": [
     "ecommerce",
     "online-store",
@@ -26,7 +26,7 @@
   "mcp": {
     "server": "windsor-ecommerce",
     "url": "https://mcp.windsor.ai/ecommerce/",
-    "description": "Windsor.ai for E-commerce: Shopify, Amazon Seller Central, WooCommerce, BigCommerce, Klaviyo and Google Merchant Center data and write actions"
+    "description": "Windsor.ai for E-commerce: Google Merchant Center, Amazon Seller Central, Shopify, WooCommerce, Klaviyo and BigCommerce data and write actions"
   },
   "skills": [
     "ecommerce-insights",
@@ -42,9 +42,12 @@
   "replacements": {
     "/windsor-connect": "/ecommerce-get-started",
     "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector.",
-    " Other sources in the same category work the same way; find their ids with get_connectors.": " This server serves only these six stores, marketplaces and feeds.",
-    "serves all connectors, so it is never implied.": "serves several sources, so it is never implied.",
+    "serves all connectors, so it is never implied.": "serves several stores and feeds, so it is never implied.",
+    "Other sources in the same category work the same way; find their ids with get_connectors.": "This plugin's server serves only these six stores, marketplaces and feeds; for others, point the user to the main Windsor.ai plugin or connector.",
     "If the user asks to pause, enable, change a budget or bid, or update a record, use /ecommerce-manage instead.": "If the user asks to create, update, fulfill or delete something, use /ecommerce-manage instead.",
-    "to connect an account, or to schedule exports - route those to the sibling skills.": "to connect an account (ecommerce-get-started), or to schedule exports (main Windsor.ai plugin)."
+    "to connect an account, or to schedule exports - route those to the sibling skills.": "to connect an account (ecommerce-get-started), or to schedule exports (main Windsor.ai plugin).",
+    "(those are on the `amazon_ads` connector; use /windsor-insights)": "(not served by this plugin; point the user to the Windsor.ai for Paid Media plugin or the main Windsor.ai plugin)",
+    "(those come from Google Ads, not Merchant Center)": "(those come from Google Ads, which this plugin does not serve; point the user to the Windsor.ai for Paid Media plugin or the main Windsor.ai plugin)",
+    "ROAS come from Google Ads (`google_ads`), which this server may not serve:\nif `get_connectors` does not list it, point the user to the main Windsor.ai\nplugin or connector.": "ROAS come from Google Ads, which this plugin does not serve: point the user\nto the Windsor.ai for Paid Media plugin or the main Windsor.ai plugin."
   }
 }

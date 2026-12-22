@@ -8,14 +8,14 @@ description: "Find and fix wasted paid social spend across Meta Ads, TikTok Ads,
 Find spend that is not paying off, show the evidence, and apply the fixes the user approves.
 
 ## 1. Scope
-- Call `get_connectors` and list the connected ad accounts. Ask which accounts to include if there are several; default to all. If there are more than five accounts or several clients, delegate the read to the portfolio-analyst agent instead of reading them all here.
+- Call `get_connectors` and list the connected ad accounts. Ask which accounts to include if there are several; default to all. With many accounts, keep this workflow: pass all accounts of a connector in one `get_data` call and split by account only if the result is truncated. Do not delegate to portfolio-analyst, which drills into campaigns only for flagged accounts, at most ten, and would miss zero-conversion items.
 - Use the last 30 days unless the user gives a range. State the currency per account and never sum across currencies.
 
 ## 2. Find waste, per platform
-For each ad connector, read field ids from `get_fields` first, then call `get_data` with campaign (and ad set or ad group, and ad) name and id, spend, impressions, clicks and conversions. For Meta Ads pick the action field for the result that matters (for example `actions_purchase` or `actions_lead`) and name it.
+For each ad connector, read field ids from `get_fields` first, then call `get_data` with the account id, name and currency fields, campaign (and ad set or ad group, and ad) name and id, spend, impressions, clicks, and the platform's own conversion field. For Meta Ads pick the action field for the result that matters (for example `actions_purchase` or `actions_lead`) and name it. For LinkedIn Ads use `externalwebsiteconversions`: its generic `conversions` counts only post-view conversions and would make converting campaigns look like waste. For Pinterest Ads use `impressions_paid` and `clickthrough_paid`, since `impressions` and `clicks` also count earned activity. For TikTok Ads, `conversions` counts each ad group's own optimization event; name it. For Snapchat Ads use `conversion_purchases`. Keep each item with its account, so every proposed change names the account it applies to.
 - **Zero-conversion spend:** items with spend above zero and no conversions, sorted by spend.
 - **Expensive conversions:** items whose cost per conversion (spend / conversions) is more than twice the account average; show both numbers.
-- **Creative fatigue (Meta Ads):** ads whose frequency rose and CTR fell over the period. Read reach and frequency over the whole period or by `year_week_iso`, never by summing daily rows. Propose pausing the ad or refreshing its creative.
+- **Creative fatigue (Meta Ads):** ads whose frequency rose and CTR fell. One whole-period read gives a single value of each and cannot show a direction, so read ad-level impressions, clicks and frequency by `year_week_iso`, or for the current and the previous period, and flag an ad only when frequency went up and CTR went down between the first and the last week or between the two periods; show both pairs of numbers. Never sum daily reach or average daily frequency. Propose pausing the ad or refreshing its creative.
 - **Audience overlap is not readable here.** If the user asks, say so rather than guessing.
 - Ignore items with too little data to judge (for example under 1,000 impressions) and say so.
 - If conversions are zero on every item while spend continues, suspect tracking (pixel, Insight Tag, Conversions API) before proposing pauses.
@@ -32,4 +32,4 @@ Present one table per account: item, spend, conversions, cost per conversion, su
 ## Hand-offs
 - Reporting only -> /social-ads-insights
 - Other changes (new campaigns, audiences, targeting) -> /social-ads-manage
-- More than five accounts or several clients at once -> portfolio-analyst agent
+- A health check across several clients, without changes -> portfolio-analyst agent

@@ -48,7 +48,6 @@
     "serves all connectors, so it is never implied.": "serves several sources, so it is never implied.",
     "New posts follow the social-media-publish skill and review replies follow the social-media-engage skill.": "Draft a new post or review reply in the business's voice and show it word for word before publishing; /review-replies handles reviews without a reply.",
     "/web-analytics-insights": "/organic-traffic-insights",
-    "/windsor-connect": "/organic-traffic-get-started",
-    "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector."
+    "/windsor-connect": "/organic-traffic-get-started"
   }
 }

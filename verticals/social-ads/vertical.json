@@ -65,6 +65,7 @@
     "/windsor-insights": "/social-ads-insights",
     "propose pauses, budget cuts or negative keywords": "propose pauses or budget cuts",
     ", cost per conversion more than twice the account average, and, for Google Ads, search terms worth excluding.": " and cost per conversion more than twice the account average.",
-    " Also flag campaigns limited by budget that convert below the account's average cost, where impression-share fields exist in `get_fields`.": ""
+    " Also flag campaigns limited by budget that convert below the account's average cost, where impression-share fields exist in `get_fields`.": "",
+    " Microsoft Ads `conversions_qualified` and `revenue`,": ""
   }
 }
