@@ -15,7 +15,7 @@ For Meta, TikTok, LinkedIn and Amazon Ads, analytics, CRM, e-commerce and the ot
   - Google Ads: create Search, Display and Performance Max campaigns, ad groups, asset groups, responsive search ads and assets; add, update and remove keywords and negative keywords; set budgets, bidding strategies, portfolio strategies, max CPC, CPC ceilings, target CPA and ROAS; change networks, locations, languages, ad schedules, device bids, tracking templates and URL suffixes; manage conversion actions, Customer Match lists and product groups; upload image assets
   - Microsoft Ads: create Search campaigns (paused), ad groups and responsive search ads; change bid strategies; add, update and remove keywords and negative keywords; set budgets and max CPC; pause or enable campaigns, ad groups and ads; build customer list audiences and attach, exclude or detach them
 
-Most new items are created paused; a new Google Ads asset group or ad asset can serve as soon as its campaign does. Budget, bid and target changes, cuts included, and changes that turn on spend come back as a preview that you approve before they run.
+Most new items are created paused; a new Google Ads asset group or ad asset can serve as soon as its campaign does. Changes that can affect spend, such as budget, bid and target changes (cuts included), enabling, and audience, schedule and network changes, can come back as a preview that you approve before they run.
 
 ## What the Server's Tools Can Do
 
