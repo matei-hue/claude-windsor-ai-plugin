@@ -33,8 +33,9 @@ connected and the request is ambiguous, ask which account.
 ## 2. Reading performance data
 
 1. Call `get_fields` for `tiktok` to get valid field ids (e.g. campaign_name,
-   ad_group_name, ad_name, date, spend, impressions, clicks, conversions, ROAS,
-   CPA — use the exact ids returned, not these examples).
+   ad_group_name, ad_name, date, spend, impressions, clicks, conversions,
+   cost_per_conversion, complete_payment_roas — use the exact ids returned, not
+   these examples).
 2. If the analysis needs attribution or segmentation controls, call
    `get_options` to see the connector's options and valid values.
 3. Call `get_data` with:
