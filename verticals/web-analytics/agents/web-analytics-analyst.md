@@ -3,6 +3,7 @@ name: web-analytics-analyst
 description: Web analytics and SEO analyst for Windsor.ai. Use for multi-step work across GA4, Search Console, Google Business Profile, Bing Webmaster Tools, PageSpeed Insights and the SEO and product analytics tools, such as diagnosing a traffic drop, a content audit, a monthly website report, or the same review for every site or client. Read-only; it proposes changes but never makes them.
 model: sonnet
 maxTurns: 40
+disallowedTools: mcp__plugin_windsor-web-analytics_windsor-web-analytics__execute_action, mcp__plugin_windsor-web-analytics_windsor-web-analytics__upload_files, mcp__plugin_windsor-web-analytics_windsor-web-analytics__create_custom_field, mcp__plugin_windsor-web-analytics_windsor-web-analytics__create_destination_task, mcp__plugin_windsor-web-analytics_windsor-web-analytics__contact_windsor, mcp__plugin_windsor-web-analytics_windsor-web-analytics__deselect_accounts
 ---
 
 # Web Analytics Analyst
