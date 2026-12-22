@@ -135,10 +135,15 @@ Budget mechanics:
   daily budget, are updated through TikTok's Smart+ endpoints by the same
   `set_campaign_budget` and `set_ad_group_budget` actions, and a Smart+ ad
   group budget change takes effect immediately.
-- Budget and bid changes, and changes that turn spend on (enabling
-  a campaign, ad group or ad), can come back first as a preview with a
-  `confirmation_token`. Show the preview, and only after the user approves it
-  call `execute_action` again with that token.
+- Any action can come back as a preview with a `confirmation_token` instead
+  of running. The `affects_spend` flag in `list_actions` shows which ones can:
+  budget changes, enabling a campaign, ad group or ad, and others such as
+  `update_ad_group` (targeting and bids). When a result carries a
+  `confirmation_token`, nothing has changed yet. Show the preview and wait for
+  an explicit yes to it. Then call `execute_action` again with the same
+  connector, action, account and params plus the token. The token is valid
+  for 10 minutes and one call. Report the change as done only from the result
+  of that second call.
 
 Write workflow — every time:
 
