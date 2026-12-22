@@ -12,7 +12,7 @@ Get the user from a fresh install to a first real answer in as few steps as poss
 - If `/mcp` does not list `windsor-paid-media`, the plugin is not loaded: ask them to run `/plugin` and check that the plugin is enabled, then restart Claude Code.
 
 ## 2. See what is connected
-- Call `get_connectors` with include_not_yet_connected=True. List the connected ad accounts per platform, and which of the seven platforms (Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads, Amazon Ads, ChatGPT Ads) have no account yet.
+- Call `get_connectors` with include_not_yet_connected=True. List the connected ad accounts per platform, and which of the seven platforms (Meta Ads, Google Ads, TikTok Ads, Amazon Ads, LinkedIn Ads, Microsoft Ads, ChatGPT Ads) have no account yet.
 - If nothing is connected, ask which platform matters most and continue with step 3.
 
 ## 3. Connect or reconnect an ad account

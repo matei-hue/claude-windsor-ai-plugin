@@ -20,7 +20,7 @@ For organic posts, comments and Page insights, use the [Windsor.ai for Social Me
   - Snapchat Ads: pause or enable campaigns, ad squads and ads; set campaign and ad squad budgets
   - Every platform: pause or enable campaigns, ad sets or ad groups, and ads
 
-Changes to budgets and bids, Meta and TikTok targeting changes, and changes that turn on spend come back from Windsor.ai as a preview that you approve before anything runs. New campaigns, ad sets, ad groups and ads on Meta Ads and TikTok Ads are created paused, and new LinkedIn Ads creatives as drafts. The current write actions per platform are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/mcp/write-actions/).
+Changes to budgets and bids, Meta and TikTok targeting changes, and changes that turn on spend come back from Windsor.ai as a preview that you approve before anything runs. New campaigns, ad sets, ad groups and ads on Meta Ads and TikTok Ads are created paused, and new LinkedIn Ads campaign groups, campaigns and creatives as drafts. The current write actions per platform are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/mcp/write-actions/).
 
 ## Installation
 
