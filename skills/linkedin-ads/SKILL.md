@@ -85,8 +85,15 @@ below as guidance:
   one out to keep it, pass `[]` to clear it) and keeps the rest of its
   targeting; the result gives the ids that restore the previous audiences. LinkedIn
   refuses a change to the included audiences of a campaign that has them in
-  several AND groups; use `set_campaign_targeting` for that campaign, which
-  replaces its whole audience.
+  several AND groups. `set_campaign_targeting` can change that campaign, but
+  it replaces the whole targeting, so first read the campaign's current
+  `targeting_include_*` and `targeting_exclude_*` fields (locations, locales,
+  industries, titles, audiences and the rest) and send every existing facet
+  and exclusion again together with the change. These fields do not show how
+  the facets are split into AND groups, so the rebuilt targeting can be
+  broader or narrower than before: show the user the full include and exclude
+  lists before and after, say this, and offer Campaign Manager as the safer
+  route.
   `delete_audience` permanently deletes a list-upload audience of the account,
   and LinkedIn refuses it while an active campaign uses the audience.
 

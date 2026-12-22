@@ -39,4 +39,5 @@ Lead with the requested result, then state the source and property, the time win
 ## Hand-offs
 - Connecting a source -> /web-analytics-get-started
 - Google Business Profile posts, reviews and listing edits -> /google-business-profile
+- Recurring, scheduled or automated exports -> the main Windsor.ai plugin or connector
 - Multi-step analysis or a review across many sites -> web-analytics-analyst agent

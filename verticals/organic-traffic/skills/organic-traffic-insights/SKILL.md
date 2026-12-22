@@ -10,7 +10,7 @@ Read organic search and website data through Windsor.ai and turn it into a clear
 ## Resolve scope and time
 - Call `get_connectors` first. If the source the question needs is not connected, hand off to /organic-traffic-get-started. If several sites, properties or locations match, ask which one.
 - Read field ids from `get_fields` for the chosen connector, and `get_options` for date-filter columns and connector options. Never guess ids or field names.
-- Use the date range the user gave. If none, use last_28d (it matches the Search Console UI) and state it. When one answer combines Search Console and GA4, or compares two sources, use the same dates for both.
+- Use the date range the user gave. If none, use the 28 days that end 3 days before today, so Search Console's incomplete newest days are left out, and state the dates. When one answer combines Search Console and GA4, or compares two sources, use the same explicit `date_from` and `date_to` for both.
 
 ## Choose the smallest useful read
 - Top queries or pages -> Search Console `query` or `page` with `clicks`, `impressions`, `ctr` and `position`, ranked by clicks unless told otherwise.

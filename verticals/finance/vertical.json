@@ -36,10 +36,6 @@
   "commands": [],
   "agents": [],
   "replacements": {
-    "/windsor-connect": "/finance-get-started",
-    "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector.",
-    " Other sources in the same category work the same way; find their ids with get_connectors.": " This server serves only these six payment and accounting sources.",
-    "serves all connectors, so it is never implied.": "serves several sources, so it is never implied.",
-    "to connect an account, or to schedule exports - route those to the sibling skills.": "to connect an account (finance-get-started), or to schedule exports (main Windsor.ai plugin)."
+    "/windsor-connect": "/finance-get-started"
   }
 }
