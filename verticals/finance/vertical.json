@@ -2,7 +2,7 @@
   "name": "windsor-finance",
   "displayName": "Windsor.ai for Finance",
   "version": "0.1.0",
-  "repository": "https://github.com/windsor-ai/windsor-ai-finance-cursor-plugin",
+  "repository": "https://github.com/windsor-ai/claude-windsor-finance-plugin",
   "description": "Report on payments, subscriptions and accounting from Claude through Windsor.ai: QuickBooks, Xero, Stripe, PayPal, Chargebee and Braintree. Ask about revenue, refunds, fees, payouts, MRR and churn, unpaid and overdue invoices, and expenses by category. Create, import, update, recategorize, void and delete QuickBooks transactions, and create Stripe customers and subscriptions.",
   "marketplaceDescription": "Windsor.ai for Finance: report on QuickBooks, Xero, Stripe, PayPal, Chargebee and Braintree, and update QuickBooks and Stripe, from Claude.",
   "keywords": [

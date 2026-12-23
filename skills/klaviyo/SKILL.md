@@ -1,6 +1,6 @@
 ---
 name: klaviyo
-description: Analyze Klaviyo email and SMS performance and manage flows through Windsor.ai. Use when the user asks about their Klaviyo campaigns, flows, lists, or metrics — opens, clicks, conversions, revenue, unsubscribes — or wants to create a flow or change a flow's status (draft / manual / live). Do not use for other email platforms (Mailchimp, Brevo, …), ad campaigns, or writing email copy.
+description: "Analyze Klaviyo email and SMS performance and manage flows through Windsor.ai. Use when the user asks about their Klaviyo campaigns, flows, lists, or metrics: opens, clicks, conversions, revenue, unsubscribes, or wants to create a flow or change a flow's status (draft / manual / live). Do not use for other email platforms (Mailchimp, Brevo, ...), ad campaigns, or writing email copy."
 ---
 
 # Klaviyo via Windsor.ai
@@ -11,7 +11,7 @@ serves all connectors, so it is never implied.
 
 Golden rules:
 
-- **Never guess field, account, action, or option names** — get them from
+- **Never guess field, account, action, or option names**: get them from
   `get_fields`, `get_connectors`, `list_actions`, and `get_options`. Call those
   first.
 - **Reads are safe; setting a flow live starts sending real messages.** Only call
@@ -26,7 +26,7 @@ help the user connect: `get_connector_authorization_url` (or
 
 ## 2. Reading performance
 
-1. `get_fields` for `klaviyo` — campaign, flow, list, and metric fields (opens,
+1. `get_fields` for `klaviyo`: campaign, flow, list, and metric fields (opens,
    clicks, conversions, revenue, unsubscribes, added-to-cart, subject, status).
    Use the exact ids returned.
 2. `get_data` with the fields, target `account`(s), and a date range
@@ -38,14 +38,14 @@ help the user connect: `get_connector_authorization_url` (or
 
 Call `list_actions` first for exact ids/schemas. Klaviyo exposes:
 
-- **`create_flow`** — create a flow from a trigger (metric event or list-add)
+- **`create_flow`**: create a flow from a trigger (metric event or list-add)
   plus a graph of steps (time-delay, send-email referencing an existing
   template, send-sms with inline body, conditional-split). Created in **draft**,
   so nothing sends until activated. Klaviyo rate-limits flow creation (~100/day).
-- **`update_flow_status`** — set a flow to `draft` (off), `manual` (profiles
+- **`update_flow_status`**: set a flow to `draft` (off), `manual` (profiles
   enter, messages held for review), or `live` (sends automatically).
 
-Write workflow — every time: build the params from the `list_actions` schema,
+Write workflow, every time: build the params from the `list_actions` schema,
 **show the user the concrete change and confirm** (especially setting a flow
 `live`, which begins sending to subscribers), then call `execute_action` and
 report the result.

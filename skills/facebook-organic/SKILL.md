@@ -1,13 +1,13 @@
 ---
 name: facebook-organic
-description: "Facebook Pages (organic) through Windsor.ai: Page and post insights (views, reach, engagement, reactions, follows, video and Reels plays), post comments for reading, publishing a text, link, photo or video post or a Reel to a Page, now or scheduled, editing or deleting a post, and replying to a Messenger message, each after the user approves the full draft. Use for questions about the user's own Facebook Page. Do not use for Facebook Ads (Meta Ads), boosting posts, Instagram, or replying to Facebook comments (no such action exists here)."
+description: "Facebook Pages (organic) through Windsor.ai: Page and post insights (views, reach, engagement, reactions, follows, video and Reels plays), post comments, replying to, hiding or unhiding comments, publishing a text, link, photo or video post or a Reel to a Page, now or scheduled, editing or deleting a post, and replying to a Messenger message, each after the user approves the full draft. Use for questions about the user's own Facebook Page. Do not use for Facebook Ads (Meta Ads), boosting posts or Instagram."
 ---
 
 # Facebook Pages (organic) via Windsor.ai
 
-The connector id is `facebook_organic`. It covers the user's own Facebook Pages: Page and post insights, post comments (read only), and publishing. It has no ad or cost data; Facebook Ads and boosts are in the Meta Ads connector (`facebook`), a separate connector.
+The connector id is `facebook_organic`. It covers the user's own Facebook Pages: Page and post insights, post comments and comment moderation, and publishing. It has no ad or cost data; Facebook Ads and boosts are in the Meta Ads connector (`facebook`), a separate connector.
 
-Write actions today are `create_post`, `create_photo_post`, `create_video_post`, `create_reel`, `upload_photo`, `list_scheduled_posts`, `update_post`, `delete_post` and `send_message`. There are no actions to reply to, hide or delete Facebook comments; say so if asked. The live set and each action's parameters are whatever `list_actions` returns. Publishing follows the social-media-publish skill.
+Write actions today are `create_post`, `create_photo_post`, `create_video_post`, `create_reel`, `upload_photo`, `list_scheduled_posts`, `update_post`, `delete_post`, `send_message`, `reply_to_comment`, `hide_comment` and `unhide_comment`. Comments of other people cannot be deleted here; hide them instead. The live set and each action's parameters are whatever `list_actions` returns. Publishing follows the social-media-publish skill.
 
 ## Reading insights
 1. Call `get_connectors` to pick the Page; ask if several are connected.
@@ -27,7 +27,10 @@ Reels are read from their own table (publishing one is `create_reel`, under Publ
 - `post_video_avg_time_watched` and `post_video_view_time` are in milliseconds and include replays.
 - `post_video_total_reactions`, `post_video_social_actions_comment`, `post_video_social_actions_share`, `post_video_followers` (estimated follows within 24 hours of watching).
 
-Useful post fields: `post_id`, `post_created_time`, `post_message`, `permalink_url`, `post_total_media_view_unique`, `post_engagements`, `post_reactions_total`, `post_comments_total`, `post_clicks`. Useful comment fields: `comment_id`, `comment_text`, `comment_timestamp`, `comment_is_hidden`.
+Useful post fields: `post_id`, `post_created_time`, `post_message`, `permalink_url`, `post_total_media_view_unique`, `post_engagements`, `post_reactions_total`, `post_comments_total`, `post_clicks`. Useful comment fields: `comment_id`, `comment_text`, `comment_timestamp`, `comment_parent_id`, `comment_reply_count`, `comment_is_hidden`.
+
+## Comments
+Comment replies and hiding follow the social-media-engage skill. `reply_to_comment` posts a public reply as the Page; `hide_comment` shows the comment only to its author and the author's friends, and `unhide_comment` makes it visible to everyone again. Both take a `comment_id` from the read.
 
 ## Publishing
 - `create_post` takes a message, a link, or both. `create_photo_post` takes a public image URL, or a `photo_id` from `upload_photo`, plus an optional caption.

@@ -9,14 +9,30 @@ For ads, analytics, CRM, e-commerce and the other 350+ Windsor.ai sources, use t
 - **Report:** gross and net revenue, refunds, fees and payouts; MRR with new, expansion, contraction and churned MRR; active subscriptions; unpaid and overdue invoices by age; income and expenses by category
 - **Make changes:**
   - Stripe: create customers, and start recurring subscriptions for existing customers
-  - QuickBooks Online: create transactions and accounts, import up to 30 transactions at once, update transactions, change an expense's category, void invoices and payments, delete transactions
+  - QuickBooks Online: create transactions and accounts, import up to 30 transactions at once, update transactions, change an expense's category, void invoices, payments, sales receipts and bill payments, delete transactions
   - Xero, PayPal, Chargebee and Braintree are read-only
 
 The current write actions per tool are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/mcp/write-actions/).
 
 ## Installation
 
-Installed from the plugin marketplace.
+In Claude Code:
+
+```
+/plugin marketplace add windsor-ai/claude-windsor-finance-plugin
+/plugin install windsor-finance@windsor-finance
+```
+
+Or from the command line:
+
+```bash
+claude plugin marketplace add https://github.com/windsor-ai/claude-windsor-finance-plugin
+claude plugin install windsor-finance@windsor-finance
+```
+
+## Setup
+
+After installing, run `/mcp`, select `windsor-finance` and sign in with your Windsor.ai account. Sign-up happens in the same browser flow. Then ask Claude to "get started" or run `/revenue-report`.
 
 ## Slash Commands
 

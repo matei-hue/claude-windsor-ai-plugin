@@ -22,7 +22,7 @@ Create new items on connected accounts through Windsor.ai. Create actions curren
 - Created ad objects start paused where the platform supports it; say so, and offer /windsor-manage to enable them once reviewed.
 - Responsive search ads need 3 to 15 headlines, 2 to 4 descriptions, and a final URL; collect them before building params.
 - Invoices and subscriptions bill a real customer; never create one with placeholder amounts, and show the amount, currency, and customer in the confirmation.
-- Instagram image posts need a publicly reachable image URL and a caption; Google Business Profile posts need the location and the post text. Show the exact text that will be published.
+- Instagram image posts need a public image URL (or a link from `upload_image` for a local file) and a caption; Google Business Profile posts need the location and the post text. Show the exact text that will be published.
 - Never invent budgets, bids, or copy; ask for them, then confirm the exact values. If the user wants creative help, draft it as text for approval first.
 - If execute_action reports that write actions are not enabled, send the user to https://onboard.windsor.ai/app/settings/account and retry after they confirm.
 

@@ -1,6 +1,6 @@
 ---
 name: microsoft-ads
-description: Analyze and manage Microsoft Advertising (Bing Ads) through Windsor.ai. Use when the user asks about their Microsoft Ads performance — pulling campaign, ad group, keyword, or ad metrics (spend, impressions, clicks, CTR, CPC, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns or ad groups — or when they want to pause or enable a campaign, ad group or ad, create a Search campaign, change a campaign's daily budget or bid strategy, add, pause, rebid or remove keywords, set an ad group's max CPC bid, add or remove negative keywords, create an ad group or responsive search ad, or build, target or exclude a customer list audience. Do not use for other ad platforms (Google Ads, Meta/Facebook Ads, TikTok Ads, LinkedIn Ads, Amazon Ads, ChatGPT Ads), organic Bing or web search rankings, or website analytics.
+description: Analyze and manage Microsoft Advertising (Bing Ads) through Windsor.ai. Use when the user asks about their Microsoft Ads performance, such as pulling campaign, ad group, keyword, or ad metrics (spend, impressions, clicks, CTR, CPC, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns or ad groups, or when they want to pause or enable a campaign, ad group or ad, create a Search campaign, change a campaign's daily budget or bid strategy, add, pause, rebid or remove keywords, set an ad group's max CPC bid, add or remove negative keywords, create an ad group or responsive search ad, or build, target or exclude a customer list audience. Do not use for other ad platforms (Google Ads, Meta/Facebook Ads, TikTok Ads, LinkedIn Ads, Amazon Ads, ChatGPT Ads), organic Bing or web search rankings, or website analytics.
 ---
 
 # Microsoft Ads (Bing) via Windsor.ai
@@ -25,7 +25,7 @@ Golden rules:
 Call `get_connectors` to see which Microsoft Ads accounts are connected (each
 has an id and, usually, a name). If none are connected, help the user connect
 one: call `get_connector_authorization_url` (or `get_connector_connect_info`
-for the auth type and steps) and give them the setup link — do not describe
+for the auth type and steps) and give them the setup link. Do not describe
 manual dashboard navigation.
 
 If the user names an account, match it to a connected account id. If several
@@ -35,14 +35,14 @@ are connected and the request is ambiguous, ask which account.
 
 1. Call `get_fields` for `bing` to get valid field ids (e.g. campaign,
    ad_group_name, keyword, ad, date, spend, impressions, clicks, CTR, CPC,
-   conversions, CPA, ROAS — use the exact ids returned, not these examples).
+   conversions, CPA, ROAS; use the exact ids returned, not these examples).
 2. If the analysis needs segmentation or attribution controls, call
    `get_options` to see the connector's options and valid values.
 3. Call `get_data` with:
    - `fields`: the ids you actually need (keep the set small).
    - `accounts`: the target account id(s); omit for all connected accounts.
    - A date range: either `date_from`/`date_to` (`"2026-07-01"`), or
-     `date_preset` — `last_7d`, `last_30d`, `last_Xd`/`last_Xw`/`last_Xm`,
+     `date_preset`: `last_7d`, `last_30d`, `last_Xd`/`last_Xw`/`last_Xm`,
      `this_month`, `this_year`, `last_year`. Append `T` to include today
      (e.g. `last_7dT`, `this_monthT`).
    - `options`: only if `get_options` showed relevant ones.
@@ -68,17 +68,17 @@ substituting a different metric.
 
 Microsoft Ads exposes its write actions via `list_actions` /
 `execute_action`. Always call `list_actions` first for the exact ids and JSON
-schemas — treat the summary below as guidance, not gospel. They cover:
+schemas, and treat the summary below as guidance, not gospel. They cover:
 
 - **Status:** `pause_campaign` / `enable_campaign` (identify the campaign by
   exactly one of `campaign_id` or `campaign_name`), and `pause_ad_group` /
   `enable_ad_group` (identify the ad group by exactly one of `ad_group_id` or
   `ad_group_name`, plus the parent campaign by exactly one of `campaign_id` or
-  `campaign_name` — required because ad group names are unique only within a
+  `campaign_name`, required because ad group names are unique only within a
   campaign).
 - **Budget:** `set_campaign_budget` sets a campaign's **daily** budget in the
   account currency **major unit** (e.g. `50.00` means 50.00 USD on a USD
-  account — not cents, not micros). Microsoft Ads only supports daily budgets
+  account, not cents, not micros). Microsoft Ads only supports daily budgets
   at the campaign level; there is no lifetime or ad-group-level budget action.
   If the campaign uses a shared budget, the action is **rejected** unless
   `apply_to_shared_budget` is set to `true`, because the change would also
@@ -178,13 +178,13 @@ Budget mechanics:
   which other campaigns would be affected and get their explicit go-ahead
   before retrying with `apply_to_shared_budget=true`.
 
-Write workflow — every time:
+Write workflow, every time:
 
 1. Identify the target campaign (and ad group or ad, if applicable) by id or
    name. For negatives, check the search terms report first and leave out
    terms that match the account's own keywords or brand.
 2. Build the exact params from the `list_actions` schema.
-3. **Show the user the concrete change and ask them to confirm** — e.g.
+3. **Show the user the concrete change and ask them to confirm**, e.g.
    "Pause ad group 'Brand Terms' in campaign 'Q3 Sale'?" or "Set campaign
    'Q3 Sale' daily budget to $75.00?".
 4. Only after an explicit yes, call `execute_action` and report the result,
@@ -201,7 +201,7 @@ connector, action, account and params plus the token. The token is valid for
 that second call.
 
 If the user says "pause the worst-performing ad group", first do the read +
-ranking, then name the specific ad group and confirm before pausing — don't
+ranking, then name the specific ad group and confirm before pausing. Don't
 act on the strength of the aggregate alone.
 
 ## 4. Reference the user's data, don't fabricate

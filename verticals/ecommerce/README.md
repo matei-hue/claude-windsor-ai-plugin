@@ -8,8 +8,8 @@ For ads, analytics, CRM, finance and the other 350+ Windsor.ai sources, use the 
 
 - **Report:** store sales and orders over time and how two periods compare, average order value, top products, products running low on stock, Amazon sales by ASIN and listings to improve, Google Merchant Center product issues and Shopping product performance, new and returning customers, Klaviyo revenue
 - **Make changes:**
-  - Shopify: update products and inventory, fulfill orders
-  - Amazon Seller Central: update the attributes of an existing listing
+  - Shopify: update products and inventory, fulfill orders, create, end and delete discounts, create manual collections and add or remove their products, add or remove tags on orders, customers, products and draft orders
+  - Amazon Seller Central: update an existing listing's title, description, bullet points, price, Amazon Business price, quantity discounts and images
   - WooCommerce: update products and order status, add order notes, create coupons
   - Klaviyo: create flows and change a flow's status
   - Google Merchant Center: add, update and delete products, create API data sources
@@ -19,7 +19,23 @@ The current write actions per platform are listed in the [Windsor.ai documentati
 
 ## Installation
 
-Installed from the plugin marketplace.
+In Claude Code:
+
+```
+/plugin marketplace add windsor-ai/claude-windsor-ecommerce-plugin
+/plugin install windsor-ecommerce@windsor-ecommerce
+```
+
+Or from the command line:
+
+```bash
+claude plugin marketplace add https://github.com/windsor-ai/claude-windsor-ecommerce-plugin
+claude plugin install windsor-ecommerce@windsor-ecommerce
+```
+
+## Setup
+
+After installing, run `/mcp`, select `windsor-ecommerce` and sign in with your Windsor.ai account. Sign-up happens in the same browser flow. Then ask Claude to "get started" or run `/store-sales`.
 
 ## Slash Commands
 

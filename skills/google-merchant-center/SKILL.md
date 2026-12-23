@@ -1,6 +1,6 @@
 ---
 name: google-merchant-center
-description: Analyze and update Google Merchant Center products through Windsor.ai. Use when the user asks about their Merchant Center product feed or Shopping results (clicks, impressions and CTR by product, category or product type, counts of active, disapproved, pending and expiring products by destination and country, price benchmarks and suggested prices, click potential, competitor domains and top merchants in a category, product attributes such as availability, GTIN or brand, or data sources), or wants to change a product, for example update a title, price, availability or another attribute, pause a product, add or delete a product, or create an API data source. Do not use for Google Ads Shopping campaign spend or ROAS (those are in the Google Ads connector), other platforms (e.g. Amazon), or writing product copy that is not applied to a connected account.
+description: Analyze and update Google Merchant Center products through Windsor.ai. Use when the user asks about their Merchant Center product feed or Shopping results (clicks, impressions and CTR by product, category or product type, counts of active, disapproved, pending and expiring products by destination and country, which products are disapproved or demoted and why, price benchmarks and suggested prices, click potential, competitor domains and top merchants in a category, product attributes such as availability, GTIN or brand, or data sources), or wants to change a product, for example update a title, price, availability or another attribute, pause a product, add or delete a product, or create an API data source. Do not use for Shopping ad spend or ROAS (those come from Google Ads, not Merchant Center), other platforms (e.g. Amazon), or writing product copy that is not applied to a connected account.
 ---
 
 # Google Merchant Center via Windsor.ai
@@ -9,8 +9,10 @@ Windsor.ai pulls Google Merchant Center product feed and Shopping data, and
 can change products in the connected account. The connector id is `google_merchant`. Pass `google_merchant` as the connector on every tool call; the Windsor.ai server
 serves all connectors, so it is never implied.
 
-This connector has **no Google Ads Shopping campaign data** (spend and ROAS
-are in the Google Ads connector, so route those questions there). It reads
+This connector has **no Google Ads Shopping campaign data**. Ad spend and
+ROAS come from Google Ads (`google_ads`), which this server may not serve:
+if `get_connectors` does not list it, point the user to the main Windsor.ai
+plugin or connector. It reads
 the product feed and Shopping performance, and it can update, pause, add and
 delete products through API data sources (section 3). It does not edit a feed
 file, feed rules, promotions, or shipping and tax settings.
@@ -52,6 +54,13 @@ are connected and the request is ambiguous, ask which account.
      `product_status_disapproved_count`, `product_status_pending_count`
      and `product_status_expiring_count`, by
      `product_status_reporting_context` and `product_status_country`.
+   - Issues: account-level `product_status_issue_*` (code, description,
+     detail, severity, attribute, resolution, documentation_link and
+     `product_status_issue_product_count`) by reporting context and
+     country; item-level `product_issue_*` (code, description, detail,
+     severity, attribute, disapproved_countries, demoted_countries,
+     resolution, documentation_link), one row per issue of one product;
+     and `product_aggregated_status` per product.
    - Competitive visibility: `cv_competitor_*` (domains with visibility
      similar to yours), `cv_top_merchant_*` (domains with the highest
      visibility) and `cv_benchmark_*` (your trend against the category).
@@ -81,10 +90,15 @@ Merchant Center specifics to respect:
 - Product status is returned as **counts** per reporting context (for
   example SHOPPING_ADS or FREE_LISTINGS) and country: active, disapproved,
   pending and expiring. The Product Issues fields (`product_issue_code`,
-  `product_issue_severity`, `product_issue_detail` and the others) list each
-  issue of each product with the fix; read them with `product_id` and
-  `product_title` to name the affected products. If the user names the
+  `product_issue_severity`, `product_issue_detail` and the others) say which
+  products are affected and why, one row per issue of one product with the
+  fix; read them with `product_id` and `product_title` to name the affected
+  products. If the user names the
   product and the attribute to fix, and `update_product` can change it, offer to make the change (section 3).
+- Issue severity is DISAPPROVED, DEMOTED or PENDING per product, and
+  DISAPPROVED, DEMOTED or NOT_IMPACTED (a warning) in the account summary.
+  The resolution fields say who resolves an issue: MERCHANT_ACTION or
+  PENDING_PROCESSING.
 - Competitive visibility rows are per category, country and traffic source
   (ADS, ORGANIC or ALL). Ask for the category and country if the user did
   not give them. If the result is empty, say so.
@@ -94,6 +108,17 @@ Common requests and their recipes:
 
 - **Product status:** the four `product_status_*_count` fields with
   `product_status_reporting_context` and `product_status_country`.
+- **Disapprovals and issues, account summary:** `product_status_issue_code`,
+  `product_status_issue_description`, `product_status_issue_severity` and
+  `product_status_issue_product_count` with
+  `product_status_reporting_context` and `product_status_country`. Do not
+  combine them with the `product_status_*_count` fields.
+- **Disapprovals and issues, by product:** `product_id` and `product_title`
+  with `product_issue_code`, `product_issue_description`,
+  `product_issue_severity`, `product_issue_attribute`,
+  `product_issue_disapproved_countries` and `product_issue_detail` (how to
+  fix it). Filter on `product_issue_severity` DISAPPROVED when the user asks
+  only for disapprovals.
 - **Suggested prices:** product, price, suggested price and the predicted
   click, impression and conversion uplift; rank by click uplift.
 - **Competitors:** `cv_competitor_domain` with rank, relative visibility,

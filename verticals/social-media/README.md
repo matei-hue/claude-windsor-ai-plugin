@@ -8,12 +8,12 @@ For ads, analytics, CRM, e-commerce and the other 350+ Windsor.ai sources, use t
 
 ## What This Plugin Does
 
-- **Publish after you approve:** Reels, image, carousel and story posts on Instagram; text, link and photo posts on Facebook Pages; text, link and image posts on LinkedIn company pages; text and image posts on Threads; local posts with a call-to-action button on Google Business Profile. One message can be adapted and cross-posted to several accounts.
-- **Answer comments, replies and reviews:** find Instagram comments and Threads replies the account has not answered, reply to them, hide or delete Instagram comments; find Google reviews without an owner reply and publish replies
+- **Publish after you approve:** Reels, image, carousel and story posts on Instagram; text, link, photo and video posts and Reels on Facebook Pages; text, link and image posts on LinkedIn company pages; text and image posts on Threads; video posts on TikTok; video uploads on YouTube, public, unlisted, private or scheduled; local posts with a call-to-action button on Google Business Profile. One message can be adapted and cross-posted to several accounts.
+- **Answer comments, replies and reviews:** find Instagram comments and Threads replies the account has not answered, reply to them, hide or delete Instagram comments; reply to, hide or delete TikTok comments; reply to or hide Facebook Page comments; comment on and reply to LinkedIn Page comments; reply to, hold or reject YouTube comments; find Google reviews without an owner reply and publish replies
 - **Manage a Google Business Profile listing:** opening hours, holiday hours, temporary closure, description, website, phone numbers, categories, attributes, services, service area, address and photos
 - **Report:** reach, views, engagement, saves, shares, reposts, follower growth and watch time by account, post or video; Reels watch time and skip rate on Instagram, Reels plays on Facebook, Shorts on YouTube; best posts per platform; Google Business Profile views, calls, direction requests and ratings
 
-Claude shows every post, reply and listing change and waits for your yes before it runs. Posts and replies are public as soon as they run. TikTok and YouTube are read-only, Facebook Pages cannot publish Reels or videos, Facebook and TikTok comments can be read but not answered, and LinkedIn and YouTube report comment counts only. The current write actions per platform are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/windsor-mcp/write-actions/).
+Claude shows every post, reply and listing change and waits for your yes before it runs. Posts and replies are public as soon as they run, except a scheduled Facebook Page post and a YouTube video, which gets the privacy status you choose (private by default) and an optional publish time. TikTok has no scheduled posts, photo posts or stories. The current write actions per platform are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/windsor-mcp/write-actions/).
 
 ## Installation
 
@@ -42,7 +42,7 @@ After installing, run `/mcp`, select `windsor-social-media` and sign in with you
 | `/social-report` | Reach, engagement, follower change and the three best posts per platform for the last 30 days |
 | `/instagram-report` | Instagram posts and Reels from the last 30 days by reach, saves, shares and watch time, against the account average |
 | `/publish-post` | Draft one post or Reel, adapt it per platform and publish it after you approve every version |
-| `/comment-inbox` | Instagram comments and Threads replies with no answer from the account, with drafted replies, posted or hidden after you approve |
+| `/comment-inbox` | Instagram, TikTok, YouTube, Facebook Page and LinkedIn Page comments and Threads replies with no answer from the account, with drafted replies, posted or hidden after you approve |
 | `/review-replies` | Google reviews without an owner reply, with drafted replies, published after you approve |
 
 ## Skills
