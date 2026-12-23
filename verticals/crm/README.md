@@ -6,7 +6,7 @@ For ads, analytics, e-commerce and the other 350+ Windsor.ai sources, use the ma
 
 ## What This Plugin Does
 
-- **Report:** new leads and leads by source, pipeline by stage with count and value, won and lost deals, a sales team leaderboard, leads without follow-up, recent appointments, duplicate contacts and a weekly CRM summary
+- **Report:** new leads and leads by source, pipeline by stage with count and value, won and lost deals, leads without follow-up, recent appointments, duplicate contacts and a weekly CRM summary
 - **Make changes:**
   - HubSpot: create contacts, companies, deals and tasks; update contacts and deals; log notes; associate records; add contacts to lists or remove them
   - Salesforce: create, update and delete records of any object; update or upsert records in bulk; add campaign members; convert leads
@@ -42,7 +42,7 @@ Claude loads these automatically when a request matches, or you can call them by
 
 ## Agent
 
-- **CRM Analyst** handles multi-step work: why the pipeline shrank, which lead sources turn into won deals, sales team rankings, lost deal reviews, or the same review for every client or sub-account. It proposes record changes; you confirm them in the main conversation. Read-only: it cannot call write tools.
+- **CRM Analyst** handles multi-step work: why the pipeline shrank, which lead sources turn into won deals, lost deal reviews, or the same review for every client or sub-account. It proposes record changes; you confirm them in the main conversation. Read-only: it cannot call write tools.
 
 ## Supported CRMs
 
@@ -55,7 +55,7 @@ GoHighLevel · HubSpot · Salesforce · Pipedrive · Zoho CRM · ActiveCampaign
 
 > Which lead sources turned into the most won deals in the last 90 days?
 
-> Rank my sales reps by deals won and revenue this month
+> Compare won deals and revenue this month with last month, by lead source
 
 > Find the leads of the last 14 days that nobody followed up on
 
