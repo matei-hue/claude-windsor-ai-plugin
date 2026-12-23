@@ -158,6 +158,10 @@ def check_bundle(output: Path, main_server: str, main_prefix: str) -> list[str]:
     problems: list[str] = []
     known = repo_names()
     shipped = bundle_names(output)
+    known_agents = {path.stem for path in (ROOT / "agents").glob("*.md")} | {
+        path.stem for path in (ROOT / "verticals").glob("*/agents/*.md")
+    }
+    shipped_agents = {path.stem for path in (output / "agents").glob("*.md")}
     for path in sorted(output.rglob("*.md")):
         text = path.read_text(encoding="utf-8")
         relative = path.relative_to(output)
@@ -168,6 +172,9 @@ def check_bundle(output: Path, main_server: str, main_prefix: str) -> list[str]:
         for name in sorted(set(REFERENCE.findall(text))):
             if name in known and name not in shipped:
                 problems.append(f"{relative}: refers to /{name}, which is not in the bundle")
+        for name in sorted(known_agents - shipped_agents):
+            if re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", text):
+                problems.append(f"{relative}: names the {name} agent, which is not in the bundle")
     return problems
 
 
