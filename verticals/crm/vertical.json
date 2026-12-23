@@ -1,0 +1,53 @@
+{
+  "name": "windsor-crm",
+  "displayName": "Windsor.ai for CRM",
+  "version": "0.1.0",
+  "repository": "https://github.com/windsor-ai/claude-windsor-crm-plugin",
+  "description": "Report on and update your CRM from Claude through Windsor.ai: GoHighLevel, HubSpot, Salesforce, Pipedrive, Zoho CRM and ActiveCampaign. Ask about new leads, leads by source, pipeline by stage, won and lost deals, leads without follow-up, recent appointments and duplicate contacts. Create and update GoHighLevel contacts, add or remove tags, add contacts to workflows or remove them, add or delete notes and create draft invoices; create, update and upsert HubSpot contacts, create companies, tasks and notes, and create and update deals; create, update and delete Salesforce records, update or upsert them in bulk and convert leads; and create and update Pipedrive people, create deals and activities and move deals between stages.",
+  "marketplaceDescription": "Windsor.ai for CRM: report on and update GoHighLevel, HubSpot, Salesforce, Pipedrive, Zoho CRM and ActiveCampaign from Claude.",
+  "keywords": [
+    "crm",
+    "sales",
+    "pipeline",
+    "leads",
+    "deals",
+    "opportunities",
+    "hubspot",
+    "salesforce",
+    "pipedrive",
+    "gohighlevel",
+    "zoho-crm",
+    "activecampaign",
+    "sales-reporting",
+    "lead-management",
+    "agency",
+    "mcp"
+  ],
+  "mcp": {
+    "server": "windsor-crm",
+    "url": "https://mcp.windsor.ai/crm/",
+    "description": "Windsor.ai for CRM: GoHighLevel, HubSpot, Salesforce, Pipedrive, Zoho CRM and ActiveCampaign data and write actions"
+  },
+  "skills": [
+    "crm-insights",
+    "crm-manage",
+    "hubspot",
+    "salesforce",
+    "pipedrive",
+    "gohighlevel"
+  ],
+  "commands": [
+    "pipeline-report"
+  ],
+  "agents": [],
+  "replacements": {
+    "/windsor-connect": "/crm-get-started",
+    "If the user asks for a recurring, scheduled, or automated export, use /windsor-export instead.": "If the user asks for a recurring, scheduled, or automated export, point them to the main Windsor.ai plugin or connector.",
+    "serves all connectors, so it is never implied.": "serves several CRMs, so it is never implied.",
+    " Other sources in the same category work the same way; find their ids with get_connectors.": " This server serves only these six CRMs.",
+    "If the user asks to pause, enable, change a budget or bid, or update a record, use /crm-manage instead.": "If the user asks to create, update, move, tag or delete a record, use /crm-manage instead.",
+    "trend crm performance": "trend CRM performance",
+    "Read crm data": "Read CRM data",
+    "to connect an account, or to schedule exports - route those to the sibling skills.": "to connect an account (crm-get-started), or to schedule exports (main Windsor.ai plugin)."
+  }
+}

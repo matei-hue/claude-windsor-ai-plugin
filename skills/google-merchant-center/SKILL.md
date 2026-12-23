@@ -80,10 +80,11 @@ Merchant Center specifics to respect:
   it varied over a historical date range.
 - Product status is returned as **counts** per reporting context (for
   example SHOPPING_ADS or FREE_LISTINGS) and country: active, disapproved,
-  pending and expiring. No field lists which products are disapproved or
-  why. Say so, and point the user to the Products page in Merchant Center
-  for the reason. If the user names the product and the attribute to fix,
-  and `update_product` can change it, offer to make the change (section 3).
+  pending and expiring. The Product Issues fields (`product_issue_code`,
+  `product_issue_severity`, `product_issue_detail` and the others) list each
+  issue of each product with the fix; read them with `product_id` and
+  `product_title` to name the affected products. If the user names the
+  product and the attribute to fix, and `update_product` can change it, offer to make the change (section 3).
 - Competitive visibility rows are per category, country and traffic source
   (ADS, ORGANIC or ALL). Ask for the category and country if the user did
   not give them. If the result is empty, say so.

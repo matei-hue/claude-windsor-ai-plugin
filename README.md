@@ -63,14 +63,15 @@ Claude loads these automatically when a request matches, or you can call them by
 | `/windsor-create` | Campaigns, ads, posts, flows, CRM records, always after you approve the draft |
 | `/windsor-connect` | Connecting or reconnecting accounts and checking what is connected |
 | `/windsor-export` | Recurring exports to Sheets, BigQuery, Snowflake and other destinations |
-| `/google-ads`, `/facebook-ads`, `/tiktok-ads`, `/linkedin-ads`, `/microsoft-ads` | Paid ads reporting and campaign management |
+| `/google-ads`, `/facebook-ads`, `/tiktok-ads`, `/linkedin-ads`, `/microsoft-ads`, `/pinterest-ads`, `/snapchat-ads`, `/yahoo-japan-ads` | Paid ads reporting and campaign management |
 | `/instagram`, `/facebook-organic`, `/linkedin-pages`, `/threads`, `/tiktok-organic`, `/youtube`, `/google-business-profile` | Organic social and local-listing insights, publishing and comment/review moderation |
 | `/instagram-public` | Public/competitor Instagram profile and post lookup |
 | `/social-media-insights`, `/social-media-publish`, `/social-media-engage` | Cross-platform organic reporting, publishing, and comment, reply and review handling |
 | `/google-analytics-4`, `/google-search-console`, `/web-analytics-insights` | Web analytics and search performance |
-| `/hubspot`, `/gohighlevel`, `/crm-insights`, `/crm-manage` | CRM pipeline, contacts and confirmed record changes |
-| `/klaviyo`, `/google-merchant-center`, `/ecommerce-insights`, `/ecommerce-manage` | E-commerce, email flows, product feeds and listings |
-| `/finance-insights` | Revenue, payments and accounting (Stripe, QuickBooks, Xero and more) |
+| `/seo-tools`, `/product-analytics` | Semrush, Ahrefs, SE Ranking, Serpstat, Bing Webmaster Tools, PageSpeed Insights, and Clarity, Matomo, Plausible, Amplitude, Mixpanel and other analytics tools |
+| `/hubspot`, `/salesforce`, `/pipedrive`, `/gohighlevel`, `/crm-insights`, `/crm-manage` | CRM pipeline, contacts and confirmed record changes |
+| `/shopify`, `/woocommerce`, `/amazon-seller-central`, `/klaviyo`, `/google-merchant-center`, `/ecommerce-insights`, `/ecommerce-manage` | E-commerce, email flows, product feeds and listings |
+| `/stripe`, `/quickbooks`, `/finance-insights`, `/finance-manage` | Revenue, payments and accounting (Stripe, QuickBooks, Xero and more), and confirmed Stripe and QuickBooks changes |
 | `/business-data` | Windsor.ai data inside code: files, typed data, dashboards |
 
 ## Agents

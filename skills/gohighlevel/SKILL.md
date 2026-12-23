@@ -1,6 +1,6 @@
 ---
 name: gohighlevel
-description: Analyze GoHighLevel CRM data through Windsor.ai. Use when the user asks about their GoHighLevel account, such as contacts, opportunities and pipeline stages, deal value, appointments, campaigns, lead sources, or conversion rates. It can also create or update contacts, add or remove tags, add a contact to or remove it from a workflow, add or delete contact notes, and create a draft invoice, always after the user confirms the exact change. It does not send emails or SMS itself (a workflow it starts can), book or change appointments, or modify pipeline or campaign settings. Do not use for other CRMs (HubSpot, Salesforce), outbound messaging, or ad-platform performance data.
+description: Analyze GoHighLevel CRM data through Windsor.ai. Use when the user asks about their GoHighLevel account, such as contacts, opportunities and pipeline stages, deal value, appointments, campaigns, lead sources, or conversion rates. It can also create or update contacts, add or remove tags, add a contact to or remove it from a workflow, add or delete contact notes, and create a draft invoice, always after the user confirms the exact change. It does not send emails or SMS itself (a workflow it starts can), book or change appointments, or modify pipeline or campaign settings. Do not use for other CRMs (HubSpot, Salesforce, Pipedrive), outbound messaging, or ad-platform performance data.
 ---
 
 # GoHighLevel via Windsor.ai

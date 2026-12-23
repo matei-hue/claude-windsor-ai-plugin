@@ -1,0 +1,75 @@
+{
+  "name": "windsor-social-ads",
+  "displayName": "Windsor.ai for Social Ads",
+  "version": "0.1.0",
+  "repository": "https://github.com/windsor-ai/claude-windsor-social-ads-plugin",
+  "description": "Create, change and report on paid social campaigns in Meta Ads (Facebook and Instagram), TikTok Ads, LinkedIn Ads, Snapchat Ads and Pinterest Ads from Claude through Windsor.ai. Create Meta Ads campaigns, ad sets, ads, lead forms and website, lookalike and customer list audiences, TikTok Ads campaigns, ad groups and ads, and LinkedIn Ads company list audiences and ads from existing posts. Set budgets, bids and targeting, and pause or enable campaigns, ad sets and ads. Report on spend, reach, frequency, clicks, CTR, CPM, conversions, CPA and ROAS by campaign, ad set and ad, check budget pacing, compare platforms and find spend that is not converting.",
+  "marketplaceDescription": "Windsor.ai for Social Ads: create, change and report on Meta Ads, TikTok Ads, LinkedIn Ads, Snapchat Ads and Pinterest Ads campaigns from Claude.",
+  "keywords": [
+    "ads",
+    "advertising",
+    "paid-social",
+    "social-ads",
+    "performance-marketing",
+    "meta-ads",
+    "facebook-ads",
+    "instagram-ads",
+    "tiktok-ads",
+    "linkedin-ads",
+    "pinterest-ads",
+    "snapchat-ads",
+    "lead-ads",
+    "lookalike-audiences",
+    "custom-audiences",
+    "conversions-api",
+    "budget-pacing",
+    "roas",
+    "cpa",
+    "agency",
+    "mcp"
+  ],
+  "mcp": {
+    "server": "windsor-social-ads",
+    "url": "https://mcp.windsor.ai/social_ads/",
+    "description": "Windsor.ai for Social Ads: Meta Ads, TikTok Ads, LinkedIn Ads, Snapchat Ads and Pinterest Ads data and write actions"
+  },
+  "skills": [
+    "facebook-ads",
+    "tiktok-ads",
+    "linkedin-ads",
+    "pinterest-ads",
+    "snapchat-ads"
+  ],
+  "commands": [
+    "pacing",
+    "wasted-spend",
+    "optimization-review"
+  ],
+  "agents": [
+    "portfolio-analyst"
+  ],
+  "replacements": {
+    "- Google Ads `conversions`, Microsoft Ads `conversions_qualified` and `revenue`, and LinkedIn Ads `externalwebsiteconversions` add up every conversion goal. Label them": "- LinkedIn Ads `externalwebsiteconversions` adds up every conversion goal. Label it",
+    "serves all connectors, so it is never implied.": "serves several ad platforms, so it is never implied.",
+    "organic, which have their own connectors; route organic questions there.": "organic, which this plugin's server does not serve: for organic posts and\nPage or profile insights, point the user to the Windsor.ai for Social Media\nplugin.",
+    "(that's the TikTok Organic connector — no ad or cost data there)": "(not served here; point the user to the Windsor.ai for Social Media plugin)",
+    "(that's the LinkedIn Organic connector), other ad platforms, or GA4/web analytics.": "(not served here; point the user to the Windsor.ai for Social Media plugin), other ad platforms, or web analytics.",
+    "/windsor-manage": "/social-ads-manage",
+    "`windsor-manage`": "`social-ads-manage`",
+    "windsor-optimize": "social-ads-optimize",
+    "from a connected Google Sheet they name, ": "",
+    "Google Ads, Microsoft Ads, Meta Ads, TikTok Ads, LinkedIn Ads and Amazon Ads": "Meta Ads, TikTok Ads, LinkedIn Ads, Snapchat Ads and Pinterest Ads",
+    "conversions or sessions fell to zero": "conversions fell to zero",
+    " For Google Ads search terms, follow `/search-terms`.": "",
+    "\"audit every Google Ads account\"": "\"audit every Meta Ads account\"",
+    "/windsor-connect": "/social-ads-get-started",
+    "/windsor-insights": "/social-ads-insights",
+    "propose pauses, budget cuts or negative keywords": "propose pauses or budget cuts",
+    ", cost per conversion more than twice the account average, and, for Google Ads, search terms worth excluding.": " and cost per conversion more than twice the account average.",
+    " Also flag campaigns limited by budget that convert below the account's average cost, where impression-share fields exist in `get_fields`.": "",
+    " Microsoft Ads `conversions_qualified` and `revenue`,": "",
+    " Amazon Ads has no currency field: use `marketplace` to tell currencies apart. ChatGPT Ads (`openai_ads`) has no spend currency field: take it from `get_connectors` if it shows one, otherwise report its spend in a separate \"currency not stated\" group and never add it to another account's spend.": "",
+    "or `oneclickleads` for lead generation campaigns; check them in `get_fields`).": "or `oneclickleads` for lead generation campaigns (pick by `campaign_objective_type`), TikTok Ads results by `campaign_optimization_goal` (never add `conversions` across goals), and Pinterest Ads `clickthrough_paid` instead of `clicks`; check them in `get_fields`).",
+    "(Google Ads `conversion_action_name`, LinkedIn Ads `conversion_name`, Microsoft Ads `goal`) and without spend": "(LinkedIn Ads `conversion_name`) and without spend"
+  }
+}
