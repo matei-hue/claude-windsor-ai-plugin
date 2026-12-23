@@ -45,8 +45,10 @@ not ship.
 |----------|----------|------------|
 | `social-media` | `https://mcp.windsor.ai/social_media` | https://github.com/windsor-ai/claude-windsor-social-media-plugin |
 | `paid-media` | `https://mcp.windsor.ai/paid_media` | https://github.com/windsor-ai/claude-windsor-paid-media-plugin |
+| `crm` | `https://mcp.windsor.ai/crm` | https://github.com/windsor-ai/claude-windsor-crm-plugin |
+| `pipeline` | `https://mcp.windsor.ai/pipeline` | https://github.com/windsor-ai/claude-windsor-pipeline-plugin |
+| `ecommerce` | `https://mcp.windsor.ai/ecommerce` | https://github.com/windsor-ai/claude-windsor-ecommerce-plugin |
+| `web-analytics` | `https://mcp.windsor.ai/web_analytics` | https://github.com/windsor-ai/claude-windsor-web-analytics-plugin |
+| `finance` | `https://mcp.windsor.ai/finance` | https://github.com/windsor-ai/claude-windsor-finance-plugin |
 | `social-ads` | `https://mcp.windsor.ai/social_ads/` | https://github.com/windsor-ai/claude-windsor-social-ads-plugin |
 | `organic-traffic` | `https://mcp.windsor.ai/seo/` | https://github.com/windsor-ai/claude-windsor-organic-traffic-plugin |
-| `crm` | `https://mcp.windsor.ai/crm/` | https://github.com/windsor-ai/claude-windsor-crm-plugin |
-| `ecommerce` | `https://mcp.windsor.ai/ecommerce/` | https://github.com/windsor-ai/claude-windsor-ecommerce-plugin |
-| `finance` | `https://mcp.windsor.ai/finance/` | https://github.com/windsor-ai/claude-windsor-finance-plugin |
