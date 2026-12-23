@@ -69,7 +69,10 @@ below as guidance:
   back as a preview to approve.
   `set_campaign_targeting` replaces the campaign's entire audience, requires
   `interfaceLocales`, and the result must reach at least 300 members; say so
-  in the confirmation. `set_campaign_schedule` takes an exclusive end date:
+  in the confirmation. On an existing campaign, use it only with the complete
+  new targeting the user gives; never fill in the rest from the campaign's
+  `targeting_*` fields, which miss some facets (profile locations) and the
+  AND groups. `set_campaign_schedule` takes an exclusive end date:
   the campaign stops at the start of that day, so send the day after the last
   day the user wants it to run. `create_creative` builds an ad from an existing post
   and creates it as a draft by default; `intended_status` ACTIVE starts
@@ -85,15 +88,13 @@ below as guidance:
   one out to keep it, pass `[]` to clear it) and keeps the rest of its
   targeting; the result gives the ids that restore the previous audiences. LinkedIn
   refuses a change to the included audiences of a campaign that has them in
-  several AND groups. `set_campaign_targeting` can change that campaign, but
-  it replaces the whole targeting, so first read the campaign's current
-  `targeting_include_*` and `targeting_exclude_*` fields (locations, locales,
-  industries, titles, audiences and the rest) and send every existing facet
-  and exclusion again together with the change. These fields do not show how
-  the facets are split into AND groups, so the rebuilt targeting can be
-  broader or narrower than before: show the user the full include and exclude
-  lists before and after, say this, and offer Campaign Manager as the safer
-  route.
+  several AND groups. Send the user to Campaign Manager for that change. Do
+  not rebuild the audience with `set_campaign_targeting`: it replaces the
+  whole targeting, and the campaign's `targeting_include_*` and
+  `targeting_exclude_*` fields cannot reproduce it. They do not show how the
+  facets are split into AND groups, and they do not return every facet the
+  action sets (profile locations, for example), so a rebuilt audience can
+  drop facets and broaden or narrow delivery and spend.
   `delete_audience` permanently deletes a list-upload audience of the account,
   and LinkedIn refuses it while an active campaign uses the audience.
 
